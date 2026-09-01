@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Build output
+dist/
+build/
+.cache/
+coverage/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime files
+*.pid

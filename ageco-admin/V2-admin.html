@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGECO Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #F3F4F6; margin: 0; padding: 0; color: #1A1A1A; }
+        .admin-header { background: #0A192F; color: white; padding: 20px 40px; display: flex; justify-content: space-between; }
+        .admin-container { padding: 40px; max-width: 1200px; margin: 0 auto; }
+        .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 24px; }
+        
+        .section-header { margin: 32px 0 16px 0; padding-bottom: 8px; border-bottom: 2px solid #E5E7EB; color: #1A365D; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem; }
+        input[type="text"], input[type="number"], select, textarea { width: 100%; padding: 10px; border: 1px solid #E5E7EB; border-radius: 4px; box-sizing: border-box; font-family: inherit; }
+        select:disabled { background-color: #f9fafb; color: #9ca3af; cursor: not-allowed; }
+        
+        .checkbox-group { display: flex; align-items: center; gap: 8px; }
+        .checkbox-group input { width: auto; transform: scale(1.2); }
+        
+        .btn { background: #FF6A00; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; transition: background 0.2s; }
+        .btn:hover { background: #E65C00; }
+        .btn-outline { background: transparent; color: #4B5563; border: 1px solid #D1D5DB; }
+        .btn-outline:hover { background: #F3F4F6; color: #1A1A1A; }
+        .btn-sm { padding: 6px 12px; font-size: 0.85rem; }
+        .btn-remove { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; font-weight: bold; border-radius: 4px; cursor: pointer; padding: 10px; }
+        .btn-remove:hover { background: #FCA5A5; }
+
+        /* Dynamic Rows (Specs & Apps) */
+        .dynamic-row { display: flex; gap: 12px; margin-bottom: 12px; align-items: center; }
+        .dynamic-row > * { flex: 1; }
+        .dynamic-row .btn-remove { flex: 0 0 auto; padding: 10px 16px; }
+
+        /* Media Previews */
+        .preview-img { max-width: 100%; height: 150px; object-fit: contain; margin-top: 10px; border-radius: 4px; display: none; background: #F9FAFB; border: 1px solid #E5E7EB; }
+        .additional-images-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; margin-top: 12px; }
+        .thumbnail-wrapper { position: relative; border: 1px solid #E5E7EB; border-radius: 4px; overflow: hidden; background: #F9FAFB; height: 100px; }
+        .thumbnail-wrapper img { width: 100%; height: 100%; object-fit: contain; }
+        .thumbnail-remove { position: absolute; top: 4px; right: 4px; background: rgba(220, 38, 38, 0.9); color: white; border: none; border-radius: 50%; width: 24px; height: 24px; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+        /* Filtering & Product List */
+        .filter-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; padding: 16px; background: white; border-radius: 8px; border: 1px solid #E5E7EB; }
+        .product-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+        .product-item { background: white; padding: 20px; border-radius: 8px; border: 1px solid #E5E7EB; display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .product-item img { width: 100%; height: 160px; object-fit: contain; margin-bottom: 16px; background: #F9FAFB; padding: 8px; border-radius: 4px; }
+        .product-meta { font-size: 0.85rem; color: #4B5563; margin-bottom: 4px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .status-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; }
+        .status-pub { background: #D1FAE5; color: #065F46; }
+        .status-unpub { background: #FEE2E2; color: #991B1B; }
+        .badge-featured { background: #FEF3C7; color: #92400E; }
+        .badge-pro { background: #E0E7FF; color: #3730A3; }
+        .badge-cons { background: #FFEDD5; color: #9A3412; }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <h2>AGECO Admin Panel</h2>
+        <button class="btn btn-outline" style="color: white; border-color: white;">Logout</button>
+    </header>
+
+    <div class="admin-container">
+        <!-- PRODUCT CMS FORM -->
+        <div class="card">
+            <h3>Manage Product</h3>
+            <form id="productForm" onsubmit="event.preventDefault(); saveProduct();">
+                <input type="hidden" id="productId">
+                
+                <h4 class="section-header">Product Classification</h4>
+                <div class="form-group">
+                    <label>Audience <span style="color:red">*</span></label>
+                    <select id="prodAudience" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Category <span style="color:red">*</span></label>
+                    <select id="prodCat" required disabled>
+                        <option value="">Select Audience First</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Subcategory <span style="color:red">*</span></label>
+                    <select id="prodSubcat" required disabled>
+                        <option value="">Select Category First</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Brand <span style="color:red">*</span></label>
+                    <select id="prodBrand" required></select>
+                </div>
+
+                <h4 class="section-header">Product Information</h4>
+                <div class="form-group">
+                    <label>Product Name <span style="color:red">*</span></label>
+                    <input type="text" id="prodName" placeholder="e.g. Havells Stealth Air Ceiling Fan" required>
+                </div>
+                <div class="form-group">
+                    <label>Product Model / SKU</label>
+                    <input type="text" id="prodModel" placeholder="e.g. HAV-FAN-001">
+                </div>
+                <div class="form-group">
+                    <label>Short Description</label>
+                    <textarea id="prodShortDesc" rows="3" placeholder="Concise summary for product cards and search results..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Detailed Description</label>
+                    <textarea id="prodDetailedDesc" rows="6" placeholder="Full product description for the Product Detail Page..."></textarea>
+                </div>
+
+                <h4 class="section-header">Media</h4>
+                <div class="form-group">
+                    <label>Primary Product Image</label>
+                    <input type="file" id="prodPrimaryImage" accept="image/*" onchange="previewPrimaryImage(event)">
+                    <img id="primaryImgPreview" class="preview-img">
+                    <input type="hidden" id="primaryImgBase64">
+                    <small style="color:#6B7280; display:block; margin-top:4px;">* Required for Published products.</small>
+                </div>
+                <div class="form-group">
+                    <label>Additional Product Images</label>
+                    <input type="file" id="prodAdditionalImages" accept="image/*" multiple onchange="handleAdditionalImages(event)">
+                    <div id="additionalImagesPreview" class="additional-images-grid"></div>
+                </div>
+
+                <h4 class="section-header">Specifications</h4>
+                <div class="form-group">
+                    <div id="specsContainer"></div>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="addSpecRow()">+ Add Specification</button>
+                </div>
+
+                <h4 class="section-header">Applications</h4>
+                <div class="form-group">
+                    <div id="appsContainer"></div>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="addAppRow()">+ Add Application</button>
+                </div>
+
+                <h4 class="section-header">Publishing</h4>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="prodFeatured">
+                    <label for="prodFeatured" style="margin:0;">Featured Product</label>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="prodStatus">
+                        <option value="Published">Published</option>
+                        <option value="Draft">Draft (Unpublished)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Display Order</label>
+                    <input type="number" id="prodDisplayOrder" placeholder="e.g. 1" value="0" min="0">
+                </div>
+
+                <div style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #E5E7EB;">
+                    <button type="submit" class="btn">Save Product</button>
+                    <button type="button" class="btn btn-outline" style="margin-left: 8px;" onclick="resetForm()">Clear</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- PRODUCT DATABASE & FILTERS -->
+        <h3>Product Database</h3>
+        
+        <div class="filter-bar">
+            <input type="text" id="filterSearch" placeholder="Search Name, SKU..." oninput="renderProductList()">
+            <select id="filterAudience" onchange="renderProductList()"><option value="">All Audiences</option></select>
+            <select id="filterCat" onchange="renderProductList()"><option value="">All Categories</option></select>
+            <select id="filterBrand" onchange="renderProductList()"><option value="">All Brands</option></select>
+            <select id="filterStatus" onchange="renderProductList()">
+                <option value="">All Statuses</option>
+                <option value="Published">Published</option>
+                <option value="Draft">Draft</option>
+            </select>
+            <select id="filterFeatured" onchange="renderProductList()">
+                <option value="">All Featured States</option>
+                <option value="true">Featured Only</option>
+                <option value="false">Non-Featured</option>
+            </select>
+        </div>
+
+        <div class="product-list" id="adminProductList"></div>
+    </div>
+
+    <!-- Integration with Shared Backend API -->
+    <script src="../ageco-backend/mock-api/shared-api.js"></script>
+    <script>
+        // Data Caching
+        let allAudiences = [];
+        let allCategories = [];
+        let allSubcategories = [];
+        let allBrands = [];
+        let allProductsData = [];
+        
+        // State for additional images
+        let additionalImagesArray = [];
+
+        async function initAdmin() {
+            allBrands = await api.request('brands');
+            allAudiences = await api.request('audiences');
+            allCategories = await api.request('categories');
+            allSubcategories = await api.request('subcategories');
+
+            // Populate Form Dropdowns
+            document.getElementById('prodBrand').innerHTML = '<option value="">Select Brand</option>' + allBrands.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+            const audSelect = document.getElementById('prodAudience');
+            audSelect.innerHTML = '<option value="">Select Audience</option>' + allAudiences.map(a => `<option value="${a.id}">${a.name}</option>`).join('');
+            
+            // Populate Filter Dropdowns
+            document.getElementById('filterAudience').innerHTML = '<option value="">All Audiences</option>' + allAudiences.map(a => `<option value="${a.id}">${a.name}</option>`).join('');
+            document.getElementById('filterCat').innerHTML = '<option value="">All Categories</option>' + allCategories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            document.getElementById('filterBrand').innerHTML = '<option value="">All Brands</option>' + allBrands.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+            
+            // Attach cascading event listeners
+            audSelect.addEventListener('change', (e) => loadCategoriesByAudience(e.target.value));
+            document.getElementById('prodCat').addEventListener('change', (e) => loadSubcategoriesByCategory(e.target.value));
+
+            loadProducts();
+        }
+
+        /* ==========================================================================
+           DEPENDENT DROPDOWN LOGIC
+           ========================================================================== */
+        function loadCategoriesByAudience(audId, selectedCatId = null) {
+            const catSelect = document.getElementById('prodCat');
+            resetSubcategory();
+
+            if (!audId) {
+                resetCategory();
+                return;
+            }
+
+            const filteredCats = allCategories.filter(c => c.audId === audId);
+            catSelect.innerHTML = '<option value="">Select Category</option>' + filteredCats.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            catSelect.disabled = false;
+
+            if (selectedCatId) catSelect.value = selectedCatId;
+        }
+
+        function loadSubcategoriesByCategory(catId, selectedSubcatId = null) {
+            const subcatSelect = document.getElementById('prodSubcat');
+            
+            if (!catId) {
+                resetSubcategory();
+                return;
+            }
+
+            const filteredSubcats = allSubcategories.filter(s => s.catId === catId);
+            
+            if (filteredSubcats.length === 0) {
+                subcatSelect.innerHTML = '<option value="">No subcategories available</option>';
+                subcatSelect.disabled = true;
+                subcatSelect.required = false;
+            } else {
+                subcatSelect.innerHTML = '<option value="">Select Subcategory</option>' + filteredSubcats.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+                subcatSelect.disabled = false;
+                subcatSelect.required = true;
+            }
+
+            if (selectedSubcatId) subcatSelect.value = selectedSubcatId;
+        }
+
+        function resetCategory() {
+            const catSelect = document.getElementById('prodCat');
+            catSelect.innerHTML = '<option value="">Select Audience First</option>';
+            catSelect.disabled = true;
+        }
+
+        function resetSubcategory() {
+            const subcatSelect = document.getElementById('prodSubcat');
+            subcatSelect.innerHTML = '<option value="">Select Category First</option>';
+            subcatSelect.disabled = true;
+        }
+
+        /* ==========================================================================
+           DYNAMIC REPEATABLE FIELDS (SPECS & APPS)
+           ========================================================================== */
+        function addSpecRow(name = '', val = '') {
+            const container = document.getElementById('specsContainer');
+            const row = document.createElement('div');
+            row.className = 'dynamic-row';
+            row.innerHTML = `
+                <input type="text" placeholder="Specification (e.g. Voltage)" value="${name}" class="spec-name" required>
+                <input type="text" placeholder="Value (e.g. 220V)" value="${val}" class="spec-val" required>
+                <button type="button" class="btn-remove" onclick="this.parentElement.remove()" title="Remove Specification">✕</button>
+            `;
+            container.appendChild(row);
+        }
+
+        function addAppRow(val = '') {
+            const container = document.getElementById('appsContainer');
+            const row = document.createElement('div');
+            row.className = 'dynamic-row';
+            row.innerHTML = `
+                <input type="text" placeholder="Application (e.g. Commercial)" value="${val}" class="app-val" required>
+                <button type="button" class="btn-remove" onclick="this.parentElement.remove()" title="Remove Application">✕</button>
+            `;
+            container.appendChild(row);
+        }
+
+        function extractSpecs() {
+            const specs = [];
+            document.querySelectorAll('#specsContainer .dynamic-row').forEach(row => {
+                const name = row.querySelector('.spec-name').value.trim();
+                const value = row.querySelector('.spec-val').value.trim();
+                if (name && value) specs.push({ name, value });
+            });
+            return specs;
+        }
+
+        function extractApps() {
+            const apps = [];
+            document.querySelectorAll('#appsContainer .dynamic-row').forEach(row => {
+                const val = row.querySelector('.app-val').value.trim();
+                if (val) apps.push(val);
+            });
+            return apps;
+        }
+
+        /* ==========================================================================
+           MEDIA HANDLING
+           ========================================================================== */
+        function previewPrimaryImage(event) {
+            const file = event.target.files[0];
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('primaryImgBase64').value = e.target.result;
+                const preview = document.getElementById('primaryImgPreview');
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+            };
+            if(file) reader.readAsDataURL(file);
+        }
+
+        function handleAdditionalImages(event) {
+            const files = event.target.files;
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    additionalImagesArray.push(e.target.result);
+                    renderAdditionalImages();
+                };
+                reader.readAsDataURL(file);
+            });
+            event.target.value = ''; // Reset input to allow selecting same files again
+        }
+
+        function removeAdditionalImage(index) {
+            additionalImagesArray.splice(index, 1);
+            renderAdditionalImages();
+        }
+
+        function renderAdditionalImages() {
+            const container = document.getElementById('additionalImagesPreview');
+            container.innerHTML = additionalImagesArray.map((imgBase64, idx) => `
+                <div class="thumbnail-wrapper">
+                    <img src="${imgBase64}" alt="Additional Image ${idx + 1}">
+                    <button type="button" class="thumbnail-remove" onclick="removeAdditionalImage(${idx})">✕</button>
+                </div>
+            `).join('');
+        }
+
+        /* ==========================================================================
+           VALIDATION & SAVING
+           ========================================================================== */
+        function validateProduct() {
+            const audId = document.getElementById('prodAudience').value;
+            const catId = document.getElementById('prodCat').value;
+            const subcatId = document.getElementById('prodSubcat').value;
+            const status = document.getElementById('prodStatus').value;
+            const primaryImg = document.getElementById('primaryImgBase64').value;
+
+            // Hierarchy Validation
+            if (!audId) { alert("Please select an Audience."); return false; }
+            if (!catId) { alert("Please select a Category."); return false; }
+            
+            const catObj = allCategories.find(c => c.id === catId);
+            if (!catObj || catObj.audId !== audId) {
+                alert("The selected Category does not belong to the selected Audience."); return false; 
+            }
+
+            const subcatsForCat = allSubcategories.filter(s => s.catId === catId);
+            if (subcatsForCat.length > 0) {
+                if (!subcatId) { alert("Please select a Subcategory."); return false; }
+                const subcatObj = allSubcategories.find(s => s.id === subcatId);
+                if (!subcatObj || subcatObj.catId !== catId) {
+                    alert("The selected Subcategory does not belong to the selected Category."); return false;
+                }
+            }
+
+            // Image Validation
+            if (status === 'Published' && !primaryImg) {
+                alert("Primary Product Image is required for Published products."); return false;
+            }
+            
+            return true;
+        }
+
+        async function saveProduct() {
+            if (!validateProduct()) return;
+
+            const product = {
+                id: document.getElementById('productId').value,
+                audienceId: document.getElementById('prodAudience').value,
+                catId: document.getElementById('prodCat').value,
+                subcatId: document.getElementById('prodSubcat').value,
+                brandId: document.getElementById('prodBrand').value,
+                
+                name: document.getElementById('prodName').value,
+                model: document.getElementById('prodModel').value,
+                shortDescription: document.getElementById('prodShortDesc').value,
+                description: document.getElementById('prodDetailedDesc').value,
+                
+                primaryImage: document.getElementById('primaryImgBase64').value,
+                additionalImages: additionalImagesArray,
+                
+                specifications: extractSpecs(),
+                applications: extractApps(),
+                
+                featured: document.getElementById('prodFeatured').checked,
+                status: document.getElementById('prodStatus').value,
+                displayOrder: parseInt(document.getElementById('prodDisplayOrder').value, 10) || 0
+            };
+            
+            // Revert field names for backward compatibility if prototype relies on them heavily 
+            // (Setting audId for reverse-lookup compatibility just in case)
+            product.audId = product.audienceId;
+
+            await api.saveProduct(product);
+            resetForm();
+            loadProducts();
+            
+            // Provide explicit feedback via browser alert (as requested for non-technical admins)
+            alert("Product saved successfully.");
+        }
+
+        /* ==========================================================================
+           PRODUCT LIST & FILTERING
+           ========================================================================== */
+        async function loadProducts() {
+            allProductsData = await api.getAllProducts(true); // Fetch all (published + draft)
+            renderProductList();
+        }
+
+        function renderProductList() {
+            const list = document.getElementById('adminProductList');
+            
+            // Get Filter Values
+            const searchStr = document.getElementById('filterSearch').value.toLowerCase();
+            const fAud = document.getElementById('filterAudience').value;
+            const fCat = document.getElementById('filterCat').value;
+            const fBrand = document.getElementById('filterBrand').value;
+            const fStatus = document.getElementById('filterStatus').value;
+            const fFeatured = document.getElementById('filterFeatured').value;
+
+            // Apply Filters
+            const filteredProducts = allProductsData.filter(p => {
+                if (searchStr && !p.name.toLowerCase().includes(searchStr) && !(p.model && p.model.toLowerCase().includes(searchStr))) return false;
+                if (fAud && p.audId !== fAud && p.audienceId !== fAud) return false;
+                if (fCat && p.catId !== fCat) return false;
+                if (fBrand && p.brandId !== fBrand) return false;
+                if (fStatus && p.status !== fStatus) return false;
+                if (fFeatured && String(!!p.featured) !== fFeatured) return false;
+                return true;
+            });
+
+            // Render
+            list.innerHTML = filteredProducts.map(p => {
+                // Lookups for display
+                const catName = allCategories.find(c => c.id === p.catId)?.name || 'Unknown Category';
+                const subcatName = allSubcategories.find(s => s.id === p.subcatId)?.name || 'Unknown Subcategory';
+                const brandName = allBrands.find(b => b.id === p.brandId)?.name || 'Unknown Brand';
+                const audId = p.audienceId || p.audId;
+                const audLabel = audId === 'pro' ? 'Professional' : audId === 'cons' ? 'Consumer' : '';
+
+                return `
+                <div class="product-item">
+                    ${p.primaryImage ? `<img src="${p.primaryImage}">` : (p.image ? `<img src="${p.image}">` : '<div style="height:160px; background:#F3F4F6; display:flex; align-items:center; justify-content:center; margin-bottom:16px; color:#9CA3AF;">No Image</div>')}
+                    
+                    <div class="product-meta">
+                        ${audLabel ? `<span class="status-badge ${audId === 'pro' ? 'badge-pro' : 'badge-cons'}">${audLabel}</span>` : ''}
+                        <span class="status-badge ${p.status === 'Published' ? 'status-pub' : 'status-unpub'}">${p.status}</span>
+                        ${p.featured ? `<span class="status-badge badge-featured">★ Featured</span>` : ''}
+                    </div>
+                    
+                    <h4 style="margin:8px 0 4px 0; color:#111827;">${p.name}</h4>
+                    <div style="font-size: 0.85rem; color:#6B7280; margin-bottom: 16px;">
+                        ${p.model ? `<strong>SKU:</strong> ${p.model}<br>` : ''}
+                        <strong>Brand:</strong> ${brandName}<br>
+                        <strong>Hierarchy:</strong> ${catName} > ${subcatName}
+                    </div>
+                    
+                    <div style="margin-top:auto; display:flex; gap:8px;">
+                        <button class="btn" style="flex:1; font-size:0.85rem; padding:8px;" onclick='editProduct(${JSON.stringify(p)})'>Edit Product</button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            if (filteredProducts.length === 0) {
+                list.innerHTML = '<p style="color:#6B7280; grid-column: 1 / -1;">No products found matching the applied filters.</p>';
+            }
+        }
+
+        /* ==========================================================================
+           EDITING & RESETTING
+           ========================================================================== */
+        function editProduct(p) {
+            // Restore IDs
+            document.getElementById('productId').value = p.id;
+            document.getElementById('prodBrand').value = p.brandId;
+            
+            // Restore Classification / Hierarchy securely (handles older API records)
+            let audienceId = p.audienceId || p.audId;
+            if (!audienceId && p.catId) {
+                const cat = allCategories.find(c => c.id === p.catId);
+                if (cat) audienceId = cat.audId;
+            }
+
+            document.getElementById('prodAudience').value = audienceId || '';
+            
+            if (audienceId) {
+                loadCategoriesByAudience(audienceId, p.catId);
+                if (p.catId) loadSubcategoriesByCategory(p.catId, p.subcatId);
+                else resetSubcategory();
+            } else {
+                resetCategory();
+                resetSubcategory();
+            }
+
+            // Restore Identity & Content
+            document.getElementById('prodName').value = p.name || '';
+            document.getElementById('prodModel').value = p.model || '';
+            document.getElementById('prodShortDesc').value = p.shortDescription || '';
+            document.getElementById('prodDetailedDesc').value = p.description || '';
+
+            // Restore Specifications & Applications
+            document.getElementById('specsContainer').innerHTML = '';
+            if (p.specifications && Array.isArray(p.specifications)) {
+                p.specifications.forEach(spec => addSpecRow(spec.name, spec.value));
+            }
+
+            document.getElementById('appsContainer').innerHTML = '';
+            if (p.applications && Array.isArray(p.applications)) {
+                p.applications.forEach(app => addAppRow(app));
+            }
+
+            // Restore Publishing properties
+            document.getElementById('prodFeatured').checked = !!p.featured;
+            document.getElementById('prodStatus').value = p.status || 'Draft';
+            document.getElementById('prodDisplayOrder').value = p.displayOrder || 0;
+
+            // Restore Primary Image (Fallback to 'image' property from older prototype version)
+            const activePrimary = p.primaryImage || p.image || '';
+            document.getElementById('primaryImgBase64').value = activePrimary;
+            const preview = document.getElementById('primaryImgPreview');
+            if(activePrimary) { preview.src = activePrimary; preview.style.display = 'block'; }
+            else { preview.style.display = 'none'; }
+
+            // Restore Additional Images
+            additionalImagesArray = Array.isArray(p.additionalImages) ? [...p.additionalImages] : [];
+            renderAdditionalImages();
+
+            // Scroll admin back to form
+            document.querySelector('.card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            document.getElementById('productForm').reset();
+            document.getElementById('productId').value = '';
+            
+            document.getElementById('primaryImgBase64').value = '';
+            document.getElementById('primaryImgPreview').style.display = 'none';
+            
+            additionalImagesArray = [];
+            renderAdditionalImages();
+
+            document.getElementById('specsContainer').innerHTML = '';
+            document.getElementById('appsContainer').innerHTML = '';
+
+            resetCategory();
+            resetSubcategory();
+        }
+
+        // Boot
+        initAdmin();
+    </script>
+</body>
+</html>

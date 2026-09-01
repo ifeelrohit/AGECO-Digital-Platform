@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGECO | Products</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           DESIGN SYSTEM & VARIABLES
+           ========================================================================== */
+        :root {
+            --primary-navy: #0A192F;
+            --primary-blue: #1A365D;
+            --accent-orange: #FF6A00;
+            --text-dark: #1A1A1A;
+            --text-muted: #4B5563;
+            --bg-light: #F3F4F6;
+            --bg-white: #FFFFFF;
+            --border-color: #E5E7EB;
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            --transition: all 0.3s ease;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: var(--text-dark); background-color: var(--bg-light); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; line-height: 1.2; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Buttons */
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 28px; font-weight: 600; border-radius: var(--radius-md); cursor: pointer; border: none; transition: var(--transition); font-family: 'Inter', sans-serif; }
+        .btn-primary { background-color: var(--accent-orange); color: var(--bg-white); }
+        .btn-primary:hover { background-color: #E65C00; transform: translateY(-2px); }
+
+        /* ==========================================================================
+           GLOBAL HEADER (MATCHES HOMEPAGE EXACTLY)
+           ========================================================================== */
+        header { position: fixed; top: 0; left: 0; width: 100%; background-color: var(--bg-white); z-index: 1000; transition: var(--transition); border-bottom: 1px solid var(--border-color); }
+        header.sticky { box-shadow: var(--shadow-sm); }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; position: relative; }
+        .logo-container img { height: 32px; width: auto; }
+        
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-dropdown-wrapper { height: 80px; display: flex; align-items: center; }
+        .nav-item { font-weight: 500; color: var(--text-dark); position: relative; padding: 8px 0; background: transparent; border: none; font-family: inherit; font-size: 1rem; cursor: pointer; display: flex; align-items: center; }
+        .nav-item::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0%; height: 2px; background-color: var(--accent-orange); transition: var(--transition); }
+        .nav-dropdown-wrapper:hover .nav-item::after, .nav-dropdown-wrapper.active .nav-item::after { width: 100%; }
+
+        .mega-menu { position: absolute; top: 80px; left: 50%; transform: translate(-50%, 10px); width: 900px; max-width: 95vw; background: var(--bg-white); box-shadow: var(--shadow-md); border-radius: 0 0 var(--radius-md) var(--radius-md); border: 1px solid var(--border-color); border-top: 2px solid var(--accent-orange); display: flex; opacity: 0; visibility: hidden; transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 100; cursor: default; }
+        .nav-dropdown-wrapper:hover .mega-menu, .nav-dropdown-wrapper.active .mega-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+        .mega-menu-left { width: 35%; background: var(--bg-light); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 16px 0; }
+        .mega-menu-l1-item { padding: 14px 24px; text-align: left; background: transparent; border: none; border-left: 3px solid transparent; font-family: inherit; font-size: 0.95rem; font-weight: 600; color: var(--text-dark); cursor: pointer; display: flex; justify-content: space-between; transition: var(--transition); }
+        .mega-menu-l1-item:hover, .mega-menu-l1-item.active { background: var(--bg-white); border-left-color: var(--accent-orange); color: var(--accent-orange); }
+        .mega-menu-right { width: 65%; padding: 24px 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 24px; align-content: start; max-height: 450px; overflow-y: auto; }
+        .mega-menu-l2-item { color: var(--text-muted); font-size: 0.95rem; padding: 6px 0; transition: var(--transition); }
+        .mega-menu-l2-item:hover { color: var(--accent-orange); padding-left: 4px; }
+
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .header-search-wrapper { position: relative; display: flex; align-items: center; }
+        .search-trigger { display: flex; align-items: center; gap: 8px; background: var(--bg-light); padding: 10px 24px; border-radius: 30px; cursor: pointer; border: 1px solid var(--border-color); color: var(--text-muted); transition: var(--transition); font-weight: 500; }
+        .search-trigger:hover { border-color: var(--primary-navy); color: var(--primary-navy); }
+        
+        .search-dropdown { position: absolute; top: 120%; right: 0; width: 320px; background: var(--bg-white); box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; opacity: 0; visibility: hidden; transition: var(--transition); z-index: 2000; transform: translateY(10px); }
+        .search-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
+        .search-dropdown input { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 1rem; margin-bottom: 12px; outline: none; }
+        
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-navy); }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu-overlay { position: fixed; top: 80px; left: 0; width: 100%; height: calc(100vh - 80px); background: var(--bg-white); z-index: 999; overflow-y: auto; transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); padding-top: 16px; visibility: hidden; }
+        .mobile-menu-overlay.active { transform: translateX(0); visibility: visible; }
+        .mobile-accordion { border-bottom: 1px solid var(--border-color); }
+        .mobile-accordion-btn { width: 100%; display: flex; justify-content: space-between; padding: 24px 0; background: none; border: none; font-size: 1.1rem; font-weight: 600; color: var(--primary-navy); cursor: pointer; }
+        .mobile-accordion-content { display: none; flex-direction: column; padding-bottom: 16px; }
+        .mobile-accordion.active .mobile-accordion-content { display: flex; }
+        .mobile-sub-accordion { border-bottom: 1px solid var(--border-color); margin-left: 16px; }
+        .mobile-sub-accordion:last-child { border-bottom: none; }
+        .mobile-sub-accordion-btn { width: 100%; display: flex; justify-content: space-between; padding: 16px 0; background: none; border: none; font-size: 1rem; font-weight: 500; color: var(--primary-navy); cursor: pointer; }
+        .mobile-sub-accordion-content { display: none; flex-direction: column; padding-bottom: 16px; gap: 12px; }
+        .mobile-sub-accordion.active .mobile-sub-accordion-content { display: flex; }
+        .mobile-sub-accordion-content a { color: var(--text-muted); font-size: 0.95rem; padding-left: 16px; }
+
+        /* ==========================================================================
+           BREADCRUMB & PRODUCT CATALOGUE
+           ========================================================================== */
+        .breadcrumb-container { margin-top: 80px; padding: 40px 0 20px 0; background-color: var(--bg-light); }
+        .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 500; color: var(--text-muted); flex-wrap: wrap; }
+        .breadcrumb a { color: var(--text-muted); transition: var(--transition); }
+        .breadcrumb a:hover { color: var(--primary-navy); }
+        .breadcrumb .separator { color: #CBD5E1; margin: 0 4px; }
+        .breadcrumb .current { color: var(--accent-orange); font-weight: 600; pointer-events: none; }
+
+        .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-bottom: 80px; }
+        .product-card { background: var(--bg-white); border-radius: var(--radius-lg); border: 1px solid var(--border-color); padding: 24px; display: flex; flex-direction: column; transition: var(--transition); }
+        .product-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); border-color: var(--primary-navy); }
+        
+        .product-image { height: 220px; width: 100%; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; background: #F9FAFB; border-radius: var(--radius-md); }
+        .product-image img { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+        
+        .product-brand { color: var(--primary-navy); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .product-name { font-size: 1.15rem; color: var(--text-dark); margin-bottom: 12px; font-weight: 600; }
+        .product-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; flex-grow: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .product-meta { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); }
+
+        .empty-state { grid-column: 1 / -1; text-align: center; padding: 80px 24px; background: var(--bg-white); border-radius: var(--radius-lg); border: 1px dashed #CBD5E1; }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links, .header-actions .btn, .header-actions .nav-item { display: none; }
+            .mobile-menu-btn { display: block; }
+            .product-grid { grid-template-columns: 1fr; }
+            .breadcrumb-container { padding-top: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+         GLOBAL HEADER (Exact match to V1-Public.html)
+         ========================================================================== -->
+    <header id="main-header">
+        <div class="container header-inner">
+            <a href="V1-Public.html" class="logo-container" aria-label="AGECO Home">
+                <img src="assets/images/ageco-logo.png" alt="AGECO Logo">
+            </a>
+            
+            <nav class="nav-links">
+                <div class="nav-dropdown-wrapper">
+                    <button class="nav-item">For Professionals</button>
+                    <div class="mega-menu">
+                        <div class="mega-menu-left" id="pro-menu-left"></div>
+                        <div class="mega-menu-right" id="pro-menu-right"></div>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown-wrapper">
+                    <button class="nav-item">For Consumers</button>
+                    <div class="mega-menu">
+                        <div class="mega-menu-left" id="cons-menu-left"></div>
+                        <div class="mega-menu-right" id="cons-menu-right"></div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="header-actions">
+                <div class="header-search-wrapper">
+                    <div class="search-trigger" onclick="toggleSearch()">
+                        <span style="font-size: 1.2rem;">🔍</span> Search AGECO
+                    </div>
+                    <div class="search-dropdown" id="searchDropdown">
+                        <form onsubmit="event.preventDefault(); toggleSearch();" style="display:flex; flex-direction:column; gap:12px;">
+                            <input type="text" id="searchInput" placeholder="Search products, brands...">
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 10px;">Search</button>
+                        </form>
+                    </div>
+                </div>
+                <a href="javascript:void(0)" class="nav-item" style="font-weight: 600;">🌐 India</a>
+                <a href="javascript:void(0)" class="btn btn-primary">Enquire Now</a>
+                <button class="mobile-menu-btn" aria-label="Toggle Mobile Menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="container">
+            <div class="mobile-accordion">
+                <button class="mobile-accordion-btn">For Professionals <span class="acc-icon">+</span></button>
+                <div class="mobile-accordion-content" id="mobile-pro-content"></div>
+            </div>
+            <div class="mobile-accordion">
+                <button class="mobile-accordion-btn">For Consumers <span class="acc-icon">+</span></button>
+                <div class="mobile-accordion-content" id="mobile-cons-content"></div>
+            </div>
+            <a href="javascript:void(0)" class="mobile-accordion-btn" style="text-decoration: none; border-bottom: none;">🌐 India</a>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         CLEAN BREADCRUMB
+         ========================================================================== -->
+    <div class="breadcrumb-container">
+        <div class="container">
+            <nav class="breadcrumb" id="dynamicBreadcrumb" aria-label="Breadcrumb">
+                <!-- Breadcrumbs dynamically injected here -->
+            </nav>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         PRODUCT CATALOGUE GRID
+         ========================================================================== -->
+    <div style="background: var(--bg-light); min-height: 60vh; padding-top: 20px;">
+        <div class="container">
+            <div class="product-grid" id="catalogueGrid">
+                <!-- Products dynamically injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Shared API Integration -->
+    <script src="../ageco-backend/mock-api/shared-api.js"></script>
+    <script>
+        /* ==========================================================================
+           HEADER / MENU RENDERING
+           ========================================================================== */
+        function renderMegaMenu(data, leftContainerId, rightContainerId) {
+            const leftContainer = document.getElementById(leftContainerId);
+            const rightContainer = document.getElementById(rightContainerId);
+            leftContainer.innerHTML = '';
+            
+            function activateMenu(index) {
+                Array.from(leftContainer.children).forEach((btn, i) => btn.classList.toggle('active', i === index));
+                rightContainer.innerHTML = '';
+                
+                if(data[index] && data[index].subs) {
+                    data[index].subs.forEach(sub => {
+                        const a = document.createElement('a');
+                        a.href = `products.html?subcategory=${encodeURIComponent(sub)}`;
+                        a.className = 'mega-menu-l2-item';
+                        a.textContent = sub;
+                        rightContainer.appendChild(a);
+                    });
+                }
+            }
+
+            data.forEach((cat, index) => {
+                const btn = document.createElement('button');
+                btn.className = `mega-menu-l1-item ${index === 0 ? 'active' : ''}`;
+                btn.innerHTML = `${cat.title} <span style="font-size:16px; margin-left:auto;">›</span>`;
+                btn.addEventListener('mouseenter', () => activateMenu(index));
+                btn.addEventListener('focus', () => activateMenu(index));
+                leftContainer.appendChild(btn);
+            });
+            if (data.length > 0) activateMenu(0);
+        }
+
+        function renderMobileMenu(data, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            data.forEach(cat => {
+                const acc = document.createElement('div');
+                acc.className = 'mobile-sub-accordion';
+                
+                const btn = document.createElement('button');
+                btn.className = 'mobile-sub-accordion-btn';
+                btn.innerHTML = `${cat.title} <span class="sub-acc-icon" style="font-size:1.2rem;">+</span>`;
+                
+                const content = document.createElement('div');
+                content.className = 'mobile-sub-accordion-content';
+                
+                if(cat.subs) {
+                    cat.subs.forEach(sub => {
+                        const a = document.createElement('a');
+                        a.href = `products.html?subcategory=${encodeURIComponent(sub)}`;
+                        a.textContent = sub;
+                        content.appendChild(a);
+                    });
+                }
+
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    acc.classList.toggle('active');
+                    btn.querySelector('.sub-acc-icon').textContent = acc.classList.contains('active') ? '−' : '+';
+                });
+
+                acc.appendChild(btn);
+                acc.appendChild(content);
+                container.appendChild(acc);
+            });
+        }
+
+        /* ==========================================================================
+           PRODUCT CATALOGUE LOGIC (BREADCRUMB & GRID)
+           ========================================================================== */
+        async function loadCatalogue() {
+            const params = new URLSearchParams(window.location.search);
+            const subcategoryQuery = params.get('subcategory');
+
+            const bcEl = document.getElementById('dynamicBreadcrumb');
+            const gridEl = document.getElementById('catalogueGrid');
+
+            // Handle missing URL Parameter
+            if (!subcategoryQuery) {
+                bcEl.innerHTML = `<a href="V1-Public.html">Home</a><span class="separator">›</span><span class="current">Products</span>`;
+                gridEl.innerHTML = `
+                    <div class="empty-state">
+                        <span style="font-size: 3rem; display: block; margin-bottom: 16px;">🔍</span>
+                        <h3 style="color: var(--primary-navy); margin-bottom: 8px;">No Subcategory Selected</h3>
+                        <p style="color: var(--text-muted);">Please navigate to this page using the main menu.</p>
+                        <a href="V1-Public.html" class="btn btn-primary" style="margin-top: 16px;">Return Home</a>
+                    </div>`;
+                return;
+            }
+
+            try {
+                // Load core API data safely
+                const allSubcats = await api.request('subcategories');
+                const allCategories = await api.request('categories');
+                const allAudiences = await api.request('audiences');
+                const allBrands = await api.request('brands');
+                const allProducts = await api.getAllProducts();
+
+                // Exact match logic
+                const targetSubcat = allSubcats.find(s => s.name.trim().toLowerCase() === subcategoryQuery.trim().toLowerCase());
+
+                if (!targetSubcat) {
+                    bcEl.innerHTML = `<a href="V1-Public.html">Home</a><span class="separator">›</span><span class="current">Unknown Category</span>`;
+                    gridEl.innerHTML = `<div class="empty-state"><h3 style="color:var(--primary-navy);">Subcategory not found in database.</h3></div>`;
+                    return;
+                }
+
+                // Resolve Data-Aware Breadcrumb Relationships
+                const targetCat = allCategories.find(c => c.id === targetSubcat.catId);
+                const targetAud = targetCat ? allAudiences.find(a => a.id === targetCat.audId) : null;
+
+                const audName = targetAud ? (targetAud.id === 'cons' ? 'Consumer' : 'Professional') : 'Products';
+                const catName = targetCat ? targetCat.name : 'Unknown';
+
+                bcEl.innerHTML = `
+                    <a href="V1-Public.html">Home</a>
+                    <span class="separator">›</span>
+                    <a href="javascript:void(0)">${audName}</a>
+                    <span class="separator">›</span>
+                    <a href="javascript:void(0)">${catName}</a>
+                    <span class="separator">›</span>
+                    <span class="current">${targetSubcat.name}</span>
+                `;
+                
+                // Filter Products securely (api.getAllProducts() intrinsically excludes Drafts)
+                const filteredProducts = allProducts.filter(p => p.subcatId === targetSubcat.id);
+
+                if (filteredProducts.length === 0) {
+                    gridEl.innerHTML = `
+                        <div class="empty-state">
+                            <span style="font-size: 3rem; display: block; margin-bottom: 16px;">🔍</span>
+                            <h3 style="color: var(--primary-navy); font-size: 1.5rem; margin-bottom: 8px;">No Products Found</h3>
+                            <p style="color: var(--text-muted);">No published products are currently available in ${targetSubcat.name}.</p>
+                        </div>`;
+                    return;
+                }
+
+                // Render Clean Product Grid (No Counts)
+                gridEl.innerHTML = filteredProducts.map(prod => {
+                    const brand = allBrands.find(b => b.id === prod.brandId);
+                    const brandName = brand ? brand.name : 'AGECO';
+                    const imgSrc = prod.primaryImage || prod.image || '';
+
+                    return `
+                        <div class="product-card">
+                            <div class="product-image">
+                                ${imgSrc ? `<img src="${imgSrc}" alt="${prod.name}">` : `<span style="color:#9CA3AF; font-size:0.85rem;">No Image Available</span>`}
+                            </div>
+                            <div class="product-brand">${brandName}</div>
+                            <h3 class="product-name">${prod.name}</h3>
+                            <div class="product-meta">
+                                ${prod.model ? `SKU: ${prod.model}` : `Category: ${targetSubcat.name}`}
+                            </div>
+                            <p class="product-desc">${prod.shortDescription || 'High-performance reliable product solution for your application.'}</p>
+                            
+                            <div style="margin-top: auto; display: flex; gap: 12px;">
+                                <a href="javascript:void(0)" class="btn btn-outline" style="flex: 1; padding: 10px; font-size: 0.9rem;" onclick="alert('Enquiry form would open for: ${prod.name}')">Enquire Now</a>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            } catch (err) {
+                console.error(err);
+                gridEl.innerHTML = `<div class="empty-state"><h3 style="color:var(--primary-navy);">Error loading catalogue.</h3><p style="color:var(--text-muted);">Ensure backend API is running.</p></div>`;
+            }
+        }
+
+        /* ==========================================================================
+           HEADER INTERACTIVITY INITIALIZATION
+           ========================================================================== */
+        async function initNavigation() {
+            if (window.api && typeof window.api.getMenuStructure === 'function') {
+                const proMenuAPI = await window.api.getMenuStructure('pro');
+                const consMenuAPI = await window.api.getMenuStructure('cons');
+                renderMegaMenu(proMenuAPI, 'pro-menu-left', 'pro-menu-right');
+                renderMegaMenu(consMenuAPI, 'cons-menu-left', 'cons-menu-right');
+                renderMobileMenu(proMenuAPI, 'mobile-pro-content');
+                renderMobileMenu(consMenuAPI, 'mobile-cons-content');
+            }
+        }
+
+        // Header Behaviors
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) header.classList.add('sticky');
+            else header.classList.remove('sticky');
+        });
+
+        const dropdownWrappers = document.querySelectorAll('.nav-dropdown-wrapper');
+        dropdownWrappers.forEach(wrapper => {
+            wrapper.querySelector('.nav-item').addEventListener('click', (e) => {
+                e.stopPropagation();
+                dropdownWrappers.forEach(w => { if (w !== wrapper) w.classList.remove('active'); });
+                wrapper.classList.toggle('active');
+            });
+        });
+
+        document.addEventListener('click', () => dropdownWrappers.forEach(w => w.classList.remove('active')));
+
+        const searchDropdown = document.getElementById('searchDropdown');
+        const searchInput = document.getElementById('searchInput');
+        function toggleSearch() {
+            searchDropdown.classList.toggle('active');
+            if(searchDropdown.classList.contains('active')) setTimeout(() => searchInput.focus(), 100);
+        }
+        document.addEventListener('click', (e) => {
+            if(!e.target.closest('.header-search-wrapper')) searchDropdown.classList.remove('active');
+        });
+
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuOverlay.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mobileMenuOverlay.classList.contains('active') ? '✕' : '☰';
+        });
+
+        const accordions = document.querySelectorAll('.mobile-accordion-btn');
+        accordions.forEach(acc => {
+            acc.addEventListener('click', () => {
+                const parent = acc.parentElement;
+                parent.classList.toggle('active');
+                const icon = acc.querySelector('.acc-icon');
+                if (icon) icon.textContent = parent.classList.contains('active') ? '−' : '+';
+            });
+        });
+
+        // Boot
+        initNavigation();
+        loadCatalogue();
+    </script>
+</body>
+</html>
