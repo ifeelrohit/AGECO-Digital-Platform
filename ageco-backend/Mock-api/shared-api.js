@@ -114,6 +114,10 @@ class AgecoBackendAPI {
         return products.filter(p => p.status === 'Published');
     }
 
+    async getAllBrands() {
+        return this.request('brands');
+    }
+
     async saveProduct(product) {
         return product.id ? this.request('products', 'PUT', product) : this.request('products', 'POST', product);
     }
