@@ -101,6 +101,7 @@
         .mobile-sub-accordion { border-bottom: 1px solid var(--border-color); margin-left: 16px; }
         .mobile-sub-accordion:last-child { border-bottom: none; }
         .mobile-sub-accordion-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 16px 0; background: none; border: none; font-size: 1rem; font-weight: 500; color: var(--primary-navy); cursor: pointer; font-family: inherit; }
+        .mobile-sub-accordion-toggle { width:48px; height:52px; display:flex; align-items:center; justify-content:center; background:none; border:none; color:var(--primary-navy); cursor:pointer; font-family:'Inter',sans-serif; }
         .mobile-sub-accordion-content { display: none; flex-direction: column; padding-bottom: 16px; gap: 12px; }
         .mobile-sub-accordion.active .mobile-sub-accordion-content { display: flex; }
         .mobile-sub-accordion-content a { color: var(--text-muted); font-size: 0.95rem; padding-left: 16px; text-decoration: none; transition: var(--transition); }
@@ -123,6 +124,15 @@
         .gateway-section { background-color: var(--bg-light); padding-top: 80px; }
         .gateway-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
         .gateway-card { border-radius: var(--radius-xl); background: var(--bg-white); display: flex; flex-direction: column; border: 1px solid var(--border-color); transition: var(--transition); overflow: hidden; box-shadow: var(--shadow-sm); }
+        .gateway-card-clickable {
+            cursor: pointer;
+        }
+
+        .gateway-card-clickable:focus-visible {
+            outline: 3px solid var(--accent-orange);
+            outline-offset: 4px;
+        }
+
         .gateway-card:hover { box-shadow: var(--shadow-lg); border-color: transparent; transform: translateY(-4px); }
         .gateway-image { width: 100%; height: 320px; overflow: hidden; position: relative; background: var(--bg-light); border-bottom: 1px solid var(--border-color); }
         .gateway-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
@@ -303,98 +313,169 @@
         /* Utility for JS animations */
         .fade-in { animation: fadeIn 0.25s ease forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-    </style>
+    
+
+        /* ==========================================================================
+           1. HEADER & MEGA-MENU
+           ========================================================================== */
+        header { position: fixed; top: 0; left: 0; width: 100%; background-color: var(--bg-white); z-index: 1000; transition: var(--transition); border-bottom: 1px solid var(--border-color); }
+        header.sticky { box-shadow: var(--shadow-sm); }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; position: relative; }
+        .logo-container img { height: 32px; width: auto; }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-dropdown-wrapper { height: 80px; display: flex; align-items: center; }
+        .nav-item { font-weight: 500; color: var(--text-dark); position: relative; padding: 8px 0; background: transparent; border: none; font-family: inherit; font-size: 1rem; cursor: pointer; display: flex; align-items: center; }
+        .nav-item::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0%; height: 2px; background-color: var(--accent-orange); transition: var(--transition); }
+        .nav-dropdown-wrapper:hover .nav-item::after, .nav-dropdown-wrapper.active .nav-item::after, .nav-dropdown-wrapper:focus-within .nav-item::after { width: 100%; }
+        .mega-menu { position: absolute; top: 80px; left: 50%; transform: translate(-50%, 10px); width: 900px; max-width: 95vw; background: var(--bg-white); box-shadow: var(--shadow-md); border-radius: 0 0 var(--radius-md) var(--radius-md); border: 1px solid var(--border-color); border-top: 2px solid var(--accent-orange); display: flex; opacity: 0; visibility: hidden; transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 100; cursor: default; }
+        .nav-dropdown-wrapper:hover .mega-menu, .nav-dropdown-wrapper.active .mega-menu, .nav-dropdown-wrapper:focus-within .mega-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+        .mega-menu-left { width: 35%; background: var(--bg-light); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 16px 0; }
+        .mega-menu-l1-item { padding: 14px 24px; text-align: left; background: transparent; border: none; border-left: 3px solid transparent; font-family: inherit; font-size: 0.95rem; font-weight: 600; color: var(--text-dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: var(--transition); }
+        .mega-menu-l1-item:hover, .mega-menu-l1-item:focus, .mega-menu-l1-item.active { background: var(--bg-white); border-left-color: var(--accent-orange); color: var(--accent-orange); outline: none; }
+        .mega-menu-right { width: 65%; padding: 24px 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 24px; align-content: start; max-height: 400px; overflow-y: auto; }
+        .mega-menu-right::-webkit-scrollbar { width: 6px; }
+        .mega-menu-right::-webkit-scrollbar-track { background: transparent; }
+        .mega-menu-right::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
+        .mega-menu-right::-webkit-scrollbar-thumb:hover { background: #CBD5E1; }
+        .mega-menu-l2-item { color: var(--text-muted); font-size: 0.95rem; text-decoration: none; padding: 6px 0; transition: var(--transition); }
+        .mega-menu-l2-item:hover, .mega-menu-l2-item:focus { color: var(--accent-orange); padding-left: 4px; outline: none; }
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .search-trigger { display: flex; align-items: center; gap: 8px; background: var(--bg-light); padding: 10px 24px; border-radius: 30px; cursor: pointer; border: 1px solid var(--border-color); color: var(--text-muted); transition: var(--transition); font-weight: 500; }
+        .search-trigger:hover { border-color: var(--primary-navy); color: var(--primary-navy); }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+        .header-search-wrapper { position: relative; display: flex; align-items: center; }
+        .search-dropdown { position: absolute; top: 120%; right: 0; width: 320px; background: var(--bg-white); box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; opacity: 0; visibility: hidden; transition: var(--transition); z-index: 2000; transform: translateY(10px); }
+        .search-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
+        .search-dropdown input { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 1rem; margin-bottom: 12px; outline: none; transition: var(--transition); }
+        .search-dropdown input:focus { border-color: var(--accent-orange); }
+        .mobile-menu-overlay { position: fixed; top: 80px; left: 0; width: 100%; height: calc(100vh - 80px); background: var(--bg-white); z-index: 999; overflow-y: auto; transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); padding-top: 16px; visibility: hidden; }
+        .mobile-menu-overlay.active { transform: translateX(0); visibility: visible; }
+        .mobile-accordion { border-bottom: 1px solid var(--border-color); }
+        .mobile-accordion-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 24px 0; background: none; border: none; font-size: 1.1rem; font-weight: 600; color: var(--primary-navy); cursor: pointer; font-family: inherit; }
+        .mobile-accordion-content { display: none; flex-direction: column; padding-bottom: 16px; }
+        .mobile-accordion.active .mobile-accordion-content { display: flex; }
+        .mobile-accordion-content a { padding: 8px 0; color: var(--text-muted); font-size: 0.95rem; }
+        .mobile-accordion-content a:hover { color: var(--accent-orange); }
+        .mobile-sub-accordion-content { display: none; flex-direction: column; padding: 0 0 8px 16px; }
+        .mobile-sub-accordion.active .mobile-sub-accordion-content { display: flex; }
+        @media (max-width: 768px) {
+            .nav-links, .header-actions .btn, .header-actions .nav-item { display: none; }
+            .mobile-menu-btn { display: block; color: var(--primary-navy); }
+        }
+
+    
+        /* ==========================================================================
+           HEADER ALIGNMENT — MATCH PROFESSIONAL / CONSUMER PAGES
+           ========================================================================== */
+        #main-header .header-inner {
+            width: 92%;
+            max-width: none;
+            margin: 0 auto;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        #main-header .header-actions {
+            gap: 20px;
+        }
+
+        #main-header .header-actions > .btn.btn-primary {
+            background: transparent;
+            color: var(--text-dark);
+            padding: 8px 0;
+            border-radius: 0;
+            font-weight: 500;
+        }
+
+        #main-header .header-actions > .btn.btn-primary:hover {
+            background: transparent;
+            color: var(--accent-orange);
+        }
+
+        #main-header .header-search-wrapper {
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 768px) {
+            #main-header .header-inner {
+                width: 92%;
+            }
+        }
+</style>
 </head>
 <body>
 
     <!-- ==========================================================================
          01. HEADER & MEGA-MENU
          ========================================================================== -->
-    <header id="main-header">
-        <div class="container header-inner">
-            <a href="#" class="logo-container" aria-label="AGECO Home">
-                <img src="assets/images/ageco-logo.png" alt="AGECO Logo">
-            </a>
-            
-            <nav class="nav-links">
-                <!-- Dropdown: Professionals -->
-                <div class="nav-dropdown-wrapper">
-                    <button class="nav-item" aria-haspopup="true" aria-expanded="false">
-                        For Professionals
-                    </button>
-                    <div class="mega-menu" aria-label="Professionals submenu">
-                        <div class="mega-menu-left" id="pro-menu-left">
-                            <!-- Populated via JS -->
-                        </div>
-                        <div class="mega-menu-right" id="pro-menu-right">
-                            <!-- Populated via JS -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Dropdown: Consumers -->
-                <div class="nav-dropdown-wrapper">
-                    <button class="nav-item" aria-haspopup="true" aria-expanded="false">
-                        For Consumers
-                    </button>
-                    <div class="mega-menu" aria-label="Consumers submenu">
-                        <div class="mega-menu-left" id="cons-menu-left">
-                            <!-- Populated via JS -->
-                        </div>
-                        <div class="mega-menu-right" id="cons-menu-right">
-                            <!-- Populated via JS -->
-                        </div>
-                    </div>
-                </div>
-            </nav>
-
-            <div class="header-actions">
-                <!-- Search Trigger & Dropdown -->
-                <div class="header-search-wrapper">
-                    <div class="search-trigger" onclick="toggleSearch()" role="button" tabindex="0" aria-label="Toggle search">
-                        <span style="font-size: 1.2rem;">🔍</span> Search AGECO
-                    </div>
-                    <div class="search-dropdown" id="searchDropdown">
-                        <form onsubmit="event.preventDefault(); toggleSearch();" style="display:flex; flex-direction:column; gap:12px;">
-                            <input type="text" id="searchInput" placeholder="Search products, brands...">
-                            <button type="submit" class="btn btn-primary" style="width: 100%;">Search</button>
-                        </form>
-                    </div>
-                </div>
-                
-                <a href="#" class="nav-item" style="font-weight: 600;">🌐 India</a>
-                <a href="#enquiry" class="btn btn-primary">Enquire Now</a>
-                <button class="mobile-menu-btn" aria-label="Toggle Mobile Menu">☰</button>
-            </div>
+    
+         <!-- ==========================================================================
+     GLOBAL HEADER
+     ========================================================================== -->
+<header id="main-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo-container" aria-label="AGECO Home">
+      <img src="assets/images/ageco-logo.png" alt="AGECO Logo">
+    </a>
+    <nav class="nav-links">
+      <div class="nav-dropdown-wrapper">
+        <button class="nav-item" aria-haspopup="true" aria-expanded="false">
+          For Professionals
+        </button>
+        <div class="mega-menu" aria-label="Professionals submenu">
+          <div class="mega-menu-left" id="pro-menu-left"></div>
+          <div class="mega-menu-right" id="pro-menu-right"></div>
         </div>
-    </header>
-
-    <!-- Mobile Menu Expandable Overlay -->
-    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
-        <div class="container">
-            <div class="mobile-accordion">
-                <button class="mobile-accordion-btn" aria-expanded="false">
-                    For Professionals <span class="acc-icon">+</span>
-                </button>
-                <div class="mobile-accordion-content" id="mobile-pro-content">
-                    <!-- Populated via JS -->
-                </div>
-            </div>
-            
-            <div class="mobile-accordion">
-                <button class="mobile-accordion-btn" aria-expanded="false">
-                    For Consumers <span class="acc-icon">+</span>
-                </button>
-                <div class="mobile-accordion-content" id="mobile-cons-content">
-                    <!-- Populated via JS -->
-                </div>
-            </div>
-            
-            <a href="#" class="mobile-accordion-btn" style="text-decoration: none; border-bottom: none;">🌐 India</a>
+      </div>
+      <div class="nav-dropdown-wrapper">
+        <button class="nav-item" aria-haspopup="true" aria-expanded="false">
+          For Consumers
+        </button>
+        <div class="mega-menu" aria-label="Consumers submenu">
+          <div class="mega-menu-left" id="cons-menu-left"></div>
+          <div class="mega-menu-right" id="cons-menu-right"></div>
         </div>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <div class="header-search-wrapper">
+        <div class="search-trigger" onclick="toggleSearch()" role="button" tabindex="0" aria-label="Toggle search">
+          <span style="font-size: 1.2rem;">🔍</span> Search AGECO
+        </div>
+        <div class="search-dropdown" id="searchDropdown">
+          <form onsubmit="event.preventDefault(); toggleSearch();" style="display:flex; flex-direction:column; gap:12px;">
+            <input type="text" id="searchInput" placeholder="Search products, brands...">
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:10px;">Search</button>
+          </form>
+        </div>
+      </div>
+      <a href="#" class="nav-item" style="font-weight:600;">🌐 India</a>
+      <a href="#enquiry" class="btn btn-primary">Enquire Now</a>
+      <button class="mobile-menu-btn" aria-label="Toggle Mobile Menu">☰</button>
     </div>
+  </div>
+</header>
 
-    <!-- ==========================================================================
+<div class="mobile-menu-overlay" id="mobileMenuOverlay">
+  <div class="container">
+    <div class="mobile-accordion">
+      <button class="mobile-accordion-btn">For Professionals <span class="acc-icon">+</span></button>
+      <div class="mobile-accordion-content" id="mobile-pro-content"></div>
+    </div>
+    <div class="mobile-accordion">
+      <button class="mobile-accordion-btn">For Consumers <span class="acc-icon">+</span></button>
+      <div class="mobile-accordion-content" id="mobile-cons-content"></div>
+    </div>
+    <a href="#" class="mobile-accordion-btn" style="text-decoration:none; border-bottom:none;">🌐 India</a>
+  </div>
+</div>
+
+
+
+
+
+
+<!-- ==========================================================================
          02. HERO
          ========================================================================== -->
     <section class="hero" id="hero">
@@ -415,7 +496,7 @@
             <div class="gateway-grid">
                 
                 <!-- Consumer Gateway -->
-                <div class="gateway-card">
+                <div class="gateway-card gateway-card-clickable" data-gateway-href="consumer.html" role="link" tabindex="0" aria-label="Open Consumer Solutions">
                     <div class="gateway-image">
                         <img src="assets/images/consumer-gateway.webp" alt="Consumer Solutions">
                     </div>
@@ -428,19 +509,19 @@
                             </div>
                         </div>
                         <div class="gateway-list">
-                            <a href="#solutions">Bathroom Solutions</a>
-                            <a href="#solutions">Kitchen Solutions</a>
-                            <a href="#solutions">Home Appliances</a>
-                            <a href="#solutions">Electrical Solutions</a>
-                            <a href="#solutions">Lighting Solutions</a>
-                            <a href="#solutions">Smart Home Solutions</a>
+                            <a href="consumer-category.html?category=c_bs" onclick="event.stopPropagation()">Bathroom Solutions</a>
+                            <a href="consumer-category.html?category=c_ks" onclick="event.stopPropagation()">Kitchen Solutions</a>
+                            <a href="consumer-category.html?category=c_ha" onclick="event.stopPropagation()">Home Appliances</a>
+                            <a href="consumer-category.html?category=c_es" onclick="event.stopPropagation()">Electrical Solutions</a>
+                            <a href="consumer-category.html?category=c_ls" onclick="event.stopPropagation()">Lighting Solutions</a>
+                            <a href="consumer-category.html?category=c_sh" onclick="event.stopPropagation()">Smart Home Solutions</a>
                         </div>
-                        <a href="#solutions" class="btn btn-primary btn-arrow">Explore Consumer Solutions</a>
+                        <a href="consumer.html" class="btn btn-primary btn-arrow" onclick="event.stopPropagation()">Explore Consumer Solutions</a>
                     </div>
                 </div>
 
                 <!-- Professional Gateway -->
-                <div class="gateway-card">
+                <div class="gateway-card gateway-card-clickable" data-gateway-href="professional.html" role="link" tabindex="0" aria-label="Open Professional Solutions">
                     <div class="gateway-image">
                         <img src="assets/images/professional-gateway.webp" alt="Professional Solutions">
                     </div>
@@ -453,14 +534,14 @@
                             </div>
                         </div>
                         <div class="gateway-list">
-                            <a href="#solutions">Building Solutions</a>
-                            <a href="#solutions">Commercial Solutions</a>
-                            <a href="#solutions">Electrical Infrastructure</a>
-                            <a href="#solutions">Industrial Automation</a>
-                            <a href="#solutions">Infrastructure Solutions</a>
-                            <a href="#solutions">Project & Consulting</a>
+                            <a href="professional-category.html?category=Building%20Solutions" onclick="event.stopPropagation()">Building Solutions</a>
+                            <a href="professional-category.html?category=Commercial%20Solutions" onclick="event.stopPropagation()">Commercial Solutions</a>
+                            <a href="professional-category.html?category=Electrical%20Infrastructure" onclick="event.stopPropagation()">Electrical Infrastructure</a>
+                            <a href="professional-category.html?category=Industrial%20%26%20Process%20Solutions" onclick="event.stopPropagation()">Industrial Automation</a>
+                            <a href="professional-category.html?category=Infrastructure%20Solutions" onclick="event.stopPropagation()">Infrastructure Solutions</a>
+                            <a href="professional-category.html?category=Project%20%26%20Consulting" onclick="event.stopPropagation()">Project & Consulting</a>
                         </div>
-                        <a href="#solutions" class="btn btn-navy btn-arrow">Explore Professional Solutions</a>
+                        <a href="professional.html" class="btn btn-navy btn-arrow" onclick="event.stopPropagation()">Explore Professional Solutions</a>
                     </div>
                 </div>
 
@@ -777,7 +858,7 @@
          JAVASCRIPT ARCHITECTURE & INTERACTIVITY
          ========================================================================== -->
     <!-- Integration with Shared Backend API -->
-    <script src="../ageco-backend/mock-api/shared-api.js"></script>
+    <script src="../ageco-backend/Mock-api/shared-api.js"></script>
     <script>
         /* ==========================================================================
            1. Header & Mega Menu Data + Logic
@@ -802,6 +883,23 @@
             { title: "Smart Home Solutions", subs: ["Smart Switches", "Smart Lighting", "Smart Plugs", "Smart Doorbells", "Home Automation", "Energy Monitoring", "Smart Climate Control"] }
         ];
 
+            const categoryHref = (cat) => {
+                const consumerCategoryIds = {
+                    'Home Appliances': 'c_ha',
+                    'Electrical Solutions': 'c_es',
+                    'Lighting Solutions': 'c_ls',
+                    'Kitchen Solutions': 'c_ks',
+                    'Bathroom Solutions': 'c_bs',
+                    'Smart Home Solutions': 'c_sh'
+                };
+
+                if (consumerCategoryIds[cat.title]) {
+                    return `consumer-category.html?category=${encodeURIComponent(consumerCategoryIds[cat.title])}`;
+                }
+
+                return `professional-category.html?category=${encodeURIComponent(cat.title)}`;
+            };
+
         function renderMegaMenu(data, leftContainerId, rightContainerId) {
             const leftContainer = document.getElementById(leftContainerId);
             const rightContainer = document.getElementById(rightContainerId);
@@ -816,7 +914,7 @@
                 if(data[index] && data[index].subs) {
                     data[index].subs.forEach(sub => {
                         const a = document.createElement('a');
-                        a.href = `products.html?subcategory=${encodeURIComponent(sub)}`;
+                        a.href = `products.html?subcategory=${encodeURIComponent(sub)}&category=${encodeURIComponent(data[index].title)}`;
                         a.className = 'mega-menu-l2-item fade-in';
                         a.textContent = sub;
                         rightContainer.appendChild(a);
@@ -825,12 +923,13 @@
             }
 
             data.forEach((cat, index) => {
-                const btn = document.createElement('button');
-                btn.className = `mega-menu-l1-item ${index === 0 ? 'active' : ''}`;
-                btn.innerHTML = `${cat.title} <span style="font-size:16px; margin-left:auto;">›</span>`;
-                btn.addEventListener('mouseenter', () => activateMenu(index));
-                btn.addEventListener('focus', () => activateMenu(index));
-                leftContainer.appendChild(btn);
+                const link = document.createElement('a');
+                link.className = `mega-menu-l1-item ${index === 0 ? 'active' : ''}`;
+                link.href = categoryHref(cat);
+                link.innerHTML = `${cat.title} <span style="font-size:16px; margin-left:auto;">›</span>`;
+                link.addEventListener('mouseenter', () => activateMenu(index));
+                link.addEventListener('focus', () => activateMenu(index));
+                leftContainer.appendChild(link);
             });
             activateMenu(0);
         }
@@ -843,9 +942,19 @@
                 const acc = document.createElement('div');
                 acc.className = 'mobile-sub-accordion';
                 
+                const row = document.createElement('div');
+                row.style.cssText = 'display:flex; align-items:center; width:100%;';
+
+                const categoryLink = document.createElement('a');
+                categoryLink.className = 'mobile-sub-accordion-btn';
+                categoryLink.href = categoryHref(cat);
+                categoryLink.style.cssText = 'flex:1; text-decoration:none;';
+                categoryLink.textContent = cat.title;
+
                 const btn = document.createElement('button');
-                btn.className = 'mobile-sub-accordion-btn';
-                btn.innerHTML = `${cat.title} <span class="sub-acc-icon" style="font-size:1.2rem;">+</span>`;
+                btn.type = 'button';
+                btn.className = 'mobile-sub-accordion-toggle';
+                btn.innerHTML = '<span class="sub-acc-icon" style="font-size:1.2rem;">+</span>';
                 
                 const content = document.createElement('div');
                 content.className = 'mobile-sub-accordion-content';
@@ -853,7 +962,7 @@
                 if(cat.subs) {
                     cat.subs.forEach(sub => {
                         const a = document.createElement('a');
-                        a.href = `products.html?subcategory=${encodeURIComponent(sub)}`;
+                        a.href = `products.html?subcategory=${encodeURIComponent(sub)}&category=${encodeURIComponent(cat.title)}`;
                         a.textContent = sub;
                         content.appendChild(a);
                     });
@@ -865,7 +974,9 @@
                     btn.querySelector('.sub-acc-icon').textContent = acc.classList.contains('active') ? '−' : '+';
                 });
 
-                acc.appendChild(btn);
+                row.appendChild(categoryLink);
+                row.appendChild(btn);
+                acc.appendChild(row);
                 acc.appendChild(content);
                 container.appendChild(acc);
             });
@@ -899,88 +1010,30 @@
             renderMobileMenu(consumerMenuData, 'mobile-cons-content');
         }
         
-        initNavigation();
+        // Initialize the homepage mega menus after the header DOM is ready.
+        // Hover behavior is handled by the shared .nav-dropdown-wrapper CSS.
+        document.addEventListener('DOMContentLoaded', () => {
+            initNavigation();
 
-        // Sticky Header
-        const header = document.getElementById('main-header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) header.classList.add('sticky');
-            else header.classList.remove('sticky');
-        });
+            // Consumer / Professional gateway cards open their dedicated landing pages.
+            document.querySelectorAll('.gateway-card-clickable').forEach((card) => {
+                const href = card.dataset.gatewayHref;
+                if (!href) return;
 
-        // Desktop Dropdown Keyboard Access
-        const dropdownWrappers = document.querySelectorAll('.nav-dropdown-wrapper');
-        dropdownWrappers.forEach(wrapper => {
-            const btn = wrapper.querySelector('.nav-item');
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                dropdownWrappers.forEach(w => {
-                    if (w !== wrapper) {
-                        w.classList.remove('active');
-                        w.querySelector('button').setAttribute('aria-expanded', 'false');
+                card.addEventListener('click', (event) => {
+                    // Category links and CTA links keep their own destinations.
+                    if (event.target.closest('a')) return;
+                    window.location.href = href;
+                });
+
+                card.addEventListener('keydown', (event) => {
+                    if (event.target.closest('a')) return;
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        window.location.href = href;
                     }
                 });
-                const isActive = wrapper.classList.toggle('active');
-                btn.setAttribute('aria-expanded', isActive);
             });
-        });
-
-        document.addEventListener('click', () => {
-            dropdownWrappers.forEach(w => {
-                w.classList.remove('active');
-                w.querySelector('button').setAttribute('aria-expanded', 'false');
-            });
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                dropdownWrappers.forEach(w => {
-                    w.classList.remove('active');
-                    w.querySelector('button').setAttribute('aria-expanded', 'false');
-                });
-            }
-        });
-
-        // Mobile Menu Logic
-        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
-        
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenuOverlay.classList.toggle('active');
-            const isExpanded = mobileMenuOverlay.classList.contains('active');
-            mobileMenuBtn.innerHTML = isExpanded ? '✕' : '☰';
-        });
-
-        const accordions = document.querySelectorAll('.mobile-accordion-btn');
-        accordions.forEach(acc => {
-            acc.addEventListener('click', () => {
-                const parent = acc.parentElement;
-                parent.classList.toggle('active');
-                const icon = acc.querySelector('.acc-icon');
-                if (icon) icon.textContent = parent.classList.contains('active') ? '−' : '+';
-                acc.setAttribute('aria-expanded', parent.classList.contains('active'));
-            });
-        });
-
-        /* Search Dropdown Logic */
-        const searchDropdown = document.getElementById('searchDropdown');
-        const searchInput = document.getElementById('searchInput');
-        
-        function toggleSearch() {
-            searchDropdown.classList.toggle('active');
-            if(searchDropdown.classList.contains('active')) {
-                setTimeout(() => searchInput.focus(), 100);
-            }
-        }
-        
-        document.addEventListener('click', (e) => {
-            if(!e.target.closest('.header-search-wrapper')) {
-                searchDropdown.classList.remove('active');
-            }
-        });
-        
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') searchDropdown.classList.remove('active');
         });
 
         /* ==========================================================================
@@ -1255,5 +1308,6 @@
         }
 
     </script>
+
 </body>
 </html>

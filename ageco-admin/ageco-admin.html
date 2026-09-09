@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGECO Admin Panel</title>
+<style>
+:root{
+  --navy:#0A192F;
+  --blue:#1A365D;
+  --orange:#FF6A00;
+  --text:#1A1A1A;
+  --muted:#4B5563;
+  --bg:#F3F4F6;
+  --white:#fff;
+  --border:#E5E7EB;
+  --success:#15803D;
+  --warning:#B45309;
+  --danger:#B91C1C;
+  --info:#1D4ED8;
+  --sidebar:252px;
+  --topbar:72px;
+  --shadow:0 8px 28px rgba(10,25,47,.07);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--bg)}
+body{overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%}
+.app{min-height:100vh}
+.sidebar{
+  position:fixed;z-index:1200;left:0;top:0;bottom:0;width:var(--sidebar);
+  background:var(--navy);color:#fff;display:flex;flex-direction:column;
+  border-right:1px solid rgba(255,255,255,.08)
+}
+.brand{height:var(--topbar);display:flex;align-items:center;padding:0 22px;border-bottom:1px solid rgba(255,255,255,.09)}
+.brand img{width:112px;height:auto;filter:brightness(0) invert(1)}
+.brand-fallback{font-size:24px;font-weight:800;letter-spacing:.08em}
+.nav{padding:16px 12px;overflow:auto;flex:1}
+.nav-label{padding:12px 10px 7px;color:rgba(255,255,255,.46);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.nav-item{
+  width:100%;display:flex;align-items:center;gap:11px;padding:11px 12px;margin:2px 0;
+  border:0;border-radius:9px;background:transparent;color:rgba(255,255,255,.78);text-align:left;font-weight:600;font-size:13px
+}
+.nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav-item.active{background:var(--orange);color:#fff;box-shadow:0 5px 14px rgba(255,106,0,.2)}
+.nav-item .ico{width:20px;text-align:center;font-size:15px;flex:none}
+/* =========================================
+   COLLAPSIBLE SIDEBAR NAVIGATION
+========================================= */
+
+.nav-group{
+  margin:4px 0;
+}
+
+.group-toggle{
+  position:relative;
+  background:transparent;
+  color:rgba(255,255,255,.78);
+}
+
+.group-toggle:hover{
+  background:rgba(255,255,255,.07);
+  color:#fff;
+}
+
+.group-chevron{
+  margin-left:auto;
+  width:20px;
+  height:20px;
+  display:grid;
+  place-items:center;
+  font-size:16px;
+  line-height:1;
+  color:rgba(255,255,255,.55);
+  transition:transform .2s ease;
+}
+
+.collapsible-group.open .group-chevron{
+  transform:rotate(180deg);
+  color:#fff;
+}
+
+
+/* SUBMENU */
+
+.subnav{
+  margin:3px 0 7px;
+  padding-left:18px;
+  overflow:hidden;
+}
+
+.subnav[hidden]{
+  display:none;
+}
+
+
+/* CHILD ITEMS */
+
+.nav-child{
+  padding-left:31px;
+  min-height:42px;
+  font-size:12px;
+  color:rgba(255,255,255,.65);
+}
+
+.nav-child:hover{
+  color:#fff;
+  background:rgba(255,255,255,.06);
+}
+
+.nav-child.active{
+  background:var(--orange);
+  color:#fff;
+  box-shadow:0 5px 14px rgba(255,106,0,.18);
+}
+
+
+/* IMPORTANT:
+   Parent group NEVER becomes orange */
+
+.nav-group .group-toggle.active{
+  background:transparent;
+  color:rgba(255,255,255,.78);
+  box-shadow:none;
+}
+
+
+/* NAV TEXT */
+
+.nav-item .nav-text{
+  min-width:0;
+  flex:1;
+}
+
+
+/* NORMAL PAGE ACTIVE STATE */
+
+.nav-item.page-link.active{
+  background:var(--orange);
+  color:#fff;
+}
+
+.sidebar-footer{padding:12px;border-top:1px solid rgba(255,255,255,.09)}
+.main{margin-left:var(--sidebar);min-height:100vh}
+.topbar{
+  height:var(--topbar);background:#fff;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 28px;
+  position:sticky;top:0;z-index:900
+}
+.mobile-toggle{display:none;border:0;background:transparent;color:var(--navy);font-size:25px;padding:6px}
+.top-title{font-size:14px;font-weight:700;color:var(--navy)}
+.top-actions{display:flex;align-items:center;gap:14px}
+.user{display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.user-text strong{display:block;font-size:12px}.user-text span{display:block;font-size:10px;color:var(--muted)}
+.btn{
+  border:1px solid var(--border);background:#fff;color:var(--navy);padding:10px 15px;border-radius:8px;
+  font-weight:700;font-size:12px;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:7px
+}
+.btn:hover{border-color:#cbd5e1;transform:translateY(-1px)}
+.btn-primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn-primary:hover{background:#e95f00;border-color:#e95f00}
+.btn-dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn-danger{color:var(--danger);border-color:#fecaca;background:#fff}
+.btn-small{padding:7px 10px;font-size:11px}
+.content{padding:28px;max-width:1700px}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:24px}
+.page-head h1{font-size:27px;line-height:1.2;margin:0;color:var(--navy);letter-spacing:-.02em}
+.page-head p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.page{display:none}.page.active{display:block}
+.grid-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:18px;
+  min-height:118px;
+  cursor:pointer;
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+  text-align:left;
+}
+
+.stat:hover{
+  transform:translateY(-2px);
+  border-color:rgba(255,106,0,.45);
+  box-shadow:0 10px 24px rgba(10,25,47,.08);
+}
+
+.stat:focus-visible{
+  outline:3px solid rgba(255,106,0,.28);
+  outline-offset:2px;
+}
+display:flex;justify-content:space-between;align-items:center}.stat-label{font-size:11px;color:var(--muted);font-weight:700}.stat-icon{width:34px;height:34px;border-radius:9px;background:#fff4ec;color:var(--orange);display:grid;place-items:center;font-weight:900}
+.stat-value{font-size:27px;font-weight:800;color:var(--navy);margin-top:9px}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.card-head h2{margin:0;font-size:16px;color:var(--navy)}
+.card-head p{margin:4px 0 0;font-size:11px;color:var(--muted)}
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.search{position:relative;flex:1;min-width:210px}.search input{padding-left:35px}
+.search span{position:absolute;left:12px;top:10px;color:#94a3b8}
+input,select,textarea{
+  width:100%;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--text);
+  padding:11px 12px;outline:none;transition:.2s
+}
+input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,106,0,.11)}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:12px;font-weight:800;color:var(--navy);margin-bottom:7px}
+.field{min-width:0}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.full{grid-column:1/-1}
+.table-wrap{width:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{padding:12px 11px;border-bottom:1px solid var(--border);text-align:left;font-size:12px;vertical-align:middle}
+th{color:#64748b;font-size:10px;text-transform:uppercase;letter-spacing:.06em;background:#fafafa;white-space:nowrap}
+td strong{color:var(--navy)}
+.actions-cell{display:flex;gap:6px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;padding:5px 8px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap}
+.badge-success{background:#dcfce7;color:var(--success)}.badge-warning{background:#fef3c7;color:var(--warning)}.badge-danger{background:#fee2e2;color:var(--danger)}.badge-info{background:#dbeafe;color:var(--info)}.badge-neutral{background:#eef2f7;color:#475569}
+.empty{padding:38px 15px;text-align:center;color:var(--muted);font-size:13px}
+.quick-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.quick-grid .btn{min-height:72px;flex-direction:column}
+.two-col{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kpi-list{display:grid;gap:10px}.kpi-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px}.kpi-row:last-child{border-bottom:0}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.product-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff}
+.product-image{height:170px;background:#f8fafc;display:grid;place-items:center;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover}.product-image .placeholder{font-size:38px;color:#cbd5e1}
+.product-body{padding:14px}.product-body h3{font-size:14px;margin:0 0 6px;color:var(--navy)}.product-meta{font-size:11px;color:var(--muted);line-height:1.7}
+.product-footer{padding:11px 14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:18px;overflow:auto}.tab{border:0;background:transparent;padding:10px 13px;color:var(--muted);font-size:12px;font-weight:800;white-space:nowrap;border-bottom:2px solid transparent}.tab.active{color:var(--orange);border-color:var(--orange)}
+.notice{padding:13px 15px;border-radius:10px;background:#eef7ff;color:#1455a5;font-size:12px;margin-bottom:18px}
+.attribute-row{display:grid;grid-template-columns:1.2fr .8fr .55fr .55fr auto;gap:8px;align-items:end;padding:12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:#fafafa}
+.check{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--muted);height:42px}.check input{width:auto}
+.template-preview{border:1px dashed #cbd5e1;border-radius:10px;padding:15px;background:#fafafa}
+.media-uploader{border:1.5px dashed #cbd5e1;border-radius:12px;padding:22px;text-align:center;background:#fafafa}
+.media-uploader.drag{border-color:var(--orange);background:#fff7f0}
+.media-uploader strong{display:block;color:var(--navy);font-size:13px}.media-uploader span{display:block;color:var(--muted);font-size:11px;margin:5px 0 12px}
+.media-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.media-item{position:relative;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:#fff}.media-item img,.media-item video{display:block;width:100%;height:125px;object-fit:cover;background:#f8fafc}.media-info{padding:8px;font-size:10px;color:var(--muted)}.media-remove{position:absolute;right:6px;top:6px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(10,25,47,.85);color:#fff}
+.preview-image{width:100%;max-height:240px;object-fit:contain;background:#f8fafc;border-radius:9px;border:1px solid var(--border)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,25,47,.58);z-index:2000;display:none;padding:22px;overflow:auto}
+.modal-backdrop.open{display:flex;align-items:center;justify-content:center}
+.modal{width:min(980px,100%);max-height:calc(100vh - 44px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 25px 70px rgba(0,0,0,.25)}
+.modal.large{width:min(1180px,100%)}.modal-head{padding:19px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:2}.modal-head h2{margin:0;color:var(--navy);font-size:20px}.modal-body{padding:22px}.modal-foot{padding:14px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;position:sticky;bottom:0;background:#fff;z-index:2}
+.close{border:1px solid var(--border);background:#fff;border-radius:8px;padding:8px 12px;font-weight:800;color:var(--navy)}
+.toast{position:fixed;right:22px;bottom:22px;z-index:3000;background:var(--navy);color:#fff;padding:12px 15px;border-radius:9px;box-shadow:0 12px 30px rgba(0,0,0,.18);font-size:12px;transform:translateY(20px);opacity:0;pointer-events:none;transition:.25s}.toast.show{transform:none;opacity:1}
+.overlay{display:none;position:fixed;inset:0;background:rgba(10,25,47,.42);z-index:1100}
+.sticky-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:18px;margin-top:18px;border-top:1px solid var(--border)}
+.switch{position:relative;width:42px;height:24px;display:inline-block}.switch input{opacity:0;width:0;height:0}.slider{position:absolute;inset:0;border-radius:20px;background:#cbd5e1;transition:.2s}.slider:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s}.switch input:checked+.slider{background:var(--orange)}.switch input:checked+.slider:before{transform:translateX(18px)}
+.note{font-size:10px;color:var(--muted);margin-top:5px}
+@media(max-width:1200px){.grid-stats{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:none}.main{margin-left:0}
+  .mobile-toggle{display:block}.topbar{padding:0 16px}.content{padding:20px 16px}
+  .two-col{grid-template-columns:1fr}.three-col{grid-template-columns:1fr 1fr}
+  body.menu-open{overflow:hidden}body.menu-open .overlay{display:block}
+}
+@media(max-width:700px){
+  .topbar{height:64px}.top-title{display:none}.user-text{display:none}.content{padding:16px 11px}
+  .page-head{display:block}.page-head h1{font-size:23px}.page-head .actions{margin-top:14px}.actions .btn{flex:1}
+  .grid-stats{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:14px}.stat-value{font-size:22px}
+  .form-grid,.three-col{grid-template-columns:1fr}.full{grid-column:auto}.product-grid{grid-template-columns:1fr}
+  .quick-grid{grid-template-columns:1fr 1fr}.quick-grid .btn{min-height:62px}
+  .media-grid{grid-template-columns:1fr 1fr}.attribute-row{grid-template-columns:1fr 1fr}.attribute-row > *:last-child{grid-column:1/-1}
+  .card{padding:15px}.modal-backdrop{padding:8px}.modal{max-height:calc(100vh - 16px);border-radius:12px}.modal-head,.modal-body,.modal-foot{padding:15px}
+  .modal-foot{flex-wrap:wrap}.modal-foot .btn{flex:1}
+}
+@media(max-width:420px){
+  .grid-stats{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr}.media-grid{grid-template-columns:1fr}
+  .actions .btn{width:100%;flex:initial}.topbar{padding:0 10px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+
+  <!-- AGECO LOGO -->
+  <div class="brand">
+    <img
+      src="../ageco-public/assets/images/ageco-logo.png"
+      alt="AGECO"
+      onerror="this.style.display='none';document.getElementById('brandFallback').style.display='block'"
+    >
+
+    <div id="brandFallback" class="brand-fallback" style="display:none">
+      AGECO
+    </div>
+  </div>
+
+
+  <!-- SIDEBAR NAVIGATION -->
+  <nav class="nav" aria-label="Admin navigation">
+
+    <!-- OVERVIEW -->
+    <div class="nav-label">Overview</div>
+
+    <button
+      type="button"
+      class="nav-item page-link active"
+      data-page="dashboard"
+    >
+      <span class="ico">▦</span>
+      <span class="nav-text">Dashboard</span>
+    </button>
+
+
+    <!-- CATALOGUE -->
+    <div class="nav-label">Catalogue</div>
+
+
+    <!-- BRANDS -->
+    <button
+      type="button"
+      class="nav-item page-link"
+      data-page="brands"
+    >
+      <span class="ico">◈</span>
+      <span class="nav-text">Brands</span>
+    </button>
+
+
+    <!-- CATEGORIES -->
+    <div
+      class="nav-group collapsible-group"
+      data-group="categories"
+    >
+
+      <button
+        type="button"
+        class="nav-item group-toggle"
+        aria-expanded="false"
+        aria-controls="categories-subnav"
+      >
+        <span class="ico">◇</span>
+
+        <span class="nav-text">
+          Categories
+        </span>
+
+        <span class="group-chevron">
+          ⌄
+        </span>
+      </button>
+
+
+      <div
+        class="subnav"
+        id="categories-subnav"
+        hidden
+      >
+
+        <button
+          type="button"
+          class="nav-item nav-child page-link"
+          data-page="audiences"
+        >
+          <span class="nav-text">
+            Audiences
+          </span>
+        </button>
+
+
+        <button
+          type="button"
+          class="nav-item nav-child page-link"
+          data-page="categories"
+        >
+          <span class="nav-text">
+            Categories
+          </span>
+        </button>
+
+
+        <button
+          type="button"
+          class="nav-item nav-child page-link"
+          data-page="subcategories"
+        >
+          <span class="nav-text">
+            Subcategories
+          </span>
+        </button>
+
+
+        <button
+          type="button"
+          class="nav-item nav-child page-link"
+          data-page="templates"
+        >
+          <span class="nav-text">
+            Product Types / Attributes
+          </span>
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- PRODUCTS -->
+    <div
+      class="nav-group collapsible-group"
+      data-group="products"
+    >
+
+      <button
+        type="button"
+        class="nav-item group-toggle"
+        aria-expanded="false"
+        aria-controls="products-subnav"
+      >
+        <span class="ico">□</span>
+
+        <span class="nav-text">
+          Products
+        </span>
+
+        <span class="group-chevron">
+          ⌄
+        </span>
+      </button>
+
+
+      <div
+        class="subnav"
+        id="products-subnav"
+        hidden
+      >
+
+        <button
+          type="button"
+          class="nav-item nav-child page-link"
+          data-page="products"
+        >
+          <span class="nav-text">
+            All Products
+          </span>
+        </button>
+
+
+        <button
+          type="button"
+          class="nav-item nav-child page-action"
+          data-action="add-product"
+        >
+          <span class="nav-text">
+            Add Product
+          </span>
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- OPERATIONS -->
+    <div class="nav-label">
+      Operations
+    </div>
+
+
+    <button
+      type="button"
+      class="nav-item page-link"
+      data-page="enquiries"
+    >
+      <span class="ico">✉</span>
+      <span class="nav-text">
+        Enquiries
+      </span>
+    </button>
+
+
+    <button
+      type="button"
+      class="nav-item page-link"
+      data-page="users"
+    >
+      <span class="ico">♙</span>
+      <span class="nav-text">
+        Users &amp; Roles
+      </span>
+    </button>
+
+
+    <!-- WEBSITE -->
+    <div class="nav-label">
+      Website
+    </div>
+
+
+    <button
+      type="button"
+      class="nav-item page-link"
+      data-page="content"
+    >
+      <span class="ico">▤</span>
+      <span class="nav-text">
+        Website Content
+      </span>
+    </button>
+
+
+    <button
+      type="button"
+      class="nav-item page-link"
+      data-page="media"
+    >
+      <span class="ico">▧</span>
+      <span class="nav-text">
+        Media Library
+      </span>
+    </button>
+
+
+    <button
+      type="button"
+      class="nav-item page-link"
+      data-page="seo"
+    >
+      <span class="ico">⌕</span>
+      <span class="nav-text">
+        SEO
+      </span>
+    </button>
+
+
+    <!-- SYSTEM -->
+    <div class="nav-label">
+      System
+    </div>
+
+
+    <button
+      type="button"
+      class="nav-item page-link"
+      data-page="settings"
+    >
+      <span class="ico">⚙</span>
+      <span class="nav-text">
+        Settings
+      </span>
+    </button>
+
+  </nav>
+
+
+  <!-- SIDEBAR FOOTER -->
+  <div class="sidebar-footer">
+
+    <button
+      type="button"
+      class="nav-item"
+      id="logoutBtn"
+    >
+      <span class="ico">↪</span>
+
+      <span class="nav-text">
+        Logout
+      </span>
+    </button>
+
+  </div>
+
+</aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Open navigation">☰</button>
+      <div class="top-title">AGECO Digital Platform / Admin</div>
+      <div class="top-actions">
+        <div class="user"><div class="avatar">AU</div><div class="user-text"><strong>Admin User</strong><span>Administrator</span></div></div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- DASHBOARD -->
+    <!-- DASHBOARD -->
+<section class="page active" id="page-dashboard">
+
+  <div class="page-head">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Manage the AGECO Digital Platform from one central workspace.</p>
+    </div>
+  </div>
+
+
+  <!-- =========================================
+       DASHBOARD STATISTICS
+  ========================================== -->
+
+  <div
+    class="grid-stats"
+    id="dashboardStats"
+  ></div>
+
+
+  <!-- =========================================
+       QUICK ACTIONS
+  ========================================== -->
+
+  <div class="card">
+
+    <div class="card-head">
+
+      <div>
+        <h2>Quick Actions</h2>
+        <p>Common catalogue and content operations.</p>
+      </div>
+
+    </div>
+
+
+    <div class="quick-grid">
+
+      <!-- ADD PRODUCT -->
+      <button
+        type="button"
+        class="btn quick-action-btn"
+        data-action="add-product"
+      >
+        <b>＋</b>
+        <span>Add Product</span>
+      </button>
+
+
+      <!-- ADD BRAND -->
+      <button
+        type="button"
+        class="btn quick-action-btn"
+        data-action="add-brand"
+      >
+        <b>＋</b>
+        <span>Add Brand</span>
+      </button>
+
+
+      <!-- ADD CATEGORY -->
+      <button
+        type="button"
+        class="btn quick-action-btn"
+        data-action="add-category"
+      >
+        <b>＋</b>
+        <span>Add Category</span>
+      </button>
+
+
+      <!-- ENQUIRIES -->
+      <button
+        type="button"
+        class="btn quick-action-btn"
+        data-page="enquiries"
+      >
+        <b>✉</b>
+        <span>Enquiries</span>
+      </button>
+
+
+      <!-- MEDIA LIBRARY -->
+      <button
+        type="button"
+        class="btn quick-action-btn"
+        data-page="media"
+      >
+        <b>▧</b>
+        <span>Media Library</span>
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================
+       RECENT ACTIVITY
+  ========================================== -->
+
+  <div class="two-col">
+
+    <!-- RECENT PRODUCTS -->
+    <div class="card">
+
+      <div class="card-head">
+
+        <div>
+          <h2>Recent Products</h2>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-small"
+          data-page="products"
+        >
+          View All
+        </button>
+
+      </div>
+
+      <div
+        class="table-wrap"
+        id="recentProducts"
+      ></div>
+
+    </div>
+
+
+    <!-- RECENT ENQUIRIES -->
+    <div class="card">
+
+      <div class="card-head">
+
+        <div>
+          <h2>Recent Enquiries</h2>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-small"
+          data-page="enquiries"
+        >
+          View All
+        </button>
+
+      </div>
+
+      <div
+        id="recentEnquiries"
+      ></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+      <!-- BRANDS -->
+      <section class="page" id="page-brands">
+        <div class="page-head"><div><h1>Brands</h1><p>Manage audience-specific AGECO partner brands.</p></div><button class="btn btn-primary" data-action="add-brand">＋ Add Brand</button></div>
+        <div class="card"><div class="toolbar"><div class="search"><span>⌕</span><input id="brandSearch" placeholder="Search brands..."></div><select id="brandAudience" style="max-width:190px"><option value="">All Audiences</option><option>Consumer</option><option>Professional</option></select><select id="brandStatus" style="max-width:160px"><option value="">All Status</option><option>Active</option><option>Inactive</option></select></div><div class="table-wrap" id="brandTable"></div></div>
+      </section>
+
+      <!-- AUDIENCES -->
+      <section class="page" id="page-audiences">
+        <div class="page-head"><div><h1>Audiences</h1><p>Manage the top-level Consumer and Professional classification.</p></div><button class="btn btn-primary" data-action="add-audience">＋ Add Audience</button></div>
+        <div class="card"><div class="table-wrap" id="audienceTable"></div></div>
+      </section>
+
+      <!-- CATEGORIES -->
+      <section class="page" id="page-categories">
+        <div class="page-head"><div><h1>Categories</h1><p>Manage primary product categories and their website classification.</p></div><button class="btn btn-primary" data-action="add-category">＋ Add Category</button></div>
+        <div class="card"><div class="toolbar"><div class="search"><span>⌕</span><input id="categorySearch" placeholder="Search categories..."></div><select id="categoryAudience" style="max-width:190px"><option value="">All Audiences</option><option>Consumer</option><option>Professional</option></select></div><div class="table-wrap" id="categoryTable"></div></div>
+      </section>
+
+      <!-- SUBCATEGORIES -->
+      <section class="page" id="page-subcategories">
+        <div class="page-head"><div><h1>Subcategories</h1><p>Manage the second-level product classification.</p></div><button class="btn btn-primary" data-action="add-subcategory">＋ Add Subcategory</button></div>
+        <div class="card"><div class="toolbar"><div class="search"><span>⌕</span><input id="subSearch" placeholder="Search subcategories..."></div><select id="subAudience" style="max-width:180px"><option value="">All Audiences</option><option>Consumer</option><option>Professional</option></select><select id="subCategoryFilter" style="max-width:220px"><option value="">All Categories</option></select></div><div class="table-wrap" id="subTable"></div></div>
+      </section>
+
+      <!-- ATTRIBUTE TEMPLATES -->
+      <section class="page" id="page-templates">
+        <div class="page-head"><div><h1>Product Types / Attribute Templates</h1><p>Define reusable product-family specifications. Product Type is not a field in the normal product form.</p></div><button class="btn btn-primary" data-action="add-template">＋ Add Product Family</button></div>
+        <div class="notice">Product families are used internally to determine which product-specific attributes appear on the Add/Edit Product screen.</div>
+        <div class="card"><div class="table-wrap" id="templateTable"></div></div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section class="page" id="page-products">
+        <div class="page-head"><div><h1>Products</h1><p>Manage the complete AGECO product catalogue.</p></div><button class="btn btn-primary" data-action="add-product">＋ Add Product</button></div>
+        <div class="card"><div class="toolbar"><div class="search"><span>⌕</span><input id="productSearch" placeholder="Search product, SKU or brand..."></div><select id="productAudience" style="max-width:170px"><option value="">All Audiences</option><option>Consumer</option><option>Professional</option></select><select id="productBrandFilter" style="max-width:190px"><option value="">All Brands</option></select><select id="productStatusFilter" style="max-width:160px"><option value="">All Status</option><option>Draft</option><option>Published</option><option>Archived</option></select></div><div class="product-grid" id="productGrid"></div></div>
+      </section>
+
+      <!-- ENQUIRIES -->
+      <section class="page" id="page-enquiries">
+        <div class="page-head"><div><h1>Enquiries</h1><p>Review, assign and manage website enquiries.</p></div></div>
+        <div class="card"><div class="toolbar"><div class="search"><span>⌕</span><input id="enquirySearch" placeholder="Search enquiries..."></div><select id="enquiryStatus" style="max-width:180px"><option value="">All Status</option><option>New</option><option>In Progress</option><option>Resolved</option><option>Closed</option></select></div><div class="table-wrap" id="enquiryTable"></div></div>
+      </section>
+
+      <!-- USERS -->
+      <section class="page" id="page-users">
+        <div class="page-head"><div><h1>Users & Roles</h1><p>Control administrative access with role-based permissions.</p></div><button class="btn btn-primary" data-action="add-user">＋ Add User</button></div>
+        <div class="card"><div class="table-wrap" id="userTable"></div></div>
+      </section>
+
+      <!-- CONTENT -->
+      <section class="page" id="page-content">
+        <div class="page-head"><div><h1>Website Content</h1><p>Manage structured content used by the public AGECO website.</p></div></div>
+        <div class="tabs"><button class="tab active" data-content-tab="homepage">Homepage</button><button class="tab" data-content-tab="navigation">Navigation</button><button class="tab" data-content-tab="footer">Footer</button></div>
+        <div class="card" id="contentEditor"></div>
+      </section>
+
+      <!-- MEDIA -->
+      <section class="page" id="page-media">
+        <div class="page-head"><div><h1>Media Library</h1><p>Central reusable image and video asset management.</p></div><button class="btn btn-primary" id="mediaUploadBtn">＋ Upload Media</button></div>
+        <div class="card"><div class="toolbar"><div class="search"><span>⌕</span><input id="mediaSearch" placeholder="Search media..."></div><select id="mediaType" style="max-width:170px"><option value="">All Media</option><option value="image">Images</option><option value="video">Videos</option></select></div><div class="media-grid" id="mediaGrid"></div></div>
+      </section>
+
+      <!-- SEO -->
+      <section class="page" id="page-seo">
+        <div class="page-head"><div><h1>SEO</h1><p>Manage metadata for products, taxonomy and website pages.</p></div><button class="btn btn-primary" id="saveSeoBtn">Save Changes</button></div>
+        <div class="card"><div class="form-grid">
+          <div class="field"><label>Default SEO Title</label><input id="seoTitle" placeholder="AGECO — Complete Solutions"></div>
+          <div class="field"><label>Default Slug</label><input id="seoSlug" placeholder="ageco"></div>
+          <div class="field full"><label>Default Meta Description</label><textarea id="seoDescription" placeholder="Describe the AGECO Digital Platform."></textarea><div class="note">Keep descriptions concise and useful for search users.</div></div>
+          <div class="field"><label>Open Graph Title</label><input id="seoOgTitle"></div>
+          <div class="field"><label>Open Graph Image URL</label><input id="seoOgImage"></div>
+          <div class="field"><label>Indexing</label><select id="seoIndex"><option>Index</option><option>Noindex</option></select></div>
+          <div class="field"><label>Links</label><select id="seoFollow"><option>Follow</option><option>Nofollow</option></select></div>
+        </div></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="page-head"><div><h1>Settings</h1><p>Core administrative and website configuration.</p></div><button class="btn btn-primary" id="saveSettingsBtn">Save Changes</button></div>
+        <div class="card"><div class="form-grid">
+          <div class="field"><label>Company Name</label><input id="setCompany" value="AGECO"></div>
+          <div class="field"><label>Admin Contact Email</label><input id="setEmail" type="email" placeholder="admin@example.com"></div>
+          <div class="field"><label>Phone</label><input id="setPhone"></div>
+          <div class="field"><label>Country</label><input value="India"></div>
+          <div class="field full"><label>Address</label><textarea id="setAddress"></textarea></div>
+          <div class="field"><label>Default Enquiry Status</label><select id="setEnquiryStatus"><option>New</option><option>In Progress</option></select></div>
+          <div class="field"><label>Maintenance Mode</label><select id="setMaintenance"><option>Off</option><option>On</option></select></div>
+        </div></div>
+        <div class="card"><div class="card-head"><div><h2>System Notes</h2><p>Frontend prototype uses localStorage. Replace the API service with authenticated backend endpoints for production.</p></div></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-backdrop" id="productModal">
+  <div class="modal large">
+    <div class="modal-head"><div><h2 id="productModalTitle">Add Product</h2><div class="note">Product Type is intentionally not shown here. Product-specific fields are driven by the selected product family.</div></div><button class="close" data-close="productModal">Close</button></div>
+    <div class="modal-body">
+      <form id="productForm">
+        <input type="hidden" id="productId">
+        <div class="card">
+          <div class="card-head"><div><h2>Basic Information</h2><p>Core product identity.</p></div></div>
+          <div class="form-grid">
+            <div class="field"><label>Product Name *</label><input id="fName" required placeholder="e.g. Premium Ceiling Fan"></div>
+            <div class="field"><label>Model / SKU *</label><input id="fSku" required placeholder="e.g. AGE-FAN-001"></div>
+            <div class="field"><label>Audience *</label><select id="fAudience" required></select></div>
+            <div class="field"><label>Brand *</label><select id="fBrand" required></select></div>
+            <div class="field"><label>Category *</label><select id="fCategory" required></select></div>
+            <div class="field"><label>Subcategory *</label><select id="fSubcategory" required></select></div>
+            <div class="field full"><label>Short Description</label><input id="fShort" placeholder="Short product summary"></div>
+            <div class="field full"><label>Full Description</label><textarea id="fDescription" placeholder="Detailed product description"></textarea></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h2>Media</h2><p>Upload and manage product images and videos.</p></div></div>
+          <div class="two-col">
+            <div>
+              <label>Product Images</label>
+              <div class="media-uploader" id="imageDrop">
+                <strong>Drag & drop images here</strong><span>or choose files · JPG, PNG, WEBP · multiple files supported</span>
+                <button type="button" class="btn btn-small" id="chooseImages">Choose Images</button>
+                <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+              </div>
+              <div class="media-grid" id="productImages"></div>
+            </div>
+            <div>
+              <label>Product Videos</label>
+              <div class="media-uploader" id="videoDrop">
+                <strong>Drag & drop videos here</strong><span>or choose files · MP4, WEBM, MOV · multiple files supported</span>
+                <button type="button" class="btn btn-small" id="chooseVideos">Choose Videos</button>
+                <input id="videoInput" type="file" accept="video/mp4,video/webm,video/quicktime" multiple hidden>
+              </div>
+              <div class="media-grid" id="productVideos"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h2>Product Specifications</h2><p id="attributeContext">Select a category and subcategory to load the appropriate product-family attributes.</p></div></div>
+          <div id="dynamicAttributes"><div class="empty">No product-family template selected.</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h2>Applications</h2><p>Select where this product is applicable.</p></div></div>
+          <div class="three-col" id="applicationChoices"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h2>SEO</h2><p>Product-specific search metadata.</p></div></div>
+          <div class="form-grid">
+            <div class="field"><label>SEO Title</label><input id="fSeoTitle"></div>
+            <div class="field"><label>Slug</label><input id="fSlug"></div>
+            <div class="field full"><label>Meta Description</label><textarea id="fSeoDescription"></textarea></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h2>Publishing</h2><p>Control catalogue visibility.</p></div></div>
+          <div class="form-grid">
+            <div class="field"><label>Status</label><select id="fStatus"><option>Draft</option><option>Published</option><option>Archived</option></select></div>
+            <div class="field"><label>Featured</label><select id="fFeatured"><option value="false">No</option><option value="true">Yes</option></select></div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-foot"><button class="btn" data-close="productModal">Cancel</button><button class="btn" id="saveDraftBtn">Save Draft</button><button class="btn btn-primary" id="publishBtn">Publish Product</button></div>
+  </div>
+</div>
+
+<!-- GENERIC MODAL -->
+<div class="modal-backdrop" id="genericModal">
+  <div class="modal">
+    <div class="modal-head"><h2 id="genericTitle">Edit</h2><button class="close" data-close="genericModal">Close</button></div>
+    <div class="modal-body" id="genericBody"></div>
+    <div class="modal-foot"><button class="btn" data-close="genericModal">Cancel</button><button class="btn btn-primary" id="genericSave">Save Changes</button></div>
+  </div>
+</div>
+
+<!-- MEDIA MODAL -->
+<div class="modal-backdrop" id="mediaModal">
+  <div class="modal">
+    <div class="modal-head"><h2>Upload Media</h2><button class="close" data-close="mediaModal">Close</button></div>
+    <div class="modal-body">
+      <div class="media-uploader" id="libraryDrop"><strong>Drag & drop images or videos here</strong><span>Supported images: JPG, PNG, WEBP · videos: MP4, WEBM, MOV</span><button type="button" class="btn btn-small" id="libraryChoose">Choose Files</button><input id="libraryInput" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" multiple hidden></div>
+      <div class="media-grid" id="libraryPreview"></div>
+    </div>
+    <div class="modal-foot"><button class="btn" data-close="mediaModal">Cancel</button><button class="btn btn-primary" id="saveLibraryMedia">Add to Media Library</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* =========================
+   AGECO MASTER DATA
+========================= */
+const DEFAULT_BRANDS = [
+  {id:"brand_cons_havells",name:"Havells",audience:"Consumer",audienceId:"cons"},
+  {id:"brand_cons_philips",name:"Philips",audience:"Consumer",audienceId:"cons"},
+  {id:"brand_cons_lg",name:"LG",audience:"Consumer",audienceId:"cons"},
+  {id:"brand_cons_signify",name:"Signify",audience:"Consumer",audienceId:"cons"},
+  {id:"brand_cons_whirlpool",name:"Whirlpool",audience:"Consumer",audienceId:"cons"},
+  {id:"brand_cons_elica",name:"Elica",audience:"Consumer",audienceId:"cons"},
+  {id:"brand_cons_siemens",name:"Siemens",audience:"Consumer",audienceId:"cons"},
+  {id:"brand_cons_kohler",name:"Kohler",audience:"Consumer",audienceId:"cons"},
+  {id:"brand_cons_fima",name:"Fima",audience:"Consumer",audienceId:"cons"},
+  {id:"brand_cons_aosmith",name:"AO Smith",audience:"Consumer",audienceId:"cons"},
+  {id:"brand_cons_orient",name:"Orient Electric",audience:"Consumer",audienceId:"cons"},
+  {id:"brand_pro_kei",name:"KEI",audience:"Professional",audienceId:"pro"},
+  {id:"brand_pro_lapp",name:"LAPP India",audience:"Professional",audienceId:"pro"},
+  {id:"brand_pro_exxon",name:"Exxon Mobil",audience:"Professional",audienceId:"pro"},
+  {id:"brand_pro_siemens",name:"Siemens",audience:"Professional",audienceId:"pro"},
+  {id:"brand_pro_secure",name:"Secure",audience:"Professional",audienceId:"pro"},
+  {id:"brand_pro_schneider",name:"Schneider Electric",audience:"Professional",audienceId:"pro"},
+  {id:"brand_pro_havells",name:"Havells",audience:"Professional",audienceId:"pro"}
+];
+
+const DEFAULT_CATEGORIES = [
+  {id:"cat_c_bs",name:"Bathroom Solutions",audience:"Consumer",audienceId:"cons",status:"Active"},
+  {id:"cat_c_ks",name:"Kitchen Solutions",audience:"Consumer",audienceId:"cons",status:"Active"},
+  {id:"cat_c_ha",name:"Home Appliances",audience:"Consumer",audienceId:"cons",status:"Active"},
+  {id:"cat_c_es",name:"Electrical Solutions",audience:"Consumer",audienceId:"cons",status:"Active"},
+  {id:"cat_c_ls",name:"Lighting Solutions",audience:"Consumer",audienceId:"cons",status:"Active"},
+  {id:"cat_c_sh",name:"Smart Home Solutions",audience:"Consumer",audienceId:"cons",status:"Active"},
+  {id:"cat_p_bs",name:"Building Solutions",audience:"Professional",audienceId:"pro",status:"Active"},
+  {id:"cat_p_cs",name:"Commercial Solutions",audience:"Professional",audienceId:"pro",status:"Active"},
+  {id:"cat_p_ei",name:"Electrical Infrastructure",audience:"Professional",audienceId:"pro",status:"Active"},
+  {id:"cat_p_ip",name:"Industrial & Process Solutions",audience:"Professional",audienceId:"pro",status:"Active"},
+  {id:"cat_p_is",name:"Infrastructure Solutions",audience:"Professional",audienceId:"pro",status:"Active"},
+  {id:"cat_p_pc",name:"Project & Consulting",audience:"Professional",audienceId:"pro",status:"Active"}
+];
+
+const DEFAULT_SUBCATEGORIES = [
+  {id:"sub_fans",name:"Fans",categoryId:"cat_c_ha",audienceId:"cons"},
+  {id:"sub_led",name:"LED Lighting",categoryId:"cat_c_ls",audienceId:"cons"},
+  {id:"sub_wc",name:"Water Closets",categoryId:"cat_c_bs",audienceId:"cons"},
+  {id:"sub_switches",name:"Switches & Accessories",categoryId:"cat_c_es",audienceId:"cons"},
+  {id:"sub_kitchen_appliances",name:"Kitchen Appliances",categoryId:"cat_c_ks",audienceId:"cons"},
+  {id:"sub_smart_controls",name:"Smart Controls",categoryId:"cat_c_sh",audienceId:"cons"},
+  {id:"sub_cables",name:"Cables & Wires",categoryId:"cat_p_ei",audienceId:"pro"},
+  {id:"sub_automation",name:"Automation Systems",categoryId:"cat_p_ip",audienceId:"pro"},
+  {id:"sub_commercial",name:"Commercial Building Systems",categoryId:"cat_p_cs",audienceId:"pro"}
+];
+
+const DEFAULT_TEMPLATES = [
+  {id:"tpl_fan",name:"Fan",categoryId:"cat_c_ha",attributes:[
+    {key:"size",label:"Size / Sweep",type:"number",unit:"mm",required:true},
+    {key:"color",label:"Color",type:"text",unit:"",required:false},
+    {key:"blade_material",label:"Blade Material",type:"select",unit:"",required:false,options:["Aluminium","Plastic","Wood","Other"]},
+    {key:"blade_count",label:"Blade Count",type:"number",unit:"",required:false},
+    {key:"motor_type",label:"Motor Type",type:"select",unit:"",required:false,options:["BLDC","Copper Winding","Induction","Other"]},
+    {key:"speed",label:"Speed",type:"number",unit:"RPM",required:false},
+    {key:"power",label:"Power",type:"number",unit:"W",required:false},
+    {key:"voltage",label:"Voltage",type:"number",unit:"V",required:false},
+    {key:"warranty",label:"Warranty",type:"text",unit:"",required:false}
+  ]},
+  {id:"tpl_led",name:"LED",categoryId:"cat_c_ls",attributes:[
+    {key:"wattage",label:"Wattage",type:"number",unit:"W",required:true},
+    {key:"lumens",label:"Lumens",type:"number",unit:"lm",required:false},
+    {key:"cct",label:"CCT",type:"select",unit:"K",required:false,options:["2700K","3000K","4000K","5000K","6500K"]},
+    {key:"cri",label:"CRI",type:"number",unit:"Ra",required:false},
+    {key:"shape",label:"Shape",type:"text",unit:"",required:false},
+    {key:"beam_angle",label:"Beam Angle",type:"number",unit:"°",required:false},
+    {key:"ip_rating",label:"IP Rating",type:"text",unit:"",required:false},
+    {key:"voltage",label:"Voltage",type:"number",unit:"V",required:false},
+    {key:"life",label:"Life",type:"number",unit:"hours",required:false},
+    {key:"warranty",label:"Warranty",type:"text",unit:"",required:false}
+  ]},
+  {id:"tpl_wc",name:"WC",categoryId:"cat_c_bs",attributes:[
+    {key:"size",label:"Size",type:"text",unit:"",required:true},
+    {key:"color",label:"Color",type:"text",unit:"",required:false},
+    {key:"shape",label:"Shape",type:"select",unit:"",required:false,options:["Round","Square","D-Shape","Other"]},
+    {key:"material",label:"Material",type:"text",unit:"",required:false},
+    {key:"installation_type",label:"Installation Type",type:"select",unit:"",required:false,options:["Floor Mounted","Wall Hung","Back-to-Wall"]},
+    {key:"finish",label:"Finish",type:"text",unit:"",required:false},
+    {key:"water_consumption",label:"Water Consumption",type:"number",unit:"L/flush",required:false},
+    {key:"warranty",label:"Warranty",type:"text",unit:"",required:false}
+  ]},
+  {id:"tpl_cable",name:"Cable",categoryId:"cat_p_ei",attributes:[
+    {key:"conductor",label:"Conductor Material",type:"select",unit:"",required:true,options:["Copper","Aluminium"]},
+    {key:"size",label:"Cross Section",type:"number",unit:"mm²",required:true},
+    {key:"cores",label:"Number of Cores",type:"number",unit:"",required:false},
+    {key:"voltage",label:"Voltage Rating",type:"text",unit:"",required:false},
+    {key:"insulation",label:"Insulation",type:"text",unit:"",required:false},
+    {key:"length",label:"Length",type:"number",unit:"m",required:false}
+  ]}
+];
+
+const APPLICATIONS = ["Residential","Commercial","Hospitality","Healthcare","Infrastructure","Industrial"];
+
+const DEFAULT_USERS = [
+  {id:"u1",name:"Admin User",email:"admin@ageco.local",role:"Super Admin",status:"Active"},
+  {id:"u2",name:"Content Editor",email:"editor@ageco.local",role:"Editor",status:"Active"},
+  {id:"u3",name:"Enquiry Manager",email:"enquiry@ageco.local",role:"Enquiry Manager",status:"Active"}
+];
+
+const DEFAULT_ENQUIRIES = [
+  {id:"ENQ-1001",name:"Rajesh Sharma",email:"rajesh@example.com",audience:"Consumer",subject:"Bathroom solution enquiry",status:"New",createdAt:"2026-09-02"},
+  {id:"ENQ-1002",name:"Project Team",email:"projects@example.com",audience:"Professional",subject:"Commercial electrical requirement",status:"In Progress",createdAt:"2026-09-01"},
+  {id:"ENQ-1003",name:"Anita Mehta",email:"anita@example.com",audience:"Consumer",subject:"Home appliance enquiry",status:"Resolved",createdAt:"2026-08-30"}
+];
+
+const STORAGE_KEY="ageco_admin_v2";
+
+/* =========================
+   STATE / STORAGE
+========================= */
+function clone(x){return JSON.parse(JSON.stringify(x))}
+const defaultState={
+  brands:clone(DEFAULT_BRANDS),
+  categories:clone(DEFAULT_CATEGORIES),
+  subcategories:clone(DEFAULT_SUBCATEGORIES),
+  templates:clone(DEFAULT_TEMPLATES),
+  products:[],
+  users:clone(DEFAULT_USERS),
+  enquiries:clone(DEFAULT_ENQUIRIES),
+  media:[],
+  audiences:[
+    {id:"cons",name:"Consumer",status:"Active",description:"Consumer-facing AGECO solutions."},
+    {id:"pro",name:"Professional",status:"Active",description:"Professional and project-facing AGECO solutions."}
+  ],
+  content:{
+    homepage:{heroTitle:"Complete Solutions. One AGECO.",heroDescription:"Connecting trusted brands, products and applications across Consumer and Professional solutions.",featuredTitle:"Featured Solutions",whyTitle:"More Than Products. We Deliver Possibilities."},
+    navigation:{consumerLabel:"For Consumers",professionalLabel:"For Professionals"},
+    footer:{copyright:"© 2026 AGECO India",companyDescription:"AGECO Digital Platform"}
+  },
+  seo:{title:"AGECO — Complete Solutions",slug:"ageco",description:"AGECO Digital Platform",ogTitle:"AGECO — Complete Solutions",ogImage:"",index:"Index",follow:"Follow"},
+  settings:{company:"AGECO",email:"",phone:"",address:"",enquiryStatus:"New",maintenance:"Off"}
+};
+let state=loadState();
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw)return clone(defaultState);
+    const saved=JSON.parse(raw);
+    return {
+      ...clone(defaultState),...saved,
+      brands:Array.isArray(saved.brands)&&saved.brands.length?saved.brands:clone(DEFAULT_BRANDS),
+      categories:Array.isArray(saved.categories)&&saved.categories.length?saved.categories:clone(DEFAULT_CATEGORIES),
+      subcategories:Array.isArray(saved.subcategories)&&saved.subcategories.length?saved.subcategories:clone(DEFAULT_SUBCATEGORIES),
+      templates:Array.isArray(saved.templates)&&saved.templates.length?saved.templates:clone(DEFAULT_TEMPLATES)
+    };
+  }catch(e){return clone(defaultState)}
+}
+function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
+function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+function id(prefix){return prefix+"_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7)}
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(window.__toast);window.__toast=setTimeout(()=>el.classList.remove("show"),2300)}
+function confirmDelete(label,fn){if(window.confirm("Delete "+label+"? This action cannot be undone."))fn()}
+
+/* =========================
+   NAVIGATION
+========================= */
+const pageTitles={
+  dashboard:"Dashboard",brands:"Brands",audiences:"Audiences",categories:"Categories",subcategories:"Subcategories",
+  templates:"Product Types / Attributes",products:"Products",enquiries:"Enquiries",users:"Users & Roles",
+  content:"Website Content",media:"Media Library",seo:"SEO",settings:"Settings"
+};
+function openPage(name){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  const page=document.getElementById("page-"+name)||document.getElementById("page-products");
+  page.classList.add("active");
+
+  document.querySelector(".top-title").textContent="AGECO Digital Platform / "+(pageTitles[name]||"Admin");
+  document.getElementById("sidebar").classList.remove("open");document.body.classList.remove("menu-open");
+  renderAll();
+}
+/* =========================================
+   SIDEBAR NAVIGATION
+========================================= */
+
+
+/*
+  COLLAPSIBLE GROUPS
+
+  Clicking Categories or Products only
+  expands/collapses the submenu.
+
+  The parent itself never becomes orange.
+*/
+
+document.querySelectorAll(".group-toggle").forEach(toggle => {
+
+  toggle.addEventListener("click", () => {
+
+    const group = toggle.closest(".collapsible-group");
+
+    if(!group) return;
+
+    const submenu = group.querySelector(".subnav");
+
+    if(!submenu) return;
+
+    const currentlyOpen =
+      group.classList.contains("open");
+
+
+    /*
+      Close all other groups.
+    */
+
+    document
+      .querySelectorAll(".collapsible-group")
+      .forEach(otherGroup => {
+
+        if(otherGroup === group) return;
+
+        otherGroup.classList.remove("open");
+
+        const otherToggle =
+          otherGroup.querySelector(".group-toggle");
+
+        const otherSubnav =
+          otherGroup.querySelector(".subnav");
+
+        if(otherToggle){
+          otherToggle.setAttribute(
+            "aria-expanded",
+            "false"
+          );
+        }
+
+        if(otherSubnav){
+          otherSubnav.hidden = true;
+        }
+
+      });
+
+
+    /*
+      Toggle current group.
+    */
+
+    if(currentlyOpen){
+
+      group.classList.remove("open");
+
+      toggle.setAttribute(
+        "aria-expanded",
+        "false"
+      );
+
+      submenu.hidden = true;
+
+    }else{
+
+      group.classList.add("open");
+
+      toggle.setAttribute(
+        "aria-expanded",
+        "true"
+      );
+
+      submenu.hidden = false;
+
+    }
+
+  });
+
+});
+
+
+/*
+  NORMAL PAGE NAVIGATION
+*/
+
+document.querySelectorAll(".page-link, .stat").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const page = button.dataset.page;
+
+    if(!page) return;
+
+
+    /*
+      Navigate to page.
+    */
+
+    openPage(page);
+
+
+    /*
+      Remove active state from
+      every page link.
+    */
+
+    document
+      .querySelectorAll(".page-link")
+      .forEach(item => {
+
+        item.classList.remove("active");
+
+      });
+
+
+    /*
+      Make ONLY the clicked page active.
+    */
+
+    button.classList.add("active");
+
+
+    /*
+      If the page belongs to a group,
+      keep that group expanded.
+    */
+
+    const parentGroup =
+      button.closest(".collapsible-group");
+
+
+    if(parentGroup){
+
+      parentGroup.classList.add("open");
+
+
+      const groupToggle =
+        parentGroup.querySelector(".group-toggle");
+
+      const submenu =
+        parentGroup.querySelector(".subnav");
+
+
+      if(groupToggle){
+
+        groupToggle.setAttribute(
+          "aria-expanded",
+          "true"
+        );
+
+      }
+
+
+      if(submenu){
+
+        submenu.hidden = false;
+
+      }
+
+    }
+
+  });
+
+});
+
+
+/*
+  ACTION BUTTONS
+
+  Example:
+  Products → Add Product
+*/
+
+document.querySelectorAll(".page-action").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const action = button.dataset.action;
+
+    if(action){
+
+      runAction(action);
+
+    }
+
+  });
+
+});
+
+document.getElementById("mobileToggle").addEventListener("click",()=>{document.getElementById("sidebar").classList.toggle("open");document.body.classList.toggle("menu-open")});
+document.getElementById("overlay").addEventListener("click",()=>{document.getElementById("sidebar").classList.remove("open");document.body.classList.remove("menu-open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.querySelectorAll(".modal-backdrop.open").forEach(m=>m.classList.remove("open"));document.getElementById("sidebar").classList.remove("open");document.body.classList.remove("menu-open")}});
+
+/* =========================
+   RENDER
+========================= */
+function statusBadge(status){
+  const cls=status==="Published"||status==="Active"||status==="Resolved"?"success":status==="New"||status==="Draft"||status==="In Progress"?"warning":status==="Archived"||status==="Closed"||status==="Inactive"?"danger":"neutral";
+  return `<span class="badge badge-${cls}">${esc(status)}</span>`;
+}
+function renderAll(){
+  renderDashboard();renderBrands();renderAudiences();renderCategories();renderSubcategories();renderTemplates();renderProducts();renderEnquiries();renderUsers();renderContent();renderMedia();renderSeo();renderSettings();
+}
+
+function renderDashboard(){
+  const published = state.products.filter(
+    p => p.status === "Published"
+  ).length;
+
+  const pending = state.enquiries.filter(
+    e => e.status === "New" || e.status === "In Progress"
+  ).length;
+
+  const stats = [
+    {
+      label: "Total Products",
+      value: state.products.length,
+      icon: "□",
+      page: "products"
+    },
+    {
+      label: "Published Products",
+      value: published,
+      icon: "✓",
+      page: "products"
+    },
+    {
+      label: "Total Brands",
+      value: state.brands.length,
+      icon: "◈",
+      page: "brands"
+    },
+    {
+      label: "Total Enquiries",
+      value: state.enquiries.length,
+      icon: "✉",
+      page: "enquiries"
+    },
+    {
+      label: "Pending Enquiries",
+      value: pending,
+      icon: "!",
+      page: "enquiries"
+    },
+    {
+      label: "Categories",
+      value: state.categories.length,
+      icon: "◇",
+      page: "categories"
+    },
+    {
+      label: "Media Assets",
+      value: state.media.length,
+      icon: "▧",
+      page: "media"
+    },
+    {
+      label: "Product Families",
+      value: state.templates.length,
+      icon: "◌",
+      page: "templates"
+    }
+  ];
+
+  const dashboardStats = document.getElementById("dashboardStats");
+
+  if(dashboardStats){
+    dashboardStats.innerHTML = stats.map(s => `
+      <button
+        type="button"
+        class="stat"
+        data-page="${s.page}"
+        aria-label="${esc(s.label)}"
+      >
+        <div class="stat-top">
+          <span class="stat-label">${esc(s.label)}</span>
+          <span class="stat-icon">${s.icon}</span>
+        </div>
+        <div class="stat-value">${s.value}</div>
+      </button>
+    `).join("");
+  }
+
+  const recent = state.products
+    .slice()
+    .sort(
+      (a,b) =>
+        (b.updatedAt || "").localeCompare(a.updatedAt || "")
+    )
+    .slice(0,5);
+
+  const recentProducts = document.getElementById("recentProducts");
+
+  if(recentProducts){
+    recentProducts.innerHTML = recent.length
+      ? `
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Brand</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${recent.map(p => `
+              <tr>
+                <td>
+                  <strong>${esc(p.name || "Unnamed Product")}</strong>
+                  <br>
+                  <span class="note">${esc(p.sku || "—")}</span>
+                </td>
+                <td>${esc(brandName(p.brandId))}</td>
+                <td>${statusBadge(p.status)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `
+      : `
+        <div class="empty">
+          No products yet. Use Add Product to create the first catalogue item.
+        </div>
+      `;
+  }
+
+  const enq = state.enquiries.slice(0,4);
+
+  const recentEnquiries = document.getElementById("recentEnquiries");
+
+  if(recentEnquiries){
+    recentEnquiries.innerHTML = enq.length
+      ? enq.map(e => `
+          <div class="kpi-row">
+            <span>
+              <strong>${esc(e.name || "Unknown")}</strong>
+              <br>
+              <span class="note">${esc(e.subject || "No subject")}</span>
+            </span>
+            ${statusBadge(e.status)}
+          </div>
+        `).join("")
+      : `
+        <div class="empty">
+          No enquiries.
+        </div>
+      `;
+  }
+}
+
+function categoryName(id){return state.categories.find(c=>c.id===id)?.name||"—"}
+function subName(id){return state.subcategories.find(s=>s.id===id)?.name||"—"}
+function audienceName(id){return id==="cons"?"Consumer":id==="pro"?"Professional":(state.audiences.find(a=>a.id===id)?.name||"—")}
+
+function renderBrands(){
+  const q=(document.getElementById("brandSearch")?.value||"").toLowerCase(),aud=document.getElementById("brandAudience")?.value||"",st=document.getElementById("brandStatus")?.value||"";
+  const rows=state.brands.filter(b=>(!q||b.name.toLowerCase().includes(q))&&(!aud||b.audience===aud)&&(!st||b.status===st));
+  document.getElementById("brandTable").innerHTML=rows.length?`<table><thead><tr><th>Brand</th><th>Audience</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows.map(b=>`<tr><td><strong>${esc(b.name)}</strong></td><td>${esc(b.audience)}</td><td>${statusBadge(b.status||"Active")}</td><td class="actions-cell"><button class="btn btn-small" onclick="editBrand('${b.id}')">Edit</button><button class="btn btn-small" onclick="toggleBrand('${b.id}')">${b.status==="Active"?"Deactivate":"Activate"}</button><button class="btn btn-small btn-danger" onclick="deleteBrand('${b.id}')">Delete</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty">No brands match the current filters.</div>`;
+}
+function renderAudiences(){
+  document.getElementById("audienceTable").innerHTML=`<table><thead><tr><th>Audience</th><th>Description</th><th>Status</th><th>Actions</th></tr></thead><tbody>${state.audiences.map(a=>`<tr><td><strong>${esc(a.name)}</strong></td><td>${esc(a.description)}</td><td>${statusBadge(a.status)}</td><td class="actions-cell"><button class="btn btn-small" onclick="editAudience('${a.id}')">Edit</button></td></tr>`).join("")}</tbody></table>`;
+}
+function renderCategories(){
+  const q=(document.getElementById("categorySearch")?.value||"").toLowerCase(),aud=document.getElementById("categoryAudience")?.value||"";
+  const rows=state.categories.filter(c=>(!q||c.name.toLowerCase().includes(q))&&(!aud||c.audience===aud));
+  document.getElementById("categoryTable").innerHTML=rows.length?`<table><thead><tr><th>Category</th><th>Audience</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows.map(c=>`<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.audience)}</td><td>${statusBadge(c.status)}</td><td class="actions-cell"><button class="btn btn-small" onclick="editCategory('${c.id}')">Edit</button><button class="btn btn-small btn-danger" onclick="deleteCategory('${c.id}')">Delete</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty">No categories found.</div>`;
+}
+function populateCategoryFilters(){
+  const select=document.getElementById("subCategoryFilter"),current=select.value;
+  select.innerHTML='<option value="">All Categories</option>'+state.categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+  if(state.categories.some(c=>c.id===current))select.value=current;
+}
+function renderSubcategories(){
+  populateCategoryFilters();
+  const q=(document.getElementById("subSearch")?.value||"").toLowerCase(),aud=document.getElementById("subAudience")?.value||"",cat=document.getElementById("subCategoryFilter")?.value||"";
+  const rows=state.subcategories.filter(s=>(!q||s.name.toLowerCase().includes(q))&&(!aud||s.audienceId===aud)&&(!cat||s.categoryId===cat));
+  document.getElementById("subTable").innerHTML=rows.length?`<table><thead><tr><th>Subcategory</th><th>Category</th><th>Audience</th><th>Actions</th></tr></thead><tbody>${rows.map(s=>`<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(categoryName(s.categoryId))}</td><td>${esc(audienceName(s.audienceId))}</td><td class="actions-cell"><button class="btn btn-small" onclick="editSubcategory('${s.id}')">Edit</button><button class="btn btn-small btn-danger" onclick="deleteSubcategory('${s.id}')">Delete</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty">No subcategories found.</div>`;
+}
+function renderTemplates(){
+  document.getElementById("templateTable").innerHTML=state.templates.length?`<table><thead><tr><th>Product Family</th><th>Category</th><th>Attributes</th><th>Actions</th></tr></thead><tbody>${state.templates.map(t=>`<tr><td><strong>${esc(t.name)}</strong></td><td>${esc(categoryName(t.categoryId))}</td><td>${t.attributes.length}</td><td class="actions-cell"><button class="btn btn-small" onclick="editTemplate('${t.id}')">Edit Attributes</button><button class="btn btn-small" onclick="previewTemplate('${t.id}')">Preview</button><button class="btn btn-small btn-danger" onclick="deleteTemplate('${t.id}')">Delete</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty">No product families configured.</div>`;
+}
+function renderProducts(){
+  const q=(document.getElementById("productSearch")?.value||"").toLowerCase(),aud=document.getElementById("productAudience")?.value||"",brand=document.getElementById("productBrandFilter")?.value||"",st=document.getElementById("productStatusFilter")?.value||"";
+  const bsel=document.getElementById("productBrandFilter"),old=bsel.value;
+  bsel.innerHTML='<option value="">All Brands</option>'+state.brands.map(b=>`<option value="${esc(b.id)}">${esc(b.name)} · ${esc(b.audience)}</option>`).join("");
+  if(state.brands.some(b=>b.id===old))bsel.value=old;
+  const rows=state.products.filter(p=>{
+    const hay=(p.name+" "+p.sku+" "+brandName(p.brandId)).toLowerCase();
+    return (!q||hay.includes(q))&&(!aud||p.audienceId===aud)&&(!brand||p.brandId===brand)&&(!st||p.status===st);
+  });
+  document.getElementById("productGrid").innerHTML=rows.length?rows.map(p=>`<article class="product-card"><div class="product-image">${p.images?.[0]?.url?`<img src="${esc(p.images[0].url)}" alt="${esc(p.images[0].alt||p.name)}">`:`<div class="placeholder">□</div>`}</div><div class="product-body"><h3>${esc(p.name)}</h3><div class="product-meta">${esc(brandName(p.brandId))}<br>${esc(p.sku)}<br>${esc(audienceName(p.audienceId))} · ${esc(categoryName(p.categoryId))}</div></div><div class="product-footer">${statusBadge(p.status)}<span class="actions-cell"><button class="btn btn-small" onclick="editProduct('${p.id}')">Edit</button><button class="btn btn-small btn-danger" onclick="deleteProduct('${p.id}')">Delete</button></span></div></article>`).join(""):`<div class="empty" style="grid-column:1/-1">No products found.</div>`;
+}
+function renderEnquiries(){
+  const q=(document.getElementById("enquirySearch")?.value||"").toLowerCase(),st=document.getElementById("enquiryStatus")?.value||"";
+  const rows=state.enquiries.filter(e=>(!q||(e.name+" "+e.email+" "+e.subject).toLowerCase().includes(q))&&(!st||e.status===st));
+  document.getElementById("enquiryTable").innerHTML=rows.length?`<table><thead><tr><th>ID</th><th>Contact</th><th>Audience</th><th>Subject</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody>${rows.map(e=>`<tr><td><strong>${esc(e.id)}</strong></td><td>${esc(e.name)}<br><span class="note">${esc(e.email)}</span></td><td>${esc(e.audience)}</td><td>${esc(e.subject)}</td><td>${statusBadge(e.status)}</td><td>${esc(e.createdAt)}</td><td><button class="btn btn-small" onclick="editEnquiry('${e.id}')">Manage</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty">No enquiries found.</div>`;
+}
+function renderUsers(){
+  document.getElementById("userTable").innerHTML=`<table><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody>${state.users.map(u=>`<tr><td><strong>${esc(u.name)}</strong></td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${statusBadge(u.status)}</td><td class="actions-cell"><button class="btn btn-small" onclick="editUser('${u.id}')">Edit</button><button class="btn btn-small btn-danger" onclick="deleteUser('${u.id}')">Delete</button></td></tr>`).join("")}</tbody></table>`;
+}
+function renderContent(){
+  const tab=document.querySelector(".tab.active")?.dataset.contentTab||"homepage";
+  const c=state.content[tab];
+  if(tab==="homepage")document.getElementById("contentEditor").innerHTML=`<div class="form-grid"><div class="field"><label>Hero Title</label><input id="contentHeroTitle" value="${esc(c.heroTitle)}"></div><div class="field"><label>Featured Title</label><input id="contentFeaturedTitle" value="${esc(c.featuredTitle)}"></div><div class="field full"><label>Hero Description</label><textarea id="contentHeroDescription">${esc(c.heroDescription)}</textarea></div><div class="field full"><label>Why AGECO Heading</label><input id="contentWhyTitle" value="${esc(c.whyTitle)}"></div></div><div class="sticky-actions"><button class="btn btn-primary" onclick="saveContent('homepage')">Save Homepage</button></div>`;
+  if(tab==="navigation")document.getElementById("contentEditor").innerHTML=`<div class="form-grid"><div class="field"><label>Consumer Navigation Label</label><input id="contentConsumer" value="${esc(c.consumerLabel)}"></div><div class="field"><label>Professional Navigation Label</label><input id="contentProfessional" value="${esc(c.professionalLabel)}"></div></div><div class="sticky-actions"><button class="btn btn-primary" onclick="saveContent('navigation')">Save Navigation</button></div>`;
+  if(tab==="footer")document.getElementById("contentEditor").innerHTML=`<div class="form-grid"><div class="field"><label>Copyright</label><input id="contentCopyright" value="${esc(c.copyright)}"></div><div class="field full"><label>Company Description</label><textarea id="contentCompanyDescription">${esc(c.companyDescription)}</textarea></div></div><div class="sticky-actions"><button class="btn btn-primary" onclick="saveContent('footer')">Save Footer</button></div>`;
+}
+function renderMedia(){
+  const q=(document.getElementById("mediaSearch")?.value||"").toLowerCase(),type=document.getElementById("mediaType")?.value||"";
+  const rows=state.media.filter(m=>(!q||m.name.toLowerCase().includes(q))&&(!type||m.type===type));
+  document.getElementById("mediaGrid").innerHTML=rows.length?rows.map(m=>`<div class="media-item">${m.type==="image"?`<img src="${esc(m.url)}" alt="${esc(m.alt||m.name)}">`:`<video src="${esc(m.url)}" controls preload="metadata"></video>`}<button class="media-remove" onclick="deleteMedia('${m.id}')">×</button><div class="media-info"><strong>${esc(m.name)}</strong><br>${esc(m.type)} · ${formatBytes(m.size)}</div></div>`).join(""):`<div class="empty" style="grid-column:1/-1">No media assets found.</div>`;
+}
+function formatBytes(n){if(!n)return "—";const u=["B","KB","MB","GB"];let i=0,x=n;while(x>=1024&&i<u.length-1){x/=1024;i++}return x.toFixed(i?1:0)+" "+u[i]}
+function renderSeo(){
+  const s=state.seo;document.getElementById("seoTitle").value=s.title||"";document.getElementById("seoSlug").value=s.slug||"";document.getElementById("seoDescription").value=s.description||"";document.getElementById("seoOgTitle").value=s.ogTitle||"";document.getElementById("seoOgImage").value=s.ogImage||"";document.getElementById("seoIndex").value=s.index||"Index";document.getElementById("seoFollow").value=s.follow||"Follow";
+}
+function renderSettings(){
+  const s=state.settings;document.getElementById("setCompany").value=s.company||"AGECO";document.getElementById("setEmail").value=s.email||"";document.getElementById("setPhone").value=s.phone||"";document.getElementById("setAddress").value=s.address||"";document.getElementById("setEnquiryStatus").value=s.enquiryStatus||"New";document.getElementById("setMaintenance").value=s.maintenance||"Off";
+}
+
+/* =========================
+   PRODUCT FORM
+========================= */
+let productDraftMedia={images:[],videos:[]};
+function openProductModal(product=null){
+  productDraftMedia={images:clone(product?.images||[]),videos:clone(product?.videos||[])};
+  document.getElementById("productId").value=product?.id||"";
+  document.getElementById("productModalTitle").textContent=product?"Edit Product":"Add Product";
+  document.getElementById("fName").value=product?.name||"";
+  document.getElementById("fSku").value=product?.sku||"";
+  document.getElementById("fShort").value=product?.shortDescription||"";
+  document.getElementById("fDescription").value=product?.description||"";
+  document.getElementById("fSeoTitle").value=product?.seo?.title||"";
+  document.getElementById("fSlug").value=product?.seo?.slug||"";
+  document.getElementById("fSeoDescription").value=product?.seo?.description||"";
+  document.getElementById("fStatus").value=product?.status||"Draft";
+  document.getElementById("fFeatured").value=String(product?.featured||false);
+  populateProductAudience(product?.audienceId||"cons");
+  populateProductBrands(product?.audienceId||"cons",product?.brandId||"");
+  populateProductCategories(product?.audienceId||"cons",product?.categoryId||"");
+  populateProductSubcategories(product?.categoryId||"",product?.subcategoryId||"");
+  renderProductMedia();
+  renderApplications(product?.applications||[]);
+  renderDynamicAttributes(product?.templateId||"");
+  document.getElementById("productModal").classList.add("open");
+}
+function populateProductAudience(selected){
+  const el=document.getElementById("fAudience");el.innerHTML=state.audiences.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("");el.value=selected||"cons";
+}
+function populateProductBrands(audId,selected=""){
+  const el=document.getElementById("fBrand");const rows=state.brands.filter(b=>b.audienceId===audId||!b.audienceId);
+  el.innerHTML='<option value="">Select Brand</option>'+rows.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join("");if(rows.some(b=>b.id===selected))el.value=selected;
+}
+function populateProductCategories(audId,selected=""){
+  const el=document.getElementById("fCategory");const rows=state.categories.filter(c=>c.audienceId===audId);
+  el.innerHTML='<option value="">Select Category</option>'+rows.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");if(rows.some(c=>c.id===selected))el.value=selected;
+}
+function populateProductSubcategories(catId,selected=""){
+  const el=document.getElementById("fSubcategory");const rows=state.subcategories.filter(s=>s.categoryId===catId);
+  el.innerHTML='<option value="">Select Subcategory</option>'+rows.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");if(rows.some(s=>s.id===selected))el.value=selected;
+}
+function findTemplateForProduct(catId,subId){
+  const sub=subId?state.subcategories.find(s=>s.id===subId):null;
+  const bySub=state.templates.find(t=>t.subcategoryId===subId);
+  const byCat=state.templates.find(t=>t.categoryId===catId);
+  return bySub||byCat||null;
+}
+function renderDynamicAttributes(templateId=""){
+  const cat=document.getElementById("fCategory").value,sub=document.getElementById("fSubcategory").value;
+  const template=templateId?state.templates.find(t=>t.id===templateId):findTemplateForProduct(cat,sub);
+  const p=window.__editingProduct;
+  if(!template){document.getElementById("dynamicAttributes").innerHTML='<div class="empty">No product-family attribute template is configured for this category/subcategory yet.</div>';document.getElementById("attributeContext").textContent="Create a Product Family / Attribute Template under Categories to define product-specific fields.";return}
+  document.getElementById("attributeContext").textContent="Template: "+template.name+" · Fields are generated from the product-family configuration.";
+  const values=p?.attributes||{};
+  document.getElementById("dynamicAttributes").innerHTML=`<div class="form-grid">${template.attributes.map(a=>{
+    const val=values[a.key]??"";
+    let control="";
+    if(a.type==="select")control=`<select data-attr="${esc(a.key)}"><option value="">Select ${esc(a.label)}</option>${(a.options||[]).map(o=>`<option ${String(o)===String(val)?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+    else if(a.type==="textarea")control=`<textarea data-attr="${esc(a.key)}">${esc(val)}</textarea>`;
+    else if(a.type==="boolean")control=`<select data-attr="${esc(a.key)}"><option value="">Select</option><option value="true" ${val===true?"selected":""}>Yes</option><option value="false" ${val===false?"selected":""}>No</option></select>`;
+    else control=`<input type="${a.type==="decimal"?"number":a.type}" ${a.type==="number"||a.type==="decimal"?"step":""} ${a.type==="decimal"?"0.01":""} data-attr="${esc(a.key)}" value="${esc(val)}" placeholder="${esc(a.label)}">`;
+    return `<div class="field"><label>${esc(a.label)} ${a.required?"*":""}${a.unit?` · ${esc(a.unit)}`:""}</label>${control}</div>`;
+  }).join("")}</div>`;
+}
+function renderApplications(selected=[]){
+  document.getElementById("applicationChoices").innerHTML=APPLICATIONS.map(a=>`<label class="check"><input type="checkbox" data-app="${esc(a)}" ${selected.includes(a)?"checked":""}>${esc(a)}</label>`).join("");
+}
+function renderProductMedia(){
+  document.getElementById("productImages").innerHTML=productDraftMedia.images.map((m,i)=>`<div class="media-item"><img src="${esc(m.url)}" alt="${esc(m.alt||"Product image")}"><button type="button" class="media-remove" onclick="removeDraftMedia('images',${i})">×</button><div class="media-info">${i===0?"Primary Image":"Additional Image"} · ${esc(m.name||"image")}</div></div>`).join("");
+  document.getElementById("productVideos").innerHTML=productDraftMedia.videos.map((m,i)=>`<div class="media-item"><video src="${esc(m.url)}" controls preload="metadata"></video><button type="button" class="media-remove" onclick="removeDraftMedia('videos',${i})">×</button><div class="media-info">Video ${i+1} · ${esc(m.name||"video")}</div></div>`).join("");
+}
+function handleProductFiles(files,type){
+  [...files].forEach(file=>{
+    const isImage=file.type.startsWith("image/"),isVideo=file.type.startsWith("video/");
+    if(type==="images"&&!isImage)return;
+    if(type==="videos"&&!isVideo)return;
+    const max=isImage?10*1024*1024:100*1024*1024;
+    if(file.size>max){toast(file.name+" exceeds the upload limit.");return}
+    const reader=new FileReader();
+    reader.onload=()=>{productDraftMedia[type].push({id:id("media"),name:file.name,url:reader.result,type:isImage?"image":"video",size:file.size,mime:file.type,alt:file.name.replace(/\.[^.]+$/,"")});renderProductMedia()};
+    reader.readAsDataURL(file);
+  });
+}
+function removeDraftMedia(type,index){productDraftMedia[type].splice(index,1);renderProductMedia()}
+function saveProduct(status){
+  const form=document.getElementById("productForm");
+  if(!form.reportValidity()){toast("Please complete the required fields.");return}
+  const idv=document.getElementById("productId").value||id("prod");
+  const aud=document.getElementById("fAudience").value,cat=document.getElementById("fCategory").value,sub=document.getElementById("fSubcategory").value;
+  const template=findTemplateForProduct(cat,sub);
+  const attrs={};
+  document.querySelectorAll("#dynamicAttributes [data-attr]").forEach(el=>{attrs[el.dataset.attr]=el.type==="checkbox"?el.checked:el.value});
+  const applications=[...document.querySelectorAll("#applicationChoices [data-app]:checked")].map(x=>x.dataset.app);
+  const product={
+    id:idv,name:document.getElementById("fName").value.trim(),sku:document.getElementById("fSku").value.trim(),
+    audienceId:aud,brandId:document.getElementById("fBrand").value,categoryId:cat,subcategoryId:sub,
+    shortDescription:document.getElementById("fShort").value.trim(),description:document.getElementById("fDescription").value.trim(),
+    images:clone(productDraftMedia.images),videos:clone(productDraftMedia.videos),attributes:attrs,templateId:template?.id||"",
+    applications,seo:{title:document.getElementById("fSeoTitle").value.trim(),slug:document.getElementById("fSlug").value.trim(),description:document.getElementById("fSeoDescription").value.trim()},
+    status,featured:document.getElementById("fFeatured").value==="true",updatedAt:new Date().toISOString()
+  };
+  // Data integrity checks.
+  const brand=state.brands.find(b=>b.id===product.brandId),category=state.categories.find(c=>c.id===cat),subcategory=state.subcategories.find(s=>s.id===sub);
+  if(!brand||brand.audienceId!==aud){toast("Selected brand does not belong to this audience.");return}
+  if(!category||category.audienceId!==aud){toast("Selected category does not belong to this audience.");return}
+  if(!subcategory||subcategory.categoryId!==cat){toast("Selected subcategory does not belong to this category.");return}
+  const existing=state.products.findIndex(p=>p.id===idv);
+  if(existing>=0)state.products[existing]=product;else state.products.unshift(product);
+  persist();window.__editingProduct=null;closeModal("productModal");renderAll();toast(status==="Published"?"Product published successfully.":"Product draft saved successfully.");
+}
+function editProduct(pid){const p=state.products.find(x=>x.id===pid);if(!p)return;window.__editingProduct=clone(p);openProductModal(p)}
+function deleteProduct(pid){confirmDelete("this product",()=>{state.products=state.products.filter(p=>p.id!==pid);persist();renderAll();toast("Product deleted.")})}
+
+/* =========================
+   GENERIC CRUD MODALS
+========================= */
+let genericSaveFn=null;
+function openGeneric(title,body,saveFn){document.getElementById("genericTitle").textContent=title;document.getElementById("genericBody").innerHTML=body;genericSaveFn=saveFn;document.getElementById("genericModal").classList.add("open")}
+document.getElementById("genericSave").addEventListener("click",()=>{if(typeof genericSaveFn==="function")genericSaveFn()});
+function closeModal(id){document.getElementById(id)?.classList.remove("open");if(id==="productModal")window.__editingProduct=null}
+
+function runAction(action){
+  if(action==="add-product")openProductModal();
+  if(action==="add-brand")openBrand();
+  if(action==="add-category")openCategory();
+  if(action==="add-audience")openAudience();
+  if(action==="add-subcategory")openSubcategory();
+  if(action==="add-template")openTemplate();
+  if(action==="add-user")openUser();
+}
+
+function openBrand(existing=null){
+  const b=existing||{};
+  openGeneric(existing?"Edit Brand":"Add Brand",`<div class="form-grid"><div class="field"><label>Brand Name *</label><input id="gName" required value="${esc(b.name)}"></div><div class="field"><label>Audience *</label><select id="gAudience"><option value="Consumer" ${b.audience==="Consumer"?"selected":""}>Consumer</option><option value="Professional" ${b.audience==="Professional"?"selected":""}>Professional</option></select></div><div class="field"><label>Status</label><select id="gStatus"><option ${b.status!=="Inactive"?"selected":""}>Active</option><option ${b.status==="Inactive"?"selected":""}>Inactive</option></select></div><div class="field"><label>Website URL</label><input id="gUrl" value="${esc(b.url||"")}"></div></div>`,()=>{
+    const name=document.getElementById("gName").value.trim();if(!name){toast("Brand name is required.");return}
+    const audience=document.getElementById("gAudience").value,aid=audience==="Consumer"?"cons":"pro";
+    if(state.brands.some(x=>x.name.toLowerCase()===name.toLowerCase()&&x.audienceId===aid&&x.id!==b.id)){toast("That brand already exists for this audience.");return}
+    const obj={id:b.id||id("brand"),name,audience,audienceId:aid,status:document.getElementById("gStatus").value,url:document.getElementById("gUrl").value.trim()};
+    if(b.id){const i=state.brands.findIndex(x=>x.id===b.id);state.brands[i]=obj}else state.brands.push(obj);
+    persist();closeModal("genericModal");renderAll();toast(existing?"Brand updated.":"Brand added.");
+  });
+}
+function editBrand(idv){openBrand(state.brands.find(x=>x.id===idv))}
+function toggleBrand(idv){const b=state.brands.find(x=>x.id===idv);if(b){b.status=b.status==="Active"?"Inactive":"Active";persist();renderAll();toast("Brand status updated.")}}
+function deleteBrand(idv){const used=state.products.some(p=>p.brandId===idv);if(used){toast("This brand is used by a product and cannot be deleted.");return}confirmDelete("this brand",()=>{state.brands=state.brands.filter(b=>b.id!==idv);persist();renderAll();toast("Brand deleted.")})}
+
+function openAudience(existing=null){
+  const a=existing||{};
+  openGeneric(existing?"Edit Audience":"Add Audience",`<div class="form-grid"><div class="field"><label>Name *</label><input id="gName" value="${esc(a.name)}"></div><div class="field"><label>Status</label><select id="gStatus"><option>Active</option><option ${a.status==="Inactive"?"selected":""}>Inactive</option></select></div><div class="field full"><label>Description</label><textarea id="gDescription">${esc(a.description||"")}</textarea></div></div>`,()=>{
+    const name=document.getElementById("gName").value.trim();if(!name){toast("Audience name is required.");return}
+    const obj={id:a.id||id("aud"),name,status:document.getElementById("gStatus").value,description:document.getElementById("gDescription").value.trim()};
+    if(a.id){const i=state.audiences.findIndex(x=>x.id===a.id);state.audiences[i]=obj}else state.audiences.push(obj);
+    persist();closeModal("genericModal");renderAll();toast("Audience saved.");
+  });
+}
+function editAudience(idv){openAudience(state.audiences.find(x=>x.id===idv))}
+
+function openCategory(existing=null){
+  const c=existing||{};
+  openGeneric(existing?"Edit Category":"Add Category",`<div class="form-grid"><div class="field"><label>Name *</label><input id="gName" value="${esc(c.name)}"></div><div class="field"><label>Audience *</label><select id="gAudience"><option value="cons" ${c.audienceId==="cons"?"selected":""}>Consumer</option><option value="pro" ${c.audienceId==="pro"?"selected":""}>Professional</option></select></div><div class="field"><label>Status</label><select id="gStatus"><option>Active</option><option ${c.status==="Inactive"?"selected":""}>Inactive</option></select></div><div class="field"><label>Slug</label><input id="gSlug" value="${esc(c.slug||"")}"></div><div class="field full"><label>Description</label><textarea id="gDescription">${esc(c.description||"")}</textarea></div></div>`,()=>{
+    const name=document.getElementById("gName").value.trim(),aid=document.getElementById("gAudience").value;if(!name){toast("Category name is required.");return}
+    const audience=aid==="cons"?"Consumer":"Professional";
+    const obj={id:c.id||id("cat"),name,audience,audienceId:aid,status:document.getElementById("gStatus").value,slug:document.getElementById("gSlug").value.trim()||name.toLowerCase().replace(/[^a-z0-9]+/g,"-"),description:document.getElementById("gDescription").value.trim()};
+    if(c.id){const i=state.categories.findIndex(x=>x.id===c.id);state.categories[i]=obj}else state.categories.push(obj);
+    persist();closeModal("genericModal");renderAll();toast("Category saved.");
+  });
+}
+function editCategory(idv){openCategory(state.categories.find(x=>x.id===idv))}
+function deleteCategory(idv){
+  if(state.subcategories.some(s=>s.categoryId===idv)||state.products.some(p=>p.categoryId===idv)||state.templates.some(t=>t.categoryId===idv)){toast("This category has dependent records and cannot be deleted.");return}
+  confirmDelete("this category",()=>{state.categories=state.categories.filter(c=>c.id!==idv);persist();renderAll();toast("Category deleted.")})
+}
+
+function openSubcategory(existing=null){
+  const s=existing||{};
+  openGeneric(existing?"Edit Subcategory":"Add Subcategory",`<div class="form-grid"><div class="field"><label>Name *</label><input id="gName" value="${esc(s.name)}"></div><div class="field"><label>Category *</label><select id="gCategory">${state.categories.map(c=>`<option value="${esc(c.id)}" ${c.id===s.categoryId?"selected":""}>${esc(c.name)} · ${esc(c.audience)}</option>`).join("")}</select></div><div class="field"><label>Status</label><select id="gStatus"><option>Active</option><option ${s.status==="Inactive"?"selected":""}>Inactive</option></select></div><div class="field"><label>Slug</label><input id="gSlug" value="${esc(s.slug||"")}"></div></div>`,()=>{
+    const name=document.getElementById("gName").value.trim(),cat=document.getElementById("gCategory").value;if(!name){toast("Subcategory name is required.");return}
+    const parent=state.categories.find(c=>c.id===cat);if(!parent){toast("Select a valid category.");return}
+    const obj={id:s.id||id("sub"),name,categoryId:cat,audienceId:parent.audienceId,audience:parent.audience,status:document.getElementById("gStatus").value,slug:document.getElementById("gSlug").value.trim()||name.toLowerCase().replace(/[^a-z0-9]+/g,"-")};
+    if(s.id){const i=state.subcategories.findIndex(x=>x.id===s.id);state.subcategories[i]=obj}else state.subcategories.push(obj);
+    persist();closeModal("genericModal");renderAll();toast("Subcategory saved.");
+  });
+}
+function editSubcategory(idv){openSubcategory(state.subcategories.find(x=>x.id===idv))}
+function deleteSubcategory(idv){if(state.products.some(p=>p.subcategoryId===idv)){toast("This subcategory is used by a product.");return}confirmDelete("this subcategory",()=>{state.subcategories=state.subcategories.filter(s=>s.id!==idv);persist();renderAll();toast("Subcategory deleted.")})}
+
+/* ATTRIBUTE TEMPLATE BUILDER */
+function openTemplate(existing=null){
+  let draft=clone(existing||{id:"",name:"",categoryId:state.categories[0]?.id||"",attributes:[]});
+  function body(){
+    return `<div class="form-grid"><div class="field"><label>Product Family Name *</label><input id="tplName" value="${esc(draft.name)}"></div><div class="field"><label>Default Category *</label><select id="tplCategory">${state.categories.map(c=>`<option value="${esc(c.id)}" ${c.id===draft.categoryId?"selected":""}>${esc(c.name)} · ${esc(c.audience)}</option>`).join("")}</select></div></div><div style="margin-top:20px"><div class="card-head"><div><h2>Attributes</h2><p>These fields will automatically render in the Product form.</p></div><button type="button" class="btn btn-small" id="addAttr">＋ Add Attribute</button></div><div id="attrBuilder">${draft.attributes.length?draft.attributes.map((a,i)=>attributeBuilderRow(a,i)).join(""):'<div class="empty">No attributes yet. Add the first product-specific field.</div>'}</div></div><div class="template-preview" id="templatePreview"><strong>Form Preview</strong><div class="note">Your product-specific fields will appear here.</div><div style="margin-top:12px">${draft.attributes.map(a=>`<span class="badge badge-neutral" style="margin:3px">${esc(a.label)}</span>`).join("")}</div></div>`;
+  }
+  function refresh(){document.getElementById("genericBody").innerHTML=body();bind()}
+  function attributeBuilderRow(a,i){
+    return `<div class="attribute-row" data-row="${i}"><div><label>Label</label><input data-a="label" value="${esc(a.label||"")}"></div><div><label>Key</label><input data-a="key" value="${esc(a.key||"")}"></div><div><label>Type</label><select data-a="type">${["text","textarea","number","decimal","select","multi-select","boolean","date","url"].map(t=>`<option ${a.type===t?"selected":""}>${t}</option>`).join("")}</select></div><div><label>Unit</label><input data-a="unit" value="${esc(a.unit||"")}"></div><div><label>Required</label><label class="check"><input type="checkbox" data-a="required" ${a.required?"checked":""}> Yes</label></div><div style="grid-column:1/-1"><label>Options <span class="note">(comma separated; used for select/multi-select)</span></label><input data-a="options" value="${esc((a.options||[]).join(", "))}"></div><div style="grid-column:1/-1;display:flex;justify-content:flex-end"><button type="button" class="btn btn-small btn-danger" data-remove-attr="${i}">Remove Attribute</button></div></div>`;
+  }
+  function collect(){
+    draft.name=document.getElementById("tplName").value.trim();draft.categoryId=document.getElementById("tplCategory").value;
+    draft.attributes=[...document.querySelectorAll("#attrBuilder .attribute-row")].map(row=>{
+      const g=k=>row.querySelector(`[data-a="${k}"]`);
+      return {key:g("key").value.trim()||g("label").value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"_"),label:g("label").value.trim(),type:g("type").value,unit:g("unit").value.trim(),required:g("required").checked,options:g("options").value.split(",").map(x=>x.trim()).filter(Boolean)}
+    }).filter(a=>a.label);
+  }
+  function bind(){
+    document.getElementById("addAttr")?.addEventListener("click",()=>{collect();draft.attributes.push({label:"",key:"",type:"text",unit:"",required:false,options:[]});refresh()});
+    document.querySelectorAll("[data-remove-attr]").forEach(btn=>btn.addEventListener("click",()=>{collect();draft.attributes.splice(Number(btn.dataset.removeAttr),1);refresh()}));
+  }
+  openGeneric(existing?"Edit Product Family":"Add Product Family",body,()=>{
+    collect();if(!draft.name){toast("Product family name is required.");return}
+    if(!draft.attributes.length){toast("Add at least one product-specific attribute.");return}
+    draft.id=draft.id||id("tpl");
+    const idx=state.templates.findIndex(t=>t.id===draft.id);if(idx>=0)state.templates[idx]=draft;else state.templates.push(draft);
+    persist();closeModal("genericModal");renderAll();toast("Attribute template saved.");
+  });
+  bind();
+}
+function editTemplate(idv){openTemplate(state.templates.find(x=>x.id===idv))}
+function deleteTemplate(idv){if(state.products.some(p=>p.templateId===idv)){toast("This template is used by a product.");return}confirmDelete("this product family",()=>{state.templates=state.templates.filter(t=>t.id!==idv);persist();renderAll();toast("Product family deleted.")})}
+function previewTemplate(idv){
+  const t=state.templates.find(x=>x.id===idv);if(!t)return;
+  openGeneric("Product Form Preview",`<div class="notice">Product Type is not shown as a product form field. This preview shows the specifications generated by the "${esc(t.name)}" attribute template.</div><div class="form-grid">${t.attributes.map(a=>`<div class="field"><label>${esc(a.label)} ${a.required?"*":""}${a.unit?" · "+esc(a.unit):""}</label>${a.type==="select"?`<select><option>Select ${esc(a.label)}</option>${(a.options||[]).map(o=>`<option>${esc(o)}</option>`).join("")}</select>`:a.type==="textarea"?`<textarea></textarea>`:`<input type="${a.type==="decimal"?"number":a.type}" placeholder="${esc(a.label)}">`}</div>`).join("")}</div>`,()=>closeModal("genericModal"));
+}
+
+/* USERS / ENQUIRIES */
+function openUser(existing=null){
+  const u=existing||{};
+  openGeneric(existing?"Edit User":"Add User",`<div class="form-grid"><div class="field"><label>Name *</label><input id="gName" value="${esc(u.name)}"></div><div class="field"><label>Email *</label><input id="gEmail" type="email" value="${esc(u.email)}"></div><div class="field"><label>Role *</label><select id="gRole">${["Super Admin","Admin","Editor","Enquiry Manager"].map(r=>`<option ${u.role===r?"selected":""}>${r}</option>`).join("")}</select></div><div class="field"><label>Status</label><select id="gStatus"><option>Active</option><option ${u.status==="Inactive"?"selected":""}>Inactive</option></select></div></div>`,()=>{
+    const name=document.getElementById("gName").value.trim(),email=document.getElementById("gEmail").value.trim();if(!name||!email){toast("Name and email are required.");return}
+    const obj={id:u.id||id("user"),name,email,role:document.getElementById("gRole").value,status:document.getElementById("gStatus").value};
+    if(u.id){const i=state.users.findIndex(x=>x.id===u.id);state.users[i]=obj}else state.users.push(obj);persist();closeModal("genericModal");renderAll();toast("User saved.");
+  });
+}
+function editUser(idv){openUser(state.users.find(x=>x.id===idv))}
+function deleteUser(idv){if(idv==="u1"){toast("The primary admin cannot be deleted.");return}confirmDelete("this user",()=>{state.users=state.users.filter(u=>u.id!==idv);persist();renderAll();toast("User deleted.")})}
+function editEnquiry(idv){
+  const e=state.enquiries.find(x=>x.id===idv);if(!e)return;
+  openGeneric("Manage Enquiry",`<div class="form-grid"><div class="field"><label>Name</label><input value="${esc(e.name)}" disabled></div><div class="field"><label>Email</label><input value="${esc(e.email)}" disabled></div><div class="field"><label>Audience</label><input value="${esc(e.audience)}" disabled></div><div class="field"><label>Status</label><select id="gStatus">${["New","In Progress","Resolved","Closed"].map(s=>`<option ${e.status===s?"selected":""}>${s}</option>`).join("")}</select></div><div class="field full"><label>Subject</label><input value="${esc(e.subject)}" disabled></div><div class="field full"><label>Internal Notes</label><textarea id="gNotes">${esc(e.notes||"")}</textarea></div></div>`,()=>{
+    e.status=document.getElementById("gStatus").value;e.notes=document.getElementById("gNotes").value;persist();closeModal("genericModal");renderAll();toast("Enquiry updated.");
+  });
+}
+
+/* CONTENT / SEO / SETTINGS */
+function saveContent(tab){
+  const c=state.content[tab];
+  if(tab==="homepage"){c.heroTitle=document.getElementById("contentHeroTitle").value;c.heroDescription=document.getElementById("contentHeroDescription").value;c.featuredTitle=document.getElementById("contentFeaturedTitle").value;c.whyTitle=document.getElementById("contentWhyTitle").value}
+  if(tab==="navigation"){c.consumerLabel=document.getElementById("contentConsumer").value;c.professionalLabel=document.getElementById("contentProfessional").value}
+  if(tab==="footer"){c.copyright=document.getElementById("contentCopyright").value;c.companyDescription=document.getElementById("contentCompanyDescription").value}
+  persist();toast("Website content saved.")
+}
+document.querySelectorAll("[data-content-tab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-content-tab]").forEach(x=>x.classList.remove("active"));btn.classList.add("active");renderContent()}));
+document.getElementById("saveSeoBtn").addEventListener("click",()=>{state.seo={title:document.getElementById("seoTitle").value,slug:document.getElementById("seoSlug").value,description:document.getElementById("seoDescription").value,ogTitle:document.getElementById("seoOgTitle").value,ogImage:document.getElementById("seoOgImage").value,index:document.getElementById("seoIndex").value,follow:document.getElementById("seoFollow").value};persist();toast("SEO settings saved.")});
+document.getElementById("saveSettingsBtn").addEventListener("click",()=>{state.settings={company:document.getElementById("setCompany").value,email:document.getElementById("setEmail").value,phone:document.getElementById("setPhone").value,address:document.getElementById("setAddress").value,enquiryStatus:document.getElementById("setEnquiryStatus").value,maintenance:document.getElementById("setMaintenance").value};persist();toast("Settings saved.")});
+document.getElementById("logoutBtn").addEventListener("click",()=>toast("Logout is a frontend prototype. Connect it to authenticated backend sessions in production."));
+
+/* =========================
+   MEDIA LIBRARY
+========================= */
+let libraryDraft=[];
+function openMediaModal(){libraryDraft=[];renderLibraryPreview();document.getElementById("mediaModal").classList.add("open")}
+function handleLibraryFiles(files){[...files].forEach(file=>{const image=file.type.startsWith("image/"),video=file.type.startsWith("video/");if(!image&&!video)return;const max=image?10*1024*1024:100*1024*1024;if(file.size>max){toast(file.name+" exceeds the upload limit.");return}const reader=new FileReader();reader.onload=()=>{libraryDraft.push({id:id("media"),name:file.name,url:reader.result,type:image?"image":"video",size:file.size,mime:file.type,alt:file.name.replace(/\.[^.]+$/,"")});renderLibraryPreview()};reader.readAsDataURL(file)})}
+function renderLibraryPreview(){document.getElementById("libraryPreview").innerHTML=libraryDraft.map((m,i)=>`<div class="media-item">${m.type==="image"?`<img src="${esc(m.url)}" alt="">`:`<video src="${esc(m.url)}" controls></video>`}<button class="media-remove" onclick="libraryDraft.splice(${i},1);renderLibraryPreview()">×</button><div class="media-info">${esc(m.name)}</div></div>`).join("")}
+function deleteMedia(idv){confirmDelete("this media asset",()=>{state.media=state.media.filter(m=>m.id!==idv);persist();renderMedia();renderDashboard();toast("Media deleted.")})}
+document.getElementById("mediaUploadBtn").addEventListener("click",openMediaModal);
+document.getElementById("libraryChoose").addEventListener("click",()=>document.getElementById("libraryInput").click());
+document.getElementById("libraryInput").addEventListener("change",e=>handleLibraryFiles(e.target.files));
+document.getElementById("saveLibraryMedia").addEventListener("click",()=>{state.media.unshift(...clone(libraryDraft));persist();closeModal("mediaModal");renderAll();toast(libraryDraft.length+" media asset(s) added.")});
+document.getElementById("chooseImages").addEventListener("click",()=>document.getElementById("imageInput").click());
+document.getElementById("chooseVideos").addEventListener("click",()=>document.getElementById("videoInput").click());
+document.getElementById("imageInput").addEventListener("change",e=>handleProductFiles(e.target.files,"images"));
+document.getElementById("videoInput").addEventListener("change",e=>handleProductFiles(e.target.files,"videos"));
+function setupDropZone(el,type,handler){["dragenter","dragover"].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();el.classList.add("drag")}));["dragleave","drop"].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();el.classList.remove("drag")}));el.addEventListener("drop",e=>handler(e.dataTransfer.files,type))}
+setupDropZone(document.getElementById("imageDrop"),"images",(files,type)=>handleProductFiles(files,type));
+setupDropZone(document.getElementById("videoDrop"),"videos",(files,type)=>handleProductFiles(files,type));
+setupDropZone(document.getElementById("libraryDrop"),"library",(files)=>handleLibraryFiles(files));
+
+/* =========================
+   FILTER EVENTS
+========================= */
+["brandSearch","brandAudience","brandStatus","categorySearch","categoryAudience","subSearch","subAudience","subCategoryFilter","productSearch","productAudience","productBrandFilter","productStatusFilter","enquirySearch","enquiryStatus","mediaSearch","mediaType"].forEach(idv=>document.getElementById(idv)?.addEventListener(idv.includes("Search")?"input":"change",renderAll));
+
+document.getElementById("fAudience").addEventListener("change",()=>{
+  const a=document.getElementById("fAudience").value;populateProductBrands(a);populateProductCategories(a);populateProductSubcategories("");renderDynamicAttributes("");
+});
+document.getElementById("fCategory").addEventListener("change",()=>{populateProductSubcategories(document.getElementById("fCategory").value);renderDynamicAttributes("")});
+document.getElementById("fSubcategory").addEventListener("change",()=>renderDynamicAttributes(""));
+document.getElementById("saveDraftBtn").addEventListener("click",()=>saveProduct("Draft"));
+document.getElementById("publishBtn").addEventListener("click",()=>saveProduct("Published"));
+
+/* Click outside modal to close */
+document.querySelectorAll(".modal-backdrop").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+
+renderAll();
+</script>
+</body>
+</html>
