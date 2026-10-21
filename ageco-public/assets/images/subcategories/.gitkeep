@@ -1,0 +1,25 @@
+# AGECO Consumer Subcategory Imagery
+#
+# This folder is intentionally empty until dedicated artwork is supplied.
+#
+# Purpose:
+#   Local, per-subcategory card imagery for the dedicated Consumer Category
+#   pages (ageco-public/consumer-home-appliances.html,
+#   consumer-electrical.html, consumer-lighting.html, consumer-kitchen.html,
+#   consumer-bathroom.html, consumer-smart-home.html).
+#
+# Naming/registration convention:
+#   1. Add the artwork file here (lowercase, ~1200x900 (4:3), .jpg, < ~200 KB).
+#   2. Register it in the owning page's SUBCATEGORY_IMAGE_ALIASES map:
+#      "<authoritative backend subcategory.id>" → "<filename>.jpg".
+#      Registered files are the only ones ever requested, so the browser
+#      console stays free of 404 noise.
+#
+# Current registrations: consumer-home-appliances.html maps all 14
+#   cat_home_appliances_* IDs to the subcat-c-*.jpg artwork in this folder.
+#   The other five category pages register artwork as it is commissioned.
+#
+# Notes:
+#   - Unregistered/missing art degrades gracefully to the category hero image,
+#     then to assets/images/hero-residential.jpg. No broken-image icons.
+#   - No placeholder images are committed here.

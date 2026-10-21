@@ -1,0 +1,12 @@
+# AGECO Digital Platform — Production Crawl Policy
+# Configuration Note: For production deployment, set Sitemap URL to the canonical production domain (e.g. https://<canonical-domain>/sitemap.xml)
+# In development, the local static server runs on http://localhost:5500/sitemap.xml
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Disallow: /ageco-admin-panel/
+
+Sitemap: http://localhost:5500/sitemap.xml

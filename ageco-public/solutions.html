@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Solutions | AGECO</title>
+    <meta name="description" content="Integrated power, electrical infrastructure, automation, and clean energy systems.">
+    <link rel="canonical" href="solutions.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AGECO">
+    <meta property="og:title" content="Professional Solutions | AGECO">
+    <meta property="og:description" content="Integrated power, electrical infrastructure, automation, and clean energy systems.">
+    <meta property="og:image" content="assets/images/ageco-logo.png">
+    <link rel="icon" type="image/png" href="assets/images/ageco-logo.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/ageco-design-system.css">
+    <style>
+        /* ==========================================================================
+           HERO MULTI-IMAGE CAROUSEL WITH RESPONSIVE OVERLAY & CONTROLS
+           ========================================================================== */
+        .solutions-hero {
+            position: relative;
+            background-color: var(--primary-navy);
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 150px 0 80px;
+            color: var(--bg-white);
+            text-align: center;
+        }
+
+        /* Fallback background image if external carousel assets fail */
+        .solutions-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('assets/images/hero-infrastructure.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+
+        .hero-carousel-track {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .hero-carousel-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            pointer-events: none;
+        }
+
+        .hero-carousel-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Adjusted Navy Gradient Overlay: substantially reduced darkness to keep image details visible */
+        .hero-carousel-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(10, 25, 47, 0.58) 0%, rgba(10, 25, 47, 0.30) 55%, rgba(10, 25, 47, 0.38) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Tailored focal positioning per slide category */
+        .hero-carousel-slide[data-index="0"] { background-position: center 40%; }
+        .hero-carousel-slide[data-index="1"] { background-position: center 50%; }
+        .hero-carousel-slide[data-index="2"] { background-position: center 40%; }
+        .hero-carousel-slide[data-index="3"] { background-position: center 30%; }
+        .hero-carousel-slide[data-index="4"] { background-position: center 35%; }
+        .hero-carousel-slide[data-index="5"] { background-position: center 35%; }
+
+        .solutions-hero .container {
+            position: relative;
+            z-index: 3;
+            max-width: 900px;
+        }
+
+        .solutions-hero .badge {
+            display: inline-block;
+            background: rgba(230, 81, 0, 0.35);
+            color: #FFB74D;
+            border: 1px solid rgba(230, 81, 0, 0.65);
+            padding: 6px 18px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .solutions-hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            margin-bottom: 18px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #FFFFFF;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7), 0 1px 4px rgba(0, 0, 0, 0.9);
+            line-height: 1.15;
+        }
+
+        .solutions-hero p {
+            color: #F1F5F9;
+            font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+            max-width: 740px;
+            margin: 0 auto 28px;
+            line-height: 1.6;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7), 0 1px 4px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Carousel Navigation and Play/Pause Controls */
+        .hero-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(10, 25, 47, 0.65);
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            margin-top: 8px;
+        }
+
+        .hero-ctrl-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #FFFFFF;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .hero-ctrl-btn:hover,
+        .hero-ctrl-btn:focus-visible {
+            background: var(--accent-orange);
+            border-color: var(--accent-orange);
+            outline: none;
+            transform: scale(1.08);
+        }
+
+        .hero-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 4px;
+        }
+
+        .hero-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            border: none;
+            padding: 0;
+            transition: all 0.3s ease;
+        }
+
+        .hero-dot.active {
+            background: var(--accent-orange);
+            width: 22px;
+            border-radius: 4px;
+        }
+
+        .hero-slide-caption {
+            font-size: 0.82rem;
+            color: #CBD5E1;
+            margin-top: 14px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .page-content {
+            padding: 60px 0 100px;
+            background-color: var(--bg-white);
+        }
+        .content-body {
+            max-width: 1040px;
+            margin: 0 auto;
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        .notice-card {
+            background: #FFFBEB;
+            border-left: 4px solid #F59E0B;
+            padding: 20px 24px;
+            margin-bottom: 40px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            color: #92400E;
+        }
+        .notice-card strong {
+            color: #78350F;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin: 36px 0;
+        }
+        .feature-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .feature-card:hover {
+            border-color: var(--accent-orange);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(10, 25, 47, 0.12);
+        }
+        .card-image-wrap {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background: var(--primary-navy);
+        }
+        .card-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .feature-card:hover .card-image-wrap img {
+            transform: scale(1.06);
+        }
+        .card-body {
+            padding: 24px 24px 28px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .card-body h3 {
+            color: var(--primary-navy);
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+        .card-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        .btn-link {
+            color: var(--accent-orange);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: gap 0.2s ease;
+        }
+        .btn-link:hover {
+            text-decoration: underline;
+            gap: 10px;
+        }
+
+        /* ==========================================================================
+           CONSULTATION CTA BANNER — STRICT HIGH-CONTRAST TYPOGRAPHY
+           ========================================================================== */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, #0F223D 100%);
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            color: #FFFFFF;
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            box-shadow: 0 16px 32px rgba(10, 25, 47, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .cta-banner h3 {
+            font-size: 1.85rem;
+            margin-bottom: 8px;
+            color: #FFFFFF !important;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+        }
+        .cta-banner p {
+            color: #DCE6F2 !important;
+            max-width: 560px;
+            margin: 0;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        .cta-banner .btn-primary {
+            background: var(--accent-orange);
+            color: #FFFFFF;
+            border: none;
+            padding: 15px 32px;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 14px rgba(255, 107, 0, 0.35);
+        }
+        .cta-banner .btn-primary:hover,
+        .cta-banner .btn-primary:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 0, 0.5);
+            outline: none;
+        }
+
+        @media (max-width: 992px) {
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+        @media (max-width: 640px) {
+            .solutions-hero {
+                padding: 120px 0 60px;
+                min-height: 420px;
+            }
+            .grid-3 {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .card-image-wrap {
+                height: 190px;
+            }
+            .cta-banner {
+                padding: 32px 24px;
+            }
+            .cta-banner h3 {
+                font-size: 1.5rem;
+            }
+            .hero-controls {
+                gap: 8px;
+                padding: 6px 12px;
+            }
+        }
+
+        /* Respect accessibility reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            .hero-carousel-slide {
+                transition: none !important;
+            }
+            .feature-card:hover {
+                transform: none !important;
+            }
+            .card-image-wrap img {
+                transition: none !important;
+            }
+            .cta-banner .btn-primary:hover {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GLOBAL HEADER -->
+    <header id="main-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo-container" aria-label="AGECO Home">
+          <img src="assets/images/ageco-logo.png" alt="AGECO Logo">
+        </a>
+        <nav class="nav-links">
+          <div class="nav-dropdown-wrapper">
+            <button class="nav-item" aria-haspopup="true" aria-expanded="false">
+              For Professionals
+            </button>
+            <div class="mega-menu" aria-label="Professionals submenu">
+              <div class="mega-menu-left" id="pro-menu-left"></div>
+              <div class="mega-menu-right" id="pro-menu-right"></div>
+            </div>
+          </div>
+          <div class="nav-dropdown-wrapper">
+            <button class="nav-item" aria-haspopup="true" aria-expanded="false">
+              For Consumers
+            </button>
+            <div class="mega-menu" aria-label="Consumers submenu">
+              <div class="mega-menu-left" id="cons-menu-left"></div>
+              <div class="mega-menu-right" id="cons-menu-right"></div>
+            </div>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <form id="headerSearchForm" class="header-search-form" role="search" action="product-list.html" method="get" aria-label="Site search">
+            <span class="header-search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="headerSearchInput" class="header-search-input" name="search" placeholder="Search products, brands..." aria-label="Search products, brands" autocomplete="off" />
+          </form>
+          <a href="javascript:void(0)" class="nav-item" style="font-weight:600;">🌐 Regional Operations</a>
+          <button type="button" onclick="openEnquiryModal('CONSUMER')" class="btn btn-primary">Enquire Now</button>
+          <button class="mobile-menu-btn" aria-label="Toggle Mobile Menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+      <div class="container">
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-btn">For Professionals <span class="acc-icon">+</span></button>
+          <div class="mobile-accordion-content" id="mobile-pro-menu"></div>
+        </div>
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-btn">For Consumers <span class="acc-icon">+</span></button>
+          <div class="mobile-accordion-content" id="mobile-cons-menu"></div>
+        </div>
+        <div style="padding: 24px 0;">
+          <button type="button" onclick="openEnquiryModal('CONSUMER')" class="btn btn-primary" style="width: 100%; text-align: center;">Enquire Now</button>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+        <section class="solutions-hero" aria-label="Professional Solutions Hero Showcase">
+            <div class="hero-carousel-track" id="heroCarouselTrack" aria-live="polite">
+                <!-- Slide 1: Substation & Grid Infrastructure -->
+                <div class="hero-carousel-slide active" style="background-image: url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1600&q=80');" data-index="0" data-caption="High-Voltage Electrical Substation &amp; Transmission Infrastructure"></div>
+                <!-- Slide 2: Commercial Solar & Clean Energy -->
+                <div class="hero-carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1600&q=80');" data-index="1" data-caption="Commercial Rooftop Solar Photovoltaic Systems &amp; Clean Energy"></div>
+                <!-- Slide 3: Industrial Power Cables & Conductors -->
+                <div class="hero-carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=1600&q=80');" data-index="2" data-caption="Industrial Power Distribution Cabling &amp; Multi-Core Conductors"></div>
+                <!-- Slide 4: Switchgear & Circuit Breaker Protection -->
+                <div class="hero-carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1600&q=80');" data-index="3" data-caption="Medium-Voltage Switchgear &amp; Circuit Breaker Fault Protection"></div>
+                <!-- Slide 5: Distribution Panels & Automation Control -->
+                <div class="hero-carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1600&q=80');" data-index="4" data-caption="Power Distribution Control Centers &amp; Automation Systems"></div>
+                <!-- Slide 6: Industrial & Commercial Architectural Lighting -->
+                <div class="hero-carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80');" data-index="5" data-caption="Industrial High-Bay Facility Luminaires &amp; Commercial LED Lighting"></div>
+            </div>
+
+            <!-- Deep Navy Contrast Overlay -->
+            <div class="hero-carousel-overlay" aria-hidden="true"></div>
+
+            <div class="container">
+                <span class="badge">Professional Scope</span>
+                <h1>Professional Solutions</h1>
+                <p>Integrated power, electrical infrastructure, automation, and clean energy systems.</p>
+
+                <!-- Interactive Accessible Carousel Controls -->
+                <div class="hero-controls" role="region" aria-label="Hero Carousel Navigation">
+                    <button type="button" class="hero-ctrl-btn" id="heroPrevBtn" aria-label="Previous Slide">‹</button>
+                    <div class="hero-dots" id="heroDotsContainer" role="tablist" aria-label="Slide Selection"></div>
+                    <button type="button" class="hero-ctrl-btn" id="heroNextBtn" aria-label="Next Slide">›</button>
+                    <button type="button" class="hero-ctrl-btn" id="heroPlayPauseBtn" aria-label="Pause Carousel">❚❚</button>
+                </div>
+                <div class="hero-slide-caption" id="heroSlideCaption" aria-live="polite">High-Voltage Electrical Substation &amp; Transmission Infrastructure</div>
+            </div>
+        </section>
+
+        <section class="page-content">
+            <div class="container">
+                <article class="content-body">
+
+    <div class="notice-card">
+        <strong>Commercial & Industrial Solutions Hub</strong>
+        Integrated engineering, electrical infrastructure, renewable energy, and control automation for infrastructure developers, contractors, and industrial enterprises across India.
+    </div>
+    <h2>Professional Engineering Portfolio</h2>
+    <p>AGECO partners with premier Tier-1 global and national manufacturers to engineer and distribute reliable, certified electrical and automation solutions tailored for commercial facilities, utilities, and continuous process industries.</p>
+
+    <div class="grid-3">
+        <div class="feature-card">
+            <div class="card-image-wrap">
+                <img src="assets/images/professional-categories/professional-solar.jpg" alt="Commercial rooftop solar panels and renewable photovoltaic system" loading="lazy">
+            </div>
+            <div class="card-body">
+                <h3>Solar Solutions</h3>
+                <p>Utility-scale, commercial rooftop photovoltaic systems, inverters, and clean energy distribution grids.</p>
+                <a href="professional-solar.html" class="btn-link">Explore Solar <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="card-image-wrap">
+                <img src="assets/images/professional-categories/professional-cables.jpg" alt="Industrial armoured power cables and copper conductors" loading="lazy">
+            </div>
+            <div class="card-body">
+                <h3>Cables & Wires</h3>
+                <p>High-tension, low-smoke zero-halogen (FRLS-H), armoured, and instrument cables for demanding environments.</p>
+                <a href="professional-cables.html" class="btn-link">Explore Cables <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="card-image-wrap">
+                <img src="assets/images/professional-categories/professional-switchgears.jpg" alt="Industrial switchgear cabinets and circuit breaker protection" loading="lazy">
+            </div>
+            <div class="card-body">
+                <h3>Switchgears & Protection</h3>
+                <p>Air Circuit Breakers (ACB), Moulded Case Circuit Breakers (MCCB), and fault isolation mechanisms.</p>
+                <a href="professional-switchgears.html" class="btn-link">Explore Switchgears <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="card-image-wrap">
+                <img src="assets/images/professional-categories/professional-panels.jpg" alt="Custom-engineered power control and electrical distribution panels" loading="lazy">
+            </div>
+            <div class="card-body">
+                <h3>Distribution Panels</h3>
+                <p>Custom-engineered Power Control Centers (PCC), Motor Control Centers (MCC), and feeder pillars.</p>
+                <a href="professional-panels.html" class="btn-link">Explore Panels <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="card-image-wrap">
+                <img src="assets/images/professional-categories/professional-metering.jpg" alt="Digital energy meters and IoT telemetry power monitoring" loading="lazy">
+            </div>
+            <div class="card-body">
+                <h3>Energy Metering</h3>
+                <p>Smart multi-function energy meters, power quality analysers, and cloud IoT telemetry gateways.</p>
+                <a href="professional-metering.html" class="btn-link">Explore Metering <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="card-image-wrap">
+                <img src="assets/images/professional-categories/professional-lighting.jpg" alt="Commercial LED architectural luminaires and high-bay lighting" loading="lazy">
+            </div>
+            <div class="card-body">
+                <h3>Commercial Lighting</h3>
+                <p>Architectural luminaires, high-bay factory lighting, and intelligent DALI lighting automation systems.</p>
+                <a href="professional-lighting.html" class="btn-link">Explore Lighting <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-banner">
+        <div>
+            <h3>Require Technical Engineering Support?</h3>
+            <p>Our project application engineers provide BOQ reviews, compliance audits, and tailored quotes.</p>
+        </div>
+        <button type="button" onclick="openEnquiryModal('PROFESSIONAL')" class="btn btn-primary" style="background:var(--accent-orange); border:none; padding:14px 28px; font-weight:600; cursor:pointer;">Request Consultation</button>
+    </div>
+
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- GLOBAL FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+
+                <div class="footer-col">
+                    <h4>For Consumers</h4>
+                    <ul>
+                        <li><a href="consumer-home-appliances.html">Home Solutions</a></li>
+                        <li><a href="consumer-electrical.html">Electrical</a></li>
+                        <li><a href="consumer-lighting.html">Lighting</a></li>
+                        <li><a href="consumer-bathroom.html">Bathroom</a></li>
+                        <li><a href="consumer-kitchen.html">Kitchen</a></li>
+                        <li><a href="consumer-smart-home.html">Smart Home</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>For Professionals</h4>
+                    <ul>
+                        <li><a href="solutions.html">Solutions</a></li>
+                        <li><a href="applications.html">Applications</a></li>
+                        <li><a href="industries.html">Industries</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about-ageco.html">About AGECO</a></li>
+                        <li><a href="our-businesses.html">Our Businesses</a></li>
+                        <li><a href="our-brands.html">Our Brands</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="product-documentation.html">Product Documentation</a></li>
+                        <li><a href="brochures.html">Brochures</a></li>
+                        <li><a href="case-studies.html">Case Studies</a></li>
+                        <li><a href="downloads.html">Downloads</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2026 AGECO India. All rights reserved.</div>
+                <div class="footer-legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="cookie-policy.html">Cookie Policy</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/ageco-components.js"></script>
+    <script src="assets/js/ageco-api.js"></script>
+
+    <!-- Professional Solutions Hero Carousel Interactivity -->
+    <script>
+        (function() {
+            'use strict';
+
+            const slides = document.querySelectorAll('.hero-carousel-slide');
+            const dotsContainer = document.getElementById('heroDotsContainer');
+            const captionEl = document.getElementById('heroSlideCaption');
+            const prevBtn = document.getElementById('heroPrevBtn');
+            const nextBtn = document.getElementById('heroNextBtn');
+            const playPauseBtn = document.getElementById('heroPlayPauseBtn');
+
+            if (!slides.length) return;
+
+            let currentIndex = 0;
+            let isPlaying = true;
+            let slideInterval = null;
+            const INTERVAL_MS = 6000;
+
+            // Check if user prefers reduced motion
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // Create indicator dots dynamically
+            slides.forEach((slide, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'hero-dot' + (idx === 0 ? ' active' : '');
+                dot.setAttribute('role', 'tab');
+                dot.setAttribute('aria-label', 'Go to slide ' + (idx + 1) + ': ' + (slide.dataset.caption || ''));
+                dot.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+                dot.addEventListener('click', () => {
+                    goToSlide(idx);
+                });
+                dotsContainer.appendChild(dot);
+            });
+
+            const dots = dotsContainer.querySelectorAll('.hero-dot');
+
+            function updateSlide(index) {
+                slides.forEach((s, i) => {
+                    if (i === index) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+
+                dots.forEach((d, i) => {
+                    if (i === index) {
+                        d.classList.add('active');
+                        d.setAttribute('aria-selected', 'true');
+                    } else {
+                        d.classList.remove('active');
+                        d.setAttribute('aria-selected', 'false');
+                    }
+                });
+
+                if (captionEl && slides[index]) {
+                    captionEl.textContent = slides[index].dataset.caption || '';
+                }
+            }
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % slides.length;
+                updateSlide(currentIndex);
+            }
+
+            function prevSlide() {
+                currentIndex = (currentIndex === 0) ? slides.length - 1 : currentIndex - 1;
+                updateSlide(currentIndex);
+            }
+
+            function goToSlide(index) {
+                currentIndex = index;
+                updateSlide(currentIndex);
+            }
+
+            function startAutoplay() {
+                if (prefersReducedMotion) return; // Do not autoplay if reduced motion preferred
+                stopAutoplay();
+                slideInterval = setInterval(nextSlide, INTERVAL_MS);
+                isPlaying = true;
+                if (playPauseBtn) {
+                    playPauseBtn.innerHTML = '❚❚';
+                    playPauseBtn.setAttribute('aria-label', 'Pause Carousel');
+                }
+            }
+
+            function stopAutoplay() {
+                if (slideInterval) {
+                    clearInterval(slideInterval);
+                    slideInterval = null;
+                }
+                isPlaying = false;
+                if (playPauseBtn) {
+                    playPauseBtn.innerHTML = '►';
+                    playPauseBtn.setAttribute('aria-label', 'Play Carousel');
+                }
+            }
+
+            function toggleAutoplay() {
+                if (isPlaying) {
+                    stopAutoplay();
+                } else {
+                    startAutoplay();
+                }
+            }
+
+            // Fallback handler if external image fails
+            slides.forEach(slide => {
+                const bgUrlMatch = slide.style.backgroundImage.match(/url\(['"]?(.*?)['"]?\)/);
+                if (bgUrlMatch && bgUrlMatch[1]) {
+                    const testImg = new Image();
+                    testImg.onerror = function() {
+                        console.warn('[Carousel Image Fallback] Using local fallback for slide:', bgUrlMatch[1]);
+                        slide.style.backgroundImage = "url('assets/images/hero-infrastructure.jpg')";
+                    };
+                    testImg.src = bgUrlMatch[1];
+                }
+            });
+
+            // Event Listeners
+            if (nextBtn) nextBtn.addEventListener('click', () => {
+                nextSlide();
+            });
+            if (prevBtn) prevBtn.addEventListener('click', () => {
+                prevSlide();
+            });
+            if (playPauseBtn) playPauseBtn.addEventListener('click', toggleAutoplay);
+
+            // Pause on hover over hero section for user convenience
+            const heroSection = document.querySelector('.solutions-hero');
+            if (heroSection) {
+                heroSection.addEventListener('mouseenter', () => {
+                    if (isPlaying && slideInterval) {
+                        clearInterval(slideInterval);
+                    }
+                });
+                heroSection.addEventListener('mouseleave', () => {
+                    if (isPlaying && !prefersReducedMotion) {
+                        slideInterval = setInterval(nextSlide, INTERVAL_MS);
+                    }
+                });
+            }
+
+            // Keyboard navigation
+            if (heroSection) {
+                heroSection.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowRight') {
+                        nextSlide();
+                    } else if (e.key === 'ArrowLeft') {
+                        prevSlide();
+                    }
+                });
+            }
+
+            // Initial start
+            if (!prefersReducedMotion) {
+                startAutoplay();
+            } else {
+                stopAutoplay();
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industries Served | AGECO</title>
+    <meta name="description" content="Specialized electrical, lighting, and automation solutions across key industrial and commercial sectors.">
+    <link rel="canonical" href="industries.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AGECO">
+    <meta property="og:title" content="Industries Served | AGECO">
+    <meta property="og:description" content="Specialized electrical, lighting, and automation solutions across key industrial and commercial sectors.">
+    <meta property="og:image" content="assets/images/ageco-logo.png">
+    <link rel="icon" type="image/png" href="assets/images/ageco-logo.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/ageco-design-system.css">
+    <style>
+        /* HERO SECTION WITH INDUSTRIAL CAMPUS BACKGROUND & NAVY GRADIENT OVERLAY */
+        .page-header {
+            position: relative;
+            background-color: var(--primary-navy);
+            background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center 35%;
+            background-repeat: no-repeat;
+            color: var(--bg-white);
+            padding: 140px 0 70px;
+            text-align: center;
+            overflow: hidden;
+        }
+        /* Moderate dark navy overlay to ensure visible details while keeping text sharp */
+        .page-header-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(10, 25, 47, 0.65) 0%, rgba(10, 25, 47, 0.35) 55%, rgba(10, 25, 47, 0.45) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .page-header .container {
+            position: relative;
+            z-index: 2;
+        }
+        .page-header .badge {
+            display: inline-block;
+            background: rgba(230, 81, 0, 0.35);
+            color: #FFB74D;
+            border: 1px solid rgba(230, 81, 0, 0.65);
+            padding: 6px 18px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .page-header h1 {
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #FFFFFF;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7), 0 1px 4px rgba(0, 0, 0, 0.9);
+            line-height: 1.2;
+        }
+        .page-header p {
+            color: #F1F5F9;
+            font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.6;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7), 0 1px 4px rgba(0, 0, 0, 0.9);
+        }
+        .page-content {
+            padding: 60px 0 100px;
+            background-color: var(--bg-white);
+        }
+        .content-body {
+            max-width: 1040px;
+            margin: 0 auto;
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        .notice-card {
+            background: #FFFBEB;
+            border-left: 4px solid #F59E0B;
+            padding: 20px 24px;
+            margin-bottom: 40px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            color: #92400E;
+        }
+        .notice-card strong {
+            color: #78350F;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin: 36px 0;
+        }
+        @media (max-width: 992px) {
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+        }
+        @media (max-width: 768px) {
+            .grid-3 {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .page-header {
+                padding: 120px 0 50px;
+            }
+            .card-image-wrap {
+                height: 190px;
+            }
+            .cta-banner {
+                padding: 32px 24px;
+            }
+            .cta-banner h3 {
+                font-size: 1.5rem;
+            }
+        }
+        .feature-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .feature-card:hover {
+            border-color: var(--accent-orange);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(10, 25, 47, 0.12);
+        }
+        .card-image-wrap {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background: var(--primary-navy);
+        }
+        .card-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .feature-card:hover .card-image-wrap img {
+            transform: scale(1.04);
+        }
+        .card-body {
+            padding: 24px 24px 28px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .card-body h3 {
+            color: var(--primary-navy);
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            line-height: 1.35;
+        }
+        .card-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        .btn-link {
+            color: var(--accent-orange);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            margin-top: auto;
+            font-size: 0.95rem;
+        }
+        .btn-link:hover {
+            text-decoration: underline;
+        }
+        .cta-banner {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, #1a365d 100%);
+            border-radius: var(--radius-xl);
+            padding: 44px 48px;
+            color: white;
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        .cta-banner h3 {
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+            color: #FFFFFF;
+        }
+        .cta-banner p {
+            color: #DCE6F2;
+            max-width: 540px;
+            margin: 0;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GLOBAL HEADER -->
+    <header id="main-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo-container" aria-label="AGECO Home">
+          <img src="assets/images/ageco-logo.png" alt="AGECO Logo">
+        </a>
+        <nav class="nav-links">
+          <div class="nav-dropdown-wrapper">
+            <button class="nav-item" aria-haspopup="true" aria-expanded="false">
+              For Professionals
+            </button>
+            <div class="mega-menu" aria-label="Professionals submenu">
+              <div class="mega-menu-left" id="pro-menu-left"></div>
+              <div class="mega-menu-right" id="pro-menu-right"></div>
+            </div>
+          </div>
+          <div class="nav-dropdown-wrapper">
+            <button class="nav-item" aria-haspopup="true" aria-expanded="false">
+              For Consumers
+            </button>
+            <div class="mega-menu" aria-label="Consumers submenu">
+              <div class="mega-menu-left" id="cons-menu-left"></div>
+              <div class="mega-menu-right" id="cons-menu-right"></div>
+            </div>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <form id="headerSearchForm" class="header-search-form" role="search" action="product-list.html" method="get" aria-label="Site search">
+            <span class="header-search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="headerSearchInput" class="header-search-input" name="search" placeholder="Search products, brands..." aria-label="Search products, brands" autocomplete="off" />
+          </form>
+          <a href="javascript:void(0)" class="nav-item" style="font-weight:600;">🌐 Regional Operations</a>
+          <button type="button" onclick="openEnquiryModal('CONSUMER')" class="btn btn-primary">Enquire Now</button>
+          <button class="mobile-menu-btn" aria-label="Toggle Mobile Menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+      <div class="container">
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-btn">For Professionals <span class="acc-icon">+</span></button>
+          <div class="mobile-accordion-content" id="mobile-pro-menu"></div>
+        </div>
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-btn">For Consumers <span class="acc-icon">+</span></button>
+          <div class="mobile-accordion-content" id="mobile-cons-menu"></div>
+        </div>
+        <div style="padding: 24px 0;">
+          <button type="button" onclick="openEnquiryModal('CONSUMER')" class="btn btn-primary" style="width: 100%; text-align: center;">Enquire Now</button>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+        <section class="page-header">
+            <div class="page-header-overlay" aria-hidden="true"></div>
+            <div class="container">
+                <span class="badge">Industry Sectors</span>
+                <h1>Industries Served</h1>
+                <p>Specialized electrical, lighting, and automation solutions across key industrial and commercial sectors.</p>
+            </div>
+        </section>
+
+        <section class="page-content">
+            <div class="container">
+                <article class="content-body">
+
+    <div class="notice-card">
+        <strong>Target Industry Solutions</strong>
+        Comprehensive electrical, lighting, and automation scope tailored for India's major industrial, commercial, and institutional sectors.
+    </div>
+    <h2>Industry-Specific Electrification</h2>
+    <p>Explore how AGECO powers critical national infrastructure, pharmaceutical clean rooms, manufacturing plants, and modern commercial hubs with certified Tier-1 equipment.</p>
+
+    <div class="grid-3">
+        <div class="feature-card">
+            <div class="card-image-wrap">
+                <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80" alt="Luxury hotel architecture and commercial hospitality lighting systems" loading="lazy">
+            </div>
+            <div class="card-body">
+                <h3>Hotel & Hospitality</h3>
+                <p>Guest room management, facade illumination, back-of-house distribution, and commercial laundry/kitchen power systems.</p>
+                <a href="index.html#industries" class="btn-link">View Solutions →</a>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="card-image-wrap">
+                <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=800&q=80" alt="Hospital emergency entrance and clinical facility power infrastructure" loading="lazy">
+            </div>
+            <div class="card-body">
+                <h3>Healthcare & Hospitals</h3>
+                <p>Sterile surgical lighting, isolated power supply backbones, and medical-grade standby distribution infrastructure.</p>
+                <a href="index.html#industries" class="btn-link">View Solutions →</a>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="card-image-wrap">
+                <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=800&q=80" alt="Pharmaceutical cleanroom, laboratory instrumentation, and controlled manufacturing" loading="lazy">
+            </div>
+            <div class="card-body">
+                <h3>Pharmaceutical & Biotech</h3>
+                <p>Clean room certified IP-rated luminaires, precision motor drives, and sealed chemical-resistant conduits.</p>
+                <a href="index.html#industries" class="btn-link">View Solutions →</a>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="card-image-wrap">
+                <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80" alt="Automotive manufacturing assembly line, robotics, and automated production" loading="lazy">
+            </div>
+            <div class="card-body">
+                <h3>Automotive & Assembly</h3>
+                <p>Robotic production line busways, motor control centers, and high-bay smart automated warehousing lighting.</p>
+                <a href="index.html#industries" class="btn-link">View Solutions →</a>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="card-image-wrap">
+                <img src="https://images.unsplash.com/photo-1520869562399-e772f042f422?auto=format&fit=crop&w=800&q=80" alt="Enterprise data centre server corridor and mission-critical power distribution" loading="lazy">
+            </div>
+            <div class="card-body">
+                <h3>Data Centres</h3>
+                <p>Mission-critical power distribution, high-density server rack electrification, and harmonic filtering arrays.</p>
+                <a href="index.html#industries" class="btn-link">View Solutions →</a>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="card-image-wrap">
+                <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80" alt="Civic institution and public educational facility electrification architecture" loading="lazy">
+            </div>
+            <div class="card-body">
+                <h3>Government & Institutions</h3>
+                <p>Energy-efficient infrastructure, high-capacity switchboards, and public utility electrification networks.</p>
+                <a href="index.html#industries" class="btn-link">View Solutions →</a>
+            </div>
+        </div>
+    </div>
+
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- GLOBAL FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+
+                <div class="footer-col">
+                    <h4>For Consumers</h4>
+                    <ul>
+                        <li><a href="consumer-home-appliances.html">Home Solutions</a></li>
+                        <li><a href="consumer-electrical.html">Electrical</a></li>
+                        <li><a href="consumer-lighting.html">Lighting</a></li>
+                        <li><a href="consumer-bathroom.html">Bathroom</a></li>
+                        <li><a href="consumer-kitchen.html">Kitchen</a></li>
+                        <li><a href="consumer-smart-home.html">Smart Home</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>For Professionals</h4>
+                    <ul>
+                        <li><a href="solutions.html">Solutions</a></li>
+                        <li><a href="applications.html">Applications</a></li>
+                        <li><a href="industries.html">Industries</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about-ageco.html">About AGECO</a></li>
+                        <li><a href="our-businesses.html">Our Businesses</a></li>
+                        <li><a href="our-brands.html">Our Brands</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="product-documentation.html">Product Documentation</a></li>
+                        <li><a href="brochures.html">Brochures</a></li>
+                        <li><a href="case-studies.html">Case Studies</a></li>
+                        <li><a href="downloads.html">Downloads</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2026 AGECO India. All rights reserved.</div>
+                <div class="footer-legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="cookie-policy.html">Cookie Policy</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/ageco-components.js"></script>
+    <script src="assets/js/ageco-api.js"></script>
+</body>
+</html>

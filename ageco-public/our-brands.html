@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Brands | AGECO</title>
+    <meta name="description" content="Authorized distributor for leading global and Indian electrical and appliance brands.">
+    <link rel="canonical" href="our-brands.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AGECO">
+    <meta property="og:title" content="Our Brands | AGECO">
+    <meta property="og:description" content="Authorized distributor for leading global and Indian electrical and appliance brands.">
+    <meta property="og:image" content="assets/images/ageco-logo.png">
+    <link rel="icon" type="image/png" href="assets/images/ageco-logo.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/ageco-design-system.css">
+    <style>
+        /* HERO SECTION WITH CORPORATE ATRIUM INFRASTRUCTURE & NAVY GRADIENT OVERLAY */
+        .page-header {
+            position: relative;
+            background-color: var(--primary-navy);
+            background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center 45%;
+            background-repeat: no-repeat;
+            color: var(--bg-white);
+            padding: 140px 0 70px;
+            text-align: center;
+            overflow: hidden;
+        }
+        /* Moderate dark navy overlay to ensure visible details while keeping text sharp */
+        .page-header-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(10, 25, 47, 0.65) 0%, rgba(10, 25, 47, 0.35) 55%, rgba(10, 25, 47, 0.45) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .page-header .container {
+            position: relative;
+            z-index: 2;
+        }
+        .page-header .badge {
+            display: inline-block;
+            background: rgba(230, 81, 0, 0.35);
+            color: #FFB74D;
+            border: 1px solid rgba(230, 81, 0, 0.65);
+            padding: 6px 18px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .page-header h1 {
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #FFFFFF;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7), 0 1px 4px rgba(0, 0, 0, 0.9);
+            line-height: 1.2;
+        }
+        .page-header p {
+            color: #F1F5F9;
+            font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.6;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7), 0 1px 4px rgba(0, 0, 0, 0.9);
+        }
+        .page-content {
+            padding: 60px 0 100px;
+            background-color: var(--bg-white);
+        }
+        .content-body {
+            max-width: 1040px;
+            margin: 0 auto;
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        .notice-card {
+            background: #FFFBEB;
+            border-left: 4px solid #F59E0B;
+            padding: 20px 24px;
+            margin-bottom: 40px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            color: #92400E;
+        }
+        .notice-card strong {
+            color: #78350F;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+        .section-intro-heading {
+            color: var(--primary-navy);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 48px 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-intro-heading:first-of-type {
+            margin-top: 24px;
+        }
+        .section-intro-sub {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 24px;
+        }
+        /* BRAND PORTFOLIO GRID */
+        .brand-portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        @media (max-width: 992px) {
+            .brand-portfolio-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+            }
+        }
+        @media (max-width: 640px) {
+            .brand-portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+            .page-header {
+                padding: 120px 0 50px;
+            }
+        }
+        .brand-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 170px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            text-decoration: none;
+        }
+        .brand-card:hover {
+            border-color: var(--accent-orange);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(10, 25, 47, 0.1);
+        }
+        .brand-logo-wrap {
+            width: 100%;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .brand-logo-wrap img {
+            max-width: 135px;
+            max-height: 55px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+        .brand-name {
+            color: var(--primary-navy);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-top: 4px;
+            letter-spacing: -0.2px;
+        }
+        .brand-cta-link {
+            color: var(--accent-orange);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .brand-card:hover .brand-cta-link {
+            text-decoration: underline;
+        }
+        /* Accessible text fallback */
+        .brand-fallback-mark {
+            font-family: 'Poppins', var(--font-main);
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--primary-navy);
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+        .brand-fallback-sub {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+        .cta-banner {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, #1a365d 100%);
+            border-radius: var(--radius-xl);
+            padding: 44px 48px;
+            color: white;
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        .cta-banner h3 {
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+            color: #FFFFFF;
+        }
+        .cta-banner p {
+            color: #DCE6F2;
+            max-width: 540px;
+            margin: 0;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GLOBAL HEADER -->
+    <header id="main-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo-container" aria-label="AGECO Home">
+          <img src="assets/images/ageco-logo.png" alt="AGECO Logo">
+        </a>
+        <nav class="nav-links">
+          <div class="nav-dropdown-wrapper">
+            <button class="nav-item" aria-haspopup="true" aria-expanded="false">
+              For Professionals
+            </button>
+            <div class="mega-menu" aria-label="Professionals submenu">
+              <div class="mega-menu-left" id="pro-menu-left"></div>
+              <div class="mega-menu-right" id="pro-menu-right"></div>
+            </div>
+          </div>
+          <div class="nav-dropdown-wrapper">
+            <button class="nav-item" aria-haspopup="true" aria-expanded="false">
+              For Consumers
+            </button>
+            <div class="mega-menu" aria-label="Consumers submenu">
+              <div class="mega-menu-left" id="cons-menu-left"></div>
+              <div class="mega-menu-right" id="cons-menu-right"></div>
+            </div>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <form id="headerSearchForm" class="header-search-form" role="search" action="product-list.html" method="get" aria-label="Site search">
+            <span class="header-search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="headerSearchInput" class="header-search-input" name="search" placeholder="Search products, brands..." aria-label="Search products, brands" autocomplete="off" />
+          </form>
+          <a href="javascript:void(0)" class="nav-item" style="font-weight:600;">🌐 Regional Operations</a>
+          <button type="button" onclick="openEnquiryModal('CONSUMER')" class="btn btn-primary">Enquire Now</button>
+          <button class="mobile-menu-btn" aria-label="Toggle Mobile Menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+      <div class="container">
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-btn">For Professionals <span class="acc-icon">+</span></button>
+          <div class="mobile-accordion-content" id="mobile-pro-menu"></div>
+        </div>
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-btn">For Consumers <span class="acc-icon">+</span></button>
+          <div class="mobile-accordion-content" id="mobile-cons-menu"></div>
+        </div>
+        <div style="padding: 24px 0;">
+          <button type="button" onclick="openEnquiryModal('CONSUMER')" class="btn btn-primary" style="width: 100%; text-align: center;">Enquire Now</button>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+        <section class="page-header">
+            <div class="page-header-overlay" aria-hidden="true"></div>
+            <div class="container">
+                <span class="badge">Brand Portfolio</span>
+                <h1>Our Brands</h1>
+                <p>Authorized distributor for leading global and Indian electrical and appliance brands.</p>
+            </div>
+        </section>
+
+        <section class="page-content">
+            <div class="container">
+                <article class="content-body">
+
+    <div class="notice-card">
+        <strong>Authorized Brand Portfolio</strong>
+        AGECO is a proud distributor and channel partner for industry-defining Indian and multinational manufacturers across Consumer and Professional divisions.
+    </div>
+
+    <!-- CONSUMER BRANDS (12 entries) -->
+    <h2 class="section-intro-heading">Consumer Brands</h2>
+    <p class="section-intro-sub">Premier residential home appliances, electrical switches, luxury bathware, and intelligent living solutions.</p>
+
+    <div class="brand-portfolio-grid">
+        <!-- 1. Havells -->
+        <a href="product-list.html?search=Havells" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/Havells_Logo.svg" alt="Havells Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">Havells</div>
+            <span class="brand-cta-link">Browse Range →</span>
+        </a>
+
+        <!-- 2. Philips -->
+        <a href="product-list.html?search=Philips" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/52/Philips_logo_new.svg" alt="Philips Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">Philips</div>
+            <span class="brand-cta-link">Browse Range →</span>
+        </a>
+
+        <!-- 3. Signify -->
+        <a href="product-list.html?search=Signify" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Signify_logo.svg" alt="Signify Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">Signify</div>
+            <span class="brand-cta-link">Browse Range →</span>
+        </a>
+
+        <!-- 4. LG -->
+        <a href="product-list.html?search=LG" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/8d/LG_logo_%282014%29.svg" alt="LG Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">LG</div>
+            <span class="brand-cta-link">Browse Range →</span>
+        </a>
+
+        <!-- 5. Whirlpool -->
+        <a href="product-list.html?search=Whirlpool" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Whirlpool_Corporation_Logo.svg" alt="Whirlpool Corporation Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">Whirlpool</div>
+            <span class="brand-cta-link">Browse Range →</span>
+        </a>
+
+        <!-- 6. Elica -->
+        <a href="product-list.html?search=Elica" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/22/Elica.svg" alt="Elica Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">Elica</div>
+            <span class="brand-cta-link">Browse Range →</span>
+        </a>
+
+        <!-- 7. Siemens -->
+        <a href="product-list.html?search=Siemens" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Siemens-logo.svg" alt="Siemens Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">Siemens</div>
+            <span class="brand-cta-link">Browse Range →</span>
+        </a>
+
+        <!-- 8. Kohler -->
+        <a href="product-list.html?search=Kohler" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Kohler_logo.svg" alt="Kohler Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">Kohler</div>
+            <span class="brand-cta-link">Browse Range →</span>
+        </a>
+
+        <!-- 9. FIMA -->
+        <div class="brand-card">
+            <div class="brand-logo-wrap">
+                <div>
+                    <div class="brand-fallback-mark">FIMA</div>
+                    <div class="brand-fallback-sub">Carlo Frattini</div>
+                </div>
+            </div>
+            <div class="brand-name">FIMA</div>
+            <span class="brand-cta-link">Luxury Bathware</span>
+        </div>
+
+        <!-- 10. A. O. Smith -->
+        <a href="product-list.html?search=A.+O.+Smith" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/AO_Smith_logo.svg" alt="A. O. Smith Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">A. O. Smith</div>
+            <span class="brand-cta-link">Browse Range →</span>
+        </a>
+
+        <!-- 11. Orient Electric -->
+        <a href="product-list.html?search=Orient" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Orient_Electric_logo.svg" alt="Orient Electric Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">Orient Electric</div>
+            <span class="brand-cta-link">Browse Range →</span>
+        </a>
+
+        <!-- 12. Crabtree -->
+        <a href="product-list.html?search=Crabtree" class="brand-card">
+            <div class="brand-logo-wrap">
+                <div>
+                    <div class="brand-fallback-mark" style="letter-spacing:1.5px;">CRABTREE</div>
+                    <div class="brand-fallback-sub">by Havells</div>
+                </div>
+            </div>
+            <div class="brand-name">Crabtree</div>
+            <span class="brand-cta-link">Browse Range →</span>
+        </a>
+    </div>
+
+    <!-- PROFESSIONAL BRANDS (8 entries) -->
+    <h2 class="section-intro-heading">Professional & Industrial Brands</h2>
+    <p class="section-intro-sub">Critical power transmission, medium-voltage switchgears, industrial lubricants, automation, and metering infrastructure.</p>
+
+    <div class="brand-portfolio-grid">
+        <!-- 1. KEI -->
+        <a href="professional-cables.html" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://companieslogo.com/img/orig/KEI.NS_BIG-58ea4e61.png?t=1723784396" alt="KEI Industries Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">KEI</div>
+            <span class="brand-cta-link">Wires & Cables →</span>
+        </a>
+
+        <!-- 2. LAPP India -->
+        <a href="professional-cables.html" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Lapp_Logo_rgb.svg" alt="LAPP Group Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">LAPP India</div>
+            <span class="brand-cta-link">Cabling Solutions →</span>
+        </a>
+
+        <!-- 3. ExxonMobil -->
+        <a href="professional-lubricants.html" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/ExxonMobil_Logo.svg" alt="ExxonMobil Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">ExxonMobil</div>
+            <span class="brand-cta-link">Industrial Lubricants →</span>
+        </a>
+
+        <!-- 4. Siemens -->
+        <a href="professional-switchgears.html" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Siemens-logo.svg" alt="Siemens Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">Siemens</div>
+            <span class="brand-cta-link">Switchgears & Drives →</span>
+        </a>
+
+        <!-- 5. Secure -->
+        <a href="professional-metering.html" class="brand-card">
+            <div class="brand-logo-wrap">
+                <div>
+                    <div class="brand-fallback-mark" style="letter-spacing:2px;">SECURE</div>
+                    <div class="brand-fallback-sub">Meters & Analytics</div>
+                </div>
+            </div>
+            <div class="brand-name">Secure</div>
+            <span class="brand-cta-link">Energy Metering →</span>
+        </a>
+
+        <!-- 6. Schneider Electric -->
+        <a href="professional-panels.html" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Schneider_Electric_2007.svg" alt="Schneider Electric Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">Schneider Electric</div>
+            <span class="brand-cta-link">Power & Protection →</span>
+        </a>
+
+        <!-- 7. Havells -->
+        <a href="professional-lighting.html" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/Havells_Logo.svg" alt="Havells Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">Havells</div>
+            <span class="brand-cta-link">Industrial Range →</span>
+        </a>
+
+        <!-- 8. Philips -->
+        <a href="professional-lighting.html" class="brand-card">
+            <div class="brand-logo-wrap">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/52/Philips_logo_new.svg" alt="Philips Official Logo" loading="lazy">
+            </div>
+            <div class="brand-name">Philips</div>
+            <span class="brand-cta-link">Commercial Lighting →</span>
+        </a>
+    </div>
+
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- GLOBAL FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+
+                <div class="footer-col">
+                    <h4>For Consumers</h4>
+                    <ul>
+                        <li><a href="consumer-home-appliances.html">Home Solutions</a></li>
+                        <li><a href="consumer-electrical.html">Electrical</a></li>
+                        <li><a href="consumer-lighting.html">Lighting</a></li>
+                        <li><a href="consumer-bathroom.html">Bathroom</a></li>
+                        <li><a href="consumer-kitchen.html">Kitchen</a></li>
+                        <li><a href="consumer-smart-home.html">Smart Home</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>For Professionals</h4>
+                    <ul>
+                        <li><a href="solutions.html">Solutions</a></li>
+                        <li><a href="applications.html">Applications</a></li>
+                        <li><a href="industries.html">Industries</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about-ageco.html">About AGECO</a></li>
+                        <li><a href="our-businesses.html">Our Businesses</a></li>
+                        <li><a href="our-brands.html">Our Brands</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="product-documentation.html">Product Documentation</a></li>
+                        <li><a href="brochures.html">Brochures</a></li>
+                        <li><a href="case-studies.html">Case Studies</a></li>
+                        <li><a href="downloads.html">Downloads</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2026 AGECO India. All rights reserved.</div>
+                <div class="footer-legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="cookie-policy.html">Cookie Policy</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/ageco-components.js"></script>
+    <script src="assets/js/ageco-api.js"></script>
+</body>
+</html>

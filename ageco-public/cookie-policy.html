@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Policy | AGECO</title>
+    <meta name="description" content="Transparent disclosure regarding our use of cookies and local storage.">
+    <link rel="canonical" href="cookie-policy.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AGECO">
+    <meta property="og:title" content="Cookie Policy | AGECO">
+    <meta property="og:description" content="Transparent disclosure regarding our use of cookies and local storage.">
+    <meta property="og:image" content="assets/images/ageco-logo.png">
+    <link rel="icon" type="image/png" href="assets/images/ageco-logo.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/ageco-design-system.css">
+    <style>
+        .legal-header {
+            background-color: var(--primary-navy);
+            color: var(--bg-white);
+            padding: 130px 0 50px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent-orange);
+        }
+        .legal-header .badge {
+            display: inline-block;
+            background: rgba(230, 81, 0, 0.18);
+            color: #FF9800;
+            border: 1px solid rgba(230, 81, 0, 0.35);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .legal-header h1 {
+            font-size: 2.75rem;
+            margin-bottom: 14px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #FFFFFF;
+        }
+        .legal-header p {
+            color: #94A3B8;
+            font-size: 1.15rem;
+            max-width: 720px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        .legal-content {
+            padding: 50px 0 90px;
+            background-color: #F8FAFC;
+        }
+        .legal-body {
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            border: 1px solid #E2E8F0;
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-size: 1.02rem;
+        }
+        .effective-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--accent-orange);
+            background: rgba(230, 81, 0, 0.08);
+            border: 1px solid rgba(230, 81, 0, 0.2);
+            padding: 4px 12px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+        }
+        .legal-toc {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: var(--radius-md);
+            padding: 24px 28px;
+            margin: 24px 0 36px;
+        }
+        .legal-toc-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary-navy);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .legal-toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 8px 24px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .legal-toc-grid li a {
+            color: #2563EB;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            display: inline-block;
+            transition: color 0.15s ease;
+        }
+        .legal-toc-grid li a:hover {
+            color: var(--accent-orange);
+            text-decoration: underline;
+        }
+        .legal-body h2 {
+            font-size: 1.45rem;
+            color: var(--primary-navy);
+            margin: 44px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #E2E8F0;
+            scroll-margin-top: 100px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .legal-body h3 {
+            font-size: 1.15rem;
+            color: var(--primary-navy);
+            margin: 24px 0 12px;
+        }
+        .legal-body p {
+            margin-bottom: 16px;
+            color: #374151;
+            word-break: break-word;
+        }
+        .legal-body ul {
+            margin: 0 0 24px 20px;
+            padding-left: 8px;
+            color: #374151;
+        }
+        .legal-body li {
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+        .legal-placeholder-box {
+            background: #FFFBEB;
+            border-left: 4px solid #F59E0B;
+            padding: 18px 22px;
+            margin: 24px 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #92400E;
+        }
+        .legal-placeholder-box strong {
+            color: #78350F;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .notice-card {
+            background: #FFFBEB;
+            border-left: 4px solid #F59E0B;
+            padding: 18px 22px;
+            margin: 24px 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #92400E;
+        }
+        .notice-card strong {
+            color: #78350F;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 1rem;
+        }
+        .notice-card-success {
+            background: #F0FDF4;
+            border-left: 4px solid #16A34A;
+            padding: 18px 22px;
+            margin: 24px 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #166534;
+        }
+        .notice-card-success strong {
+            color: #14532D;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 1rem;
+        }
+        .legal-table-wrapper {
+            overflow-x: auto;
+            margin: 24px 0 32px;
+            border: 1px solid #E2E8F0;
+            border-radius: var(--radius-md);
+        }
+        .legal-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.94rem;
+            text-align: left;
+        }
+        .legal-table th {
+            background: #F8FAFC;
+            color: var(--primary-navy);
+            font-weight: 600;
+            padding: 14px 18px;
+            border-bottom: 2px solid #E2E8F0;
+        }
+        .legal-table td {
+            padding: 14px 18px;
+            border-bottom: 1px solid #E2E8F0;
+            color: #374151;
+            vertical-align: top;
+        }
+        .legal-table tr:last-child td {
+            border-bottom: none;
+        }
+        @media (max-width: 768px) {
+            .legal-header {
+                padding: 105px 0 40px;
+            }
+            .legal-header h1 {
+                font-size: 2rem;
+            }
+            .legal-content {
+                padding: 30px 0 60px;
+            }
+            .legal-body {
+                padding: 24px 18px;
+                border-radius: var(--radius-md);
+            }
+            .legal-toc {
+                padding: 18px 16px;
+            }
+            .legal-toc-grid {
+                grid-template-columns: 1fr;
+            }
+            .legal-body h2 {
+                font-size: 1.25rem;
+                margin-top: 32px;
+            }
+            .legal-table th, .legal-table td {
+                padding: 10px 12px;
+                font-size: 0.88rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GLOBAL HEADER -->
+    <header id="main-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo-container" aria-label="AGECO Home">
+          <img src="assets/images/ageco-logo.png" alt="AGECO Logo">
+        </a>
+        <nav class="nav-links">
+          <div class="nav-dropdown-wrapper">
+            <button class="nav-item" aria-haspopup="true" aria-expanded="false">
+              For Professionals
+            </button>
+            <div class="mega-menu" aria-label="Professionals submenu">
+              <div class="mega-menu-left" id="pro-menu-left"></div>
+              <div class="mega-menu-right" id="pro-menu-right"></div>
+            </div>
+          </div>
+          <div class="nav-dropdown-wrapper">
+            <button class="nav-item" aria-haspopup="true" aria-expanded="false">
+              For Consumers
+            </button>
+            <div class="mega-menu" aria-label="Consumers submenu">
+              <div class="mega-menu-left" id="cons-menu-left"></div>
+              <div class="mega-menu-right" id="cons-menu-right"></div>
+            </div>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <form id="headerSearchForm" class="header-search-form" role="search" action="product-list.html" method="get" aria-label="Site search">
+            <span class="header-search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="headerSearchInput" class="header-search-input" name="search" placeholder="Search products, brands..." aria-label="Search products, brands" autocomplete="off" />
+          </form>
+          <a href="javascript:void(0)" class="nav-item" style="font-weight:600;">🌐 Regional Operations</a>
+          <button type="button" onclick="openEnquiryModal('CONSUMER')" class="btn btn-primary">Enquire Now</button>
+          <button class="mobile-menu-btn" aria-label="Toggle Mobile Menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+      <div class="container">
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-btn">For Professionals <span class="acc-icon">+</span></button>
+          <div class="mobile-accordion-content" id="mobile-pro-menu"></div>
+        </div>
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-btn">For Consumers <span class="acc-icon">+</span></button>
+          <div class="mobile-accordion-content" id="mobile-cons-menu"></div>
+        </div>
+        <div style="padding: 24px 0;">
+          <button type="button" onclick="openEnquiryModal('CONSUMER')" class="btn btn-primary" style="width: 100%; text-align: center;">Enquire Now</button>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+        <section class="legal-header">
+            <div class="container">
+                <span class="badge">Legal & Transparency</span>
+                <h1>Cookie Policy</h1>
+                <p>Transparent disclosure regarding our use of cookies, technical session state, and local storage mechanisms.</p>
+            </div>
+        </section>
+
+        <section class="legal-content">
+            <div class="container">
+                <article class="legal-body">
+                    <span class="effective-date">📅 Last Updated: October 2026 (Pre-Launch Version 1.0)</span>
+
+                    <nav class="legal-toc" aria-label="Cookie Policy Table of Contents">
+                        <div class="legal-toc-title">📑 Table of Contents</div>
+                        <ul class="legal-toc-grid">
+                            <li><a href="#sec-1">1. What Are Cookies?</a></li>
+                            <li><a href="#sec-2">2. How AGECO Uses Cookies</a></li>
+                            <li><a href="#sec-3">3. Verified Storage & Cookie Categories</a></li>
+                            <li><a href="#sec-4">4. Transparency & Consent Notice</a></li>
+                            <li><a href="#sec-5">5. Managing Cookie Preferences</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="notice-card">
+                        <strong>Cookie & Digital Tracking Policy</strong>
+                        Transparency regarding our use of cookies, local session storage, and analytical technologies on the AGECO platform.
+                    </div>
+
+                    <h2 id="sec-1">1. What Are Cookies?</h2>
+                    <p>Cookies are small text files placed on your computer or mobile device when you access our website. They allow the website to recognize your browser, maintain session state, and deliver a smooth, responsive browsing experience.</p>
+
+                    <h2 id="sec-2">2. How AGECO Uses Cookies</h2>
+                    <p>The AGECO Digital Platform uses strictly necessary and performance-related cookies for the following functions:</p>
+                    <ul>
+                        <li><strong>Essential & Functional Cookies:</strong> Retain search filters, preserve your selected catalogue audience (Consumer vs. Professional), and enable secure API transactions.</li>
+                        <li><strong>Local Storage:</strong> Locally caches recent product searches, authentication tokens for verified administrators, and temporary form field states to prevent data loss.</li>
+                        <li><strong>Performance & Analytics:</strong> Aggregate, anonymized performance metrics to measure page response times and identify broken resources.</li>
+                    </ul>
+
+                    <h2 id="sec-3">3. Verified Storage & Cookie Categories</h2>
+                    <p>In accordance with our strict data minimization principles, the table below outlines the specific storage mechanisms utilized across the active website:</p>
+                    <div class="legal-table-wrapper">
+                        <table class="legal-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col" style="width: 25%;">Category</th>
+                                    <th scope="col" style="width: 35%;">Purpose & Function</th>
+                                    <th scope="col" style="width: 20%;">Storage Type</th>
+                                    <th scope="col" style="width: 20%;">Third-Party Access</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Essential Navigation</strong></td>
+                                    <td>Maintains UI states such as mobile drawer toggles and catalogue audience mode selection.</td>
+                                    <td>Session memory / Functional cookie</td>
+                                    <td>None (First-party only)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Search & Filter State</strong></td>
+                                    <td>Remembers active category filters and query parameters during your browsing session.</td>
+                                    <td>Client session state</td>
+                                    <td>None (First-party only)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Admin Authentication</strong></td>
+                                    <td>Preserves secure session authentication tokens exclusively for authorized administrative staff.</td>
+                                    <td>Secure local/session storage</td>
+                                    <td>None (First-party only)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 id="sec-4">4. Transparency Notice Regarding Consent Management</h2>
+                    <div class="notice-card-success">
+                        <strong>No Third-Party Advertising Trackers:</strong>
+                        AGECO does not currently utilize cross-site behavioural tracking cookies or third-party marketing trackers. As a result, no invasive advertising profiling is conducted on visitors to this platform.
+                    </div>
+                    <p><em>Implementation Note:</em> Because this platform only utilizes strictly necessary functional mechanisms and does not deploy non-essential analytics or advertising trackers, an intrusive pop-up consent banner is not required for basic catalogue browsing. Should optional analytical or third-party features be introduced in future revisions, a granular consent management panel will be deployed in accordance with applicable Indian regulations.</p>
+
+                    <h2 id="sec-5">5. Managing Cookie Preferences</h2>
+                    <p>You can adjust your browser settings to refuse cookies or alert you when cookies are being sent. Note that if you disable cookies entirely, certain features of the interactive product catalogue and search filters may function with reduced capability.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- GLOBAL FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+
+                <div class="footer-col">
+                    <h4>For Consumers</h4>
+                    <ul>
+                        <li><a href="consumer-home-appliances.html">Home Solutions</a></li>
+                        <li><a href="consumer-electrical.html">Electrical</a></li>
+                        <li><a href="consumer-lighting.html">Lighting</a></li>
+                        <li><a href="consumer-bathroom.html">Bathroom</a></li>
+                        <li><a href="consumer-kitchen.html">Kitchen</a></li>
+                        <li><a href="consumer-smart-home.html">Smart Home</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>For Professionals</h4>
+                    <ul>
+                        <li><a href="solutions.html">Solutions</a></li>
+                        <li><a href="applications.html">Applications</a></li>
+                        <li><a href="industries.html">Industries</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about-ageco.html">About AGECO</a></li>
+                        <li><a href="our-businesses.html">Our Businesses</a></li>
+                        <li><a href="our-brands.html">Our Brands</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="product-documentation.html">Product Documentation</a></li>
+                        <li><a href="brochures.html">Brochures</a></li>
+                        <li><a href="case-studies.html">Case Studies</a></li>
+                        <li><a href="downloads.html">Downloads</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2026 AGECO India. All rights reserved.</div>
+                <div class="footer-legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="cookie-policy.html">Cookie Policy</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/ageco-components.js"></script>
+    <script src="assets/js/ageco-api.js"></script>
+</body>
+</html>

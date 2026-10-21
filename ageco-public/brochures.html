@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brochures & Catalogues | AGECO</title>
+    <meta name="description" content="Download official product brochures, lookbooks, and brand portfolios.">
+    <link rel="canonical" href="brochures.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AGECO">
+    <meta property="og:title" content="Brochures & Catalogues | AGECO">
+    <meta property="og:description" content="Download official product brochures, lookbooks, and brand portfolios.">
+    <meta property="og:image" content="assets/images/ageco-logo.png">
+    <link rel="icon" type="image/png" href="assets/images/ageco-logo.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/ageco-design-system.css">
+    <style>
+        .page-header {
+            position: relative;
+            background-color: var(--primary-navy);
+            background-image: url('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center 40%;
+            background-repeat: no-repeat;
+            color: var(--bg-white);
+            padding: 140px 0 70px;
+            text-align: center;
+            overflow: hidden;
+        }
+        .page-header-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(10, 25, 47, 0.76) 0%, rgba(10, 25, 47, 0.58) 50%, rgba(10, 25, 47, 0.85) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .page-header .container {
+            position: relative;
+            z-index: 2;
+        }
+        .page-header .badge {
+            display: inline-block;
+            background: rgba(230, 81, 0, 0.25);
+            color: #FFB74D;
+            border: 1px solid rgba(230, 81, 0, 0.55);
+            padding: 6px 18px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+        }
+        .page-header h1 {
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #FFFFFF;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.9);
+        }
+        .page-header p {
+            color: #F1F5F9;
+            font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.6;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+        }
+        .page-content {
+            padding: 60px 0 100px;
+            background-color: var(--bg-white);
+        }
+        .content-body {
+            max-width: 960px;
+            margin: 0 auto;
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        .notice-card {
+            background: #FFFBEB;
+            border-left: 4px solid #F59E0B;
+            padding: 22px 26px;
+            margin-bottom: 36px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            color: #92400E;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.08);
+        }
+        .notice-card strong {
+            color: #78350F;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.08rem;
+            font-weight: 700;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 36px 0;
+        }
+        @media (max-width: 900px) {
+            .grid-3 {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+        .feature-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .feature-card:hover {
+            border-color: var(--accent-orange);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .feature-card .card-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            background-color: var(--primary-navy);
+        }
+        .feature-card .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .feature-card:hover .card-img-wrapper img {
+            transform: scale(1.04);
+        }
+        .feature-card .card-body {
+            padding: 24px 22px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .feature-card h3 {
+            color: var(--primary-navy);
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            line-height: 1.35;
+        }
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        .btn-link {
+            color: var(--accent-orange);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            margin-top: auto;
+            font-size: 0.95rem;
+        }
+        .btn-link:hover {
+            text-decoration: underline;
+        }
+        .cta-banner {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, #0d274c 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-xl);
+            padding: 44px 48px;
+            color: #FFFFFF;
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            box-shadow: 0 12px 30px rgba(10, 25, 47, 0.2);
+        }
+        .cta-banner h3 {
+            font-size: clamp(1.4rem, 2.8vw, 1.85rem);
+            color: #FFFFFF;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .cta-banner p {
+            color: #DCE6F2;
+            max-width: 540px;
+            margin: 0;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        .cta-banner .btn-cta-action {
+            background: var(--accent-orange);
+            color: #FFFFFF;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            box-shadow: 0 4px 14px rgba(230, 81, 0, 0.35);
+        }
+        .cta-banner .btn-cta-action:hover {
+            background: #d84315;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(230, 81, 0, 0.45);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .feature-card, .feature-card .card-img-wrapper img, .cta-banner .btn-cta-action {
+                transition: none !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GLOBAL HEADER -->
+    <header id="main-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo-container" aria-label="AGECO Home">
+          <img src="assets/images/ageco-logo.png" alt="AGECO Logo">
+        </a>
+        <nav class="nav-links">
+          <div class="nav-dropdown-wrapper">
+            <button class="nav-item" aria-haspopup="true" aria-expanded="false">
+              For Professionals
+            </button>
+            <div class="mega-menu" aria-label="Professionals submenu">
+              <div class="mega-menu-left" id="pro-menu-left"></div>
+              <div class="mega-menu-right" id="pro-menu-right"></div>
+            </div>
+          </div>
+          <div class="nav-dropdown-wrapper">
+            <button class="nav-item" aria-haspopup="true" aria-expanded="false">
+              For Consumers
+            </button>
+            <div class="mega-menu" aria-label="Consumers submenu">
+              <div class="mega-menu-left" id="cons-menu-left"></div>
+              <div class="mega-menu-right" id="cons-menu-right"></div>
+            </div>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <form id="headerSearchForm" class="header-search-form" role="search" action="product-list.html" method="get" aria-label="Site search">
+            <span class="header-search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="headerSearchInput" class="header-search-input" name="search" placeholder="Search products, brands..." aria-label="Search products, brands" autocomplete="off" />
+          </form>
+          <a href="javascript:void(0)" class="nav-item" style="font-weight:600;">🌐 Regional Operations</a>
+          <button type="button" onclick="openEnquiryModal('CONSUMER')" class="btn btn-primary">Enquire Now</button>
+          <button class="mobile-menu-btn" aria-label="Toggle Mobile Menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+      <div class="container">
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-btn">For Professionals <span class="acc-icon">+</span></button>
+          <div class="mobile-accordion-content" id="mobile-pro-menu"></div>
+        </div>
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-btn">For Consumers <span class="acc-icon">+</span></button>
+          <div class="mobile-accordion-content" id="mobile-cons-menu"></div>
+        </div>
+        <div style="padding: 24px 0;">
+          <button type="button" onclick="openEnquiryModal('CONSUMER')" class="btn btn-primary" style="width: 100%; text-align: center;">Enquire Now</button>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+        <section class="page-header">
+            <div class="page-header-overlay" aria-hidden="true"></div>
+            <div class="container">
+                <span class="badge">Marketing & Technical Literature</span>
+                <h1>Brochures & Catalogues</h1>
+                <p>Download official product brochures, lookbooks, and brand portfolios.</p>
+            </div>
+        </section>
+
+        <section class="page-content">
+            <div class="container">
+                <article class="content-body">
+
+    <div class="notice-card">
+        <strong>Digital Product Brochures & Lookbooks</strong>
+        Browse digital catalogues, architectural lookbooks, and comprehensive brand product brochures.
+    </div>
+    <h2>Brochures & Lookbooks</h2>
+    <p>Download or view curated brand collections showcasing the latest finishes, modular plate combinations, and energy-efficient appliances.</p>
+
+    <div class="grid-3">
+        <div class="feature-card">
+            <div class="card-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80" alt="Contemporary interior architecture showcasing designer switch plates, lighting controls, and premium finishes" loading="lazy">
+            </div>
+            <div class="card-body">
+                <h3>Crabtree Modular Collection</h3>
+                <p>Design lookbook highlighting Athena, Signia, and Murano glass, wood, and metallic finishes for modern interiors.</p>
+                <a href="product-list.html?search=Crabtree" class="btn-link">Browse Crabtree →</a>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="card-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=800&q=80" alt="Modern designer residential kitchen featuring built-in appliances and ventilation systems" loading="lazy">
+            </div>
+            <div class="card-body">
+                <h3>Whirlpool Consumer Range</h3>
+                <p>Complete guide to Frost Free refrigerators, built-in microwave ovens, and smart kitchen ventilation systems.</p>
+                <a href="product-list.html?search=Whirlpool" class="btn-link">Browse Whirlpool →</a>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="card-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?auto=format&fit=crop&w=800&q=80" alt="High-voltage power substation switchgear, circuit protection equipment, and electrical grid panels" loading="lazy">
+            </div>
+            <div class="card-body">
+                <h3>Commercial Power & Switchgear</h3>
+                <p>Technical product guide to high-performance circuit breakers, distribution boards, and industrial metering.</p>
+                <a href="product-list.html?audience=professional" class="btn-link">Browse Professional Range →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-banner">
+        <div>
+            <h3>Need a Custom Tender or Architect Pack?</h3>
+            <p>Our sales team can compile customized PDF bundles covering all specified items for your client presentation.</p>
+        </div>
+        <button type="button" onclick="openEnquiryModal('PROFESSIONAL', { productTitle: 'Brochure Pack Request' })" class="btn-cta-action">Request Custom Pack</button>
+    </div>
+
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- GLOBAL FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+
+                <div class="footer-col">
+                    <h4>For Consumers</h4>
+                    <ul>
+                        <li><a href="consumer-home-appliances.html">Home Solutions</a></li>
+                        <li><a href="consumer-electrical.html">Electrical</a></li>
+                        <li><a href="consumer-lighting.html">Lighting</a></li>
+                        <li><a href="consumer-bathroom.html">Bathroom</a></li>
+                        <li><a href="consumer-kitchen.html">Kitchen</a></li>
+                        <li><a href="consumer-smart-home.html">Smart Home</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>For Professionals</h4>
+                    <ul>
+                        <li><a href="solutions.html">Solutions</a></li>
+                        <li><a href="applications.html">Applications</a></li>
+                        <li><a href="industries.html">Industries</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about-ageco.html">About AGECO</a></li>
+                        <li><a href="our-businesses.html">Our Businesses</a></li>
+                        <li><a href="our-brands.html">Our Brands</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="product-documentation.html">Product Documentation</a></li>
+                        <li><a href="brochures.html">Brochures</a></li>
+                        <li><a href="case-studies.html">Case Studies</a></li>
+                        <li><a href="downloads.html">Downloads</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2026 AGECO India. All rights reserved.</div>
+                <div class="footer-legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="cookie-policy.html">Cookie Policy</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/ageco-components.js"></script>
+    <script src="assets/js/ageco-api.js"></script>
+</body>
+</html>

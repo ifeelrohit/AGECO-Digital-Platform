@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lighting Solutions | AGECO Consumer</title>
+<meta name="description" content="Explore AGECO Lighting Solutions — LED bulbs, panels, decorative, outdoor and smart lighting for the home.">
+<link rel="canonical" href="consumer-lighting.html">>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AGECO">
+<meta property="og:title" content="Lighting Solutions | AGECO Consumer">
+<meta property="og:description" content="Explore AGECO Lighting Solutions — LED bulbs, panels, decorative, outdoor and smart lighting for the home.">
+<meta property="og:image" content="assets/images/ageco-logo.png">
+<meta property="og:url" content="consumer-lighting.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lighting Solutions | AGECO Consumer">
+<meta name="twitter:description" content="Explore AGECO Lighting Solutions — LED bulbs, panels, decorative, outdoor and smart lighting for the home.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="icon" type="image/png" href="assets/images/ageco-logo.png">
+    <link rel="shortcut icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/css/ageco-design-system.css">
+<style>
+
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #ffffff;
+            color: #222222;
+            line-height: 1.5;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .site-header {
+            height: 78px;
+            background: #ffffff;
+            border-bottom: 1px solid #e8e8e8;
+
+            display: flex;
+            align-items: center;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            width: min(1400px, 92%);
+            margin: auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img {
+            width: 150px;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+        }
+
+        .main-nav a {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333333;
+
+            transition: color .2s ease;
+        }
+
+        .main-nav a:hover {
+            color: #f58220;
+        }
+
+        .header-enquiry {
+            background: #f58220;
+            color: #ffffff !important;
+
+            padding: 11px 20px;
+
+            font-weight: 600 !important;
+        }
+
+        .header-enquiry:hover {
+            background: #d96e12;
+        }
+
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .category-hero {
+            min-height: 560px;
+
+            position: relative;
+            overflow: hidden;
+
+            background: #222222;
+        }
+
+        .category-hero-image {
+            position: absolute;
+            inset: 0;
+        }
+
+        .category-hero-image::after {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0,0,0,.78),
+                    rgba(0,0,0,.45),
+                    rgba(0,0,0,.18)
+                ),
+                linear-gradient(
+                    0deg,
+                    rgba(0,0,0,.55),
+                    rgba(0,0,0,0) 60%
+                );
+        }
+
+        .category-hero-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: opacity .3s ease;
+        }
+
+        .category-hero-content {
+            width: min(1400px, 92%);
+            min-height: 560px;
+
+            margin: auto;
+
+            position: relative;
+            z-index: 2;
+
+            display: flex;
+            align-items: center;
+        }
+
+        .category-hero .hero-copy {
+            max-width: 760px;
+            color: #FFFFFF;
+        }
+
+        .category-hero .eyebrow {
+            color: #FFFFFF;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            letter-spacing: 2px;
+            text-transform: uppercase;
+
+            margin-bottom: 18px;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+        }
+
+        .category-hero .hero-copy h1 {
+            font-size: clamp(48px, 7vw, 88px);
+
+            line-height: .98;
+
+            letter-spacing: -4px;
+
+            font-weight: 600;
+
+            margin-bottom: 25px;
+            color: #FFFFFF;
+            text-shadow: 0 2px 16px rgba(0,0,0,0.6);
+        }
+
+        .category-hero .hero-copy p {
+            max-width: 650px;
+
+            color: #FFFFFF;
+
+            font-size: 17px;
+            line-height: 1.7;
+            text-shadow: 0 1px 10px rgba(0,0,0,0.6);
+        }
+
+
+        /* =========================================
+           BREADCRUMB
+        ========================================= */
+
+        .breadcrumb-wrapper {
+            background: #ffffff;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .breadcrumb {
+            width: min(1400px, 92%);
+            margin: auto;
+
+            min-height: 60px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 9px;
+
+            font-size: 13px;
+            color: #777777;
+        }
+
+        .breadcrumb a:hover {
+            color: #f58220;
+        }
+
+        .breadcrumb .separator {
+            color: #aaaaaa;
+        }
+
+        .breadcrumb .current {
+            color: #222222;
+            font-weight: 600;
+        }
+
+
+        .section-label {
+            color: #f58220;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+        }
+
+
+        /* =========================================
+           SUBCATEGORY SECTION
+        ========================================= */
+
+        .subcategories {
+            padding: 105px 4% 120px;
+
+            background: #f5f5f5;
+        }
+
+        .subcategories-inner {
+            width: min(1400px, 92%);
+            margin: auto;
+        }
+
+        .subcategory-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+
+            gap: 40px;
+
+            margin-bottom: 50px;
+        }
+
+        .subcategory-heading h2 {
+            margin-top: 12px;
+
+            font-size: 48px;
+
+            line-height: 1.05;
+
+            letter-spacing: -2px;
+
+            font-weight: 600;
+        }
+
+        .subcategory-heading p {
+            max-width: 500px;
+
+            color: #707070;
+
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+
+        /* =========================================
+           SUBCATEGORY GRID
+        ========================================= */
+
+        .subcategory-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 20px;
+        }
+
+
+        /* =========================================
+           SUBCATEGORY CARD
+        ========================================= */
+
+        .subcategory-card {
+
+            position: relative;
+
+            min-height: 390px;
+
+            overflow: hidden;
+
+            background: #222222;
+
+            color: #ffffff;
+        }
+
+        .subcategory-image {
+
+            position: absolute;
+
+            inset: 0;
+        }
+
+        .subcategory-image::after {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            /*
+             * Controlled gradient overlay: transparent at the top so the
+             * image stays visible, progressively darker behind the
+             * title / description / Explore row so all card text keeps
+             * strong contrast on any subcategory image.
+             */
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(0,0,0,.05) 0%,
+                    rgba(0,0,0,.20) 42%,
+                    rgba(0,0,0,.55) 68%,
+                    rgba(0,0,0,.88) 100%
+                );
+        }
+
+        .subcategory-image img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition:
+                transform .5s ease;
+        }
+
+        .subcategory-card:hover
+        .subcategory-image img {
+
+            transform: scale(1.05);
+        }
+
+
+        /* =========================================
+           SUBCATEGORY CONTENT
+        ========================================= */
+
+        .subcategory-content {
+
+            position: absolute;
+
+            left: 30px;
+            right: 30px;
+            bottom: 28px;
+
+            z-index: 2;
+        }
+
+        .subcategory-content h3 {
+
+            font-size: 27px;
+
+            line-height: 1.1;
+
+            font-weight: 600;
+
+            letter-spacing: -.5px;
+
+            color: #FFFFFF;
+
+            text-shadow:
+                0 1px 10px rgba(0,0,0,.55),
+                0 1px 3px rgba(0,0,0,.45);
+        }
+
+        .subcategory-content p {
+
+            margin-top: 10px;
+
+            max-width: 470px;
+
+            color: rgba(255,255,255,.88);
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            text-shadow: 0 1px 8px rgba(0,0,0,.55);
+        }
+
+        .subcategory-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            margin-top: 18px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            color: #FFFFFF;
+
+            text-shadow: 0 1px 8px rgba(0,0,0,.55);
+        }
+
+        .subcategory-link span {
+
+            font-size: 18px;
+
+            transition:
+                transform .2s ease;
+        }
+
+        .subcategory-card:hover
+        .subcategory-link span {
+
+            transform: translateX(5px);
+        }
+
+
+        /* =========================================
+           EMPTY STATE
+        ========================================= */
+
+        .empty-state {
+
+            display: none;
+
+            padding: 80px 30px;
+
+            text-align: center;
+
+            border: 1px solid #dddddd;
+
+            background: #ffffff;
+        }
+
+        .empty-state.visible {
+            display: block;
+        }
+
+        .empty-state h3 {
+
+            font-size: 25px;
+
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+
+            color: #777777;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           SUBCATEGORY LOADING / ERROR STATES
+           (scoped to this page only)
+        ========================================= */
+
+        .subcategory-loading,
+        .subcategory-error {
+
+            grid-column: 1 / -1;
+
+            padding: 60px 30px;
+
+            text-align: center;
+
+            border: 1px solid #dddddd;
+
+            background: #ffffff;
+
+            font-size: 14px;
+
+            color: #666666;
+        }
+
+        .subcategory-error {
+
+            color: #991b1b;
+
+            border-color: #fecaca;
+
+            background: #fef2f2;
+        }
+
+
+        /* =========================================
+           WHY AGECO
+        ========================================= */
+
+        .why-ageco {
+
+            background: #ffffff;
+
+            padding: 100px 4%;
+        }
+
+        .why-inner {
+
+            width: min(1400px, 92%);
+
+            margin: auto;
+        }
+
+        .why-title {
+
+            margin-top: 12px;
+            margin-bottom: 48px;
+
+            font-size: 46px;
+
+            line-height: 1.05;
+
+            letter-spacing: -1.5px;
+
+            font-weight: 600;
+        }
+
+        .why-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            border: 1px solid #dddddd;
+        }
+
+        .why-card {
+
+            padding: 30px 24px;
+
+            border-right: 1px solid #dddddd;
+        }
+
+        .why-card:last-child {
+
+            border-right: none;
+        }
+
+        .why-card h3 {
+
+            font-size: 17px;
+
+            margin-bottom: 10px;
+        }
+
+        .why-card p {
+
+            color: #707070;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        /* ==========================================================================
+           9. NEWSLETTER
+           ========================================================================== */
+        .newsletter-section { background-color: var(--primary-navy); padding: 60px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .newsletter-container { display: flex; align-items: center; justify-content: space-between; gap: 32px; background: rgba(255,255,255,0.05); padding: 40px; border-radius: var(--radius-lg); border: 1px solid rgba(255,255,255,0.12); }
+        .newsletter-text { color: #FFFFFF; }
+        .newsletter-text h3 { color: #FFFFFF; font-size: 1.75rem; margin-bottom: 8px; }
+        .newsletter-text p { color: #B9C2CF; font-size: 15px; line-height: 1.6; margin-bottom: 0; }
+        .newsletter-form { display: flex; align-items: flex-start; gap: 16px; width: 100%; max-width: 500px; }
+        .newsletter-form input { display: block; width: 100%; padding: 16px 24px; border-radius: var(--radius-md); border: none; outline: none; font-size: 1rem; font-family: inherit; background: #FFFFFF; color: #0A192F; }
+        .newsletter-form input::placeholder { color: #6B7280; }
+        .newsletter-form input:focus { outline: 2px solid var(--accent-orange); outline-offset: 2px; }
+        .newsletter-form .btn { padding: 16px 28px; font-size: 1rem; }
+        .form-message { display: none; color: #10B981; font-weight: 500; margin-top: 8px; }
+
+        /* Responsive Newsletter rules */
+        @media (max-width: 1024px) {
+            .newsletter-container { flex-direction: column; gap: 24px; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .newsletter-form { flex-direction: column; }
+            .newsletter-form .btn { width: 100%; }
+        }
+
+
+        /* =========================================
+           TABLET
+        ========================================= */
+
+        @media (max-width: 1000px) {
+
+
+            .subcategory-grid {
+
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .why-grid {
+
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+            .why-card {
+
+                border-bottom:
+                    1px solid #dddddd;
+            }
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 700px) {
+
+            .main-nav {
+
+                display: none;
+            }
+
+
+            .category-hero,
+            .category-hero-content {
+
+                min-height: 500px;
+            }
+
+            .hero-copy h1 {
+
+                font-size: 50px;
+
+                letter-spacing: -2px;
+            }
+
+            .subcategory-heading {
+
+                display: block;
+            }
+
+            .subcategory-heading p {
+
+                margin-top: 20px;
+            }
+
+            .subcategory-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .subcategory-card {
+
+                min-height: 360px;
+            }
+
+            .why-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .hero-copy h1 {
+
+                font-size: 44px;
+            }
+
+            .subcategory-heading h2,
+            .why-title {
+
+                font-size: 35px;
+            }
+
+            .why-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+
+</style>
+</head>
+<body>
+<!-- =========================================
+         HEADER
+    ========================================= -->
+<header id="main-header">
+<div class="container header-inner">
+<a aria-label="AGECO Home" class="logo-container" href="index.html">
+<img alt="AGECO Logo" src="assets/images/ageco-logo.png"/>
+</a>
+<nav class="nav-links">
+<div class="nav-dropdown-wrapper">
+<button aria-expanded="false" aria-haspopup="true" class="nav-item">
+          For Professionals
+        </button>
+<div aria-label="Professionals submenu" class="mega-menu">
+<div class="mega-menu-left" id="pro-menu-left"></div>
+<div class="mega-menu-right" id="pro-menu-right"></div>
+</div>
+</div>
+<div class="nav-dropdown-wrapper">
+<button aria-expanded="false" aria-haspopup="true" class="nav-item">
+          For Consumers
+        </button>
+<div aria-label="Consumers submenu" class="mega-menu">
+<div class="mega-menu-left" id="cons-menu-left"></div>
+<div class="mega-menu-right" id="cons-menu-right"></div>
+</div>
+</div>
+</nav>
+<div class="header-actions">
+<form id="headerSearchForm" class="header-search-form" role="search" action="product-list.html" method="get" aria-label="Site search">
+<span class="header-search-icon" aria-hidden="true">🔍</span>
+<input type="search" id="headerSearchInput" class="header-search-input" name="search" placeholder="Search products, brands..." aria-label="Search products, brands" autocomplete="off" />
+</form>
+<a class="nav-item" href="javascript:void(0)" style="font-weight:600;">🌐 India</a>
+<button type="button" onclick="openEnquiryModal('CONSUMER')" class="btn btn-primary">Enquire Now</button>
+<button aria-label="Toggle Mobile Menu" class="mobile-menu-btn">☰</button>
+</div>
+</div>
+</header><div class="mobile-menu-overlay" id="mobileMenuOverlay">
+<div class="container">
+<div class="mobile-accordion">
+<button class="mobile-accordion-btn">For Professionals <span class="acc-icon">+</span></button>
+<div class="mobile-accordion-content" id="mobile-pro-content"></div>
+</div>
+<div class="mobile-accordion">
+<button class="mobile-accordion-btn">For Consumers <span class="acc-icon">+</span></button>
+<div class="mobile-accordion-content" id="mobile-cons-content"></div>
+</div>
+<a class="mobile-accordion-btn" href="#" style="text-decoration:none; border-bottom:none;">🌐 India</a>
+</div>
+</div>
+<!-- =========================================
+         BREADCRUMB
+    ========================================= -->
+<div class="breadcrumb-wrapper">
+<div class="breadcrumb" id="breadcrumb">
+<a href="index.html">
+                Home
+            </a>
+<span class="separator">
+                ›
+            </span>
+<a href="consumer.html">
+                Consumers
+            </a>
+<span class="separator">
+                ›
+            </span>
+<span class="current" id="breadcrumbCurrent">
+                Lighting Solutions
+            </span>
+</div>
+</div>
+<!-- =========================================
+         CATEGORY HERO
+    ========================================= -->
+<section class="category-hero">
+<div class="category-hero-image" id="categoryHeroImage">
+<img alt="Lighting Solutions | AGECO Consumer" id="heroImage" src="assets/images/lighting-env.jpg"/>
+</div>
+<div class="category-hero-content">
+<div class="hero-copy">
+<div class="eyebrow">
+                    AGECO Consumer
+                </div>
+<h1 id="categoryTitle">
+                    Lighting Solutions
+                </h1>
+<p id="categoryDescription">
+                    Discover LED bulbs, decorative lighting and smart lighting solutions for every room and outdoor space.
+                </p>
+</div>
+</div>
+</section>
+
+<!-- =========================================
+         SUBCATEGORIES
+    ========================================= -->
+<section class="subcategories">
+<div class="subcategories-inner">
+<div class="subcategory-heading">
+<div>
+<div class="section-label">
+                        Explore
+                    </div>
+<h2 id="subcategoryTitle">
+                        Subcategories
+                    </h2>
+</div>
+<p id="subcategoryDescription">
+
+                    Explore the different solution areas
+                    within Lighting Solutions.
+
+                </p>
+</div>
+<div class="subcategory-grid" id="subcategoryGrid"></div>
+<div class="empty-state" id="emptyState">
+<h3>
+                    No Subcategories Found
+                </h3>
+<p>
+                    There are currently no published
+                    subcategories available for this category.
+                </p>
+</div>
+</div>
+</section>
+<!-- =========================================
+         WHY AGECO
+    ========================================= -->
+<section class="section-padding why-section">
+<div class="container">
+<div class="why-header">
+<img alt="AGECO Corporate Building" src="assets/images/ageco-building.jpg" style="width: 100%;"/>
+<div class="why-header-content">
+<h2>More Than Products.<br/>We Deliver <span>Possibilities.</span></h2>
+<p style="font-size: 1.125rem; color: var(--text-muted); line-height: 1.8;">AGECO connects products, expertise and project support together—helping consumers and businesses find the right solution with greater confidence.</p>
+</div>
+</div>
+<div class="props-container">
+<div class="prop-card">
+<div class="prop-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
+<h4>Experience That Builds Trust</h4>
+<p>Since 1993, AGECO has built deep experience across electrical, electronics and automation, becoming a reliable partner for customers across industries.</p>
+</div>
+<div class="prop-card">
+<div class="prop-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></svg></div>
+<h4>One Roof. Complete Solutions.</h4>
+<p>A broad portfolio of electrical, electronic and automation products brings multiple requirements together through one trusted source.</p>
+</div>
+<div class="prop-card">
+<div class="prop-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></div>
+<h4>Trusted Brands. Long-Term Partnerships.</h4>
+<p>Long-standing relationships with leading brands help AGECO deliver established products backed by dependable supply and technical suitability.</p>
+</div>
+<div class="prop-card">
+<div class="prop-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></div>
+<h4>Quality From Source to Supply.</h4>
+<p>Products are procured directly from manufacturers and subjected to quality checks before reaching customers, supported by dedicated procurement, warehousing and testing processes.</p>
+</div>
+<div class="prop-card">
+<div class="prop-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div>
+<h4>Reliable From Requirement to Delivery.</h4>
+<p>A client-centric approach, streamlined operations and timely order execution help AGECO support customers from product requirements through project needs.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- =========================================
+         ENQUIRY
+    ========================================= -->
+<section class="section-padding enquiry-section" id="enquiry">
+<div class="container">
+<div class="text-center" style="margin-bottom: 48px;">
+<span style="color: var(--accent-orange); font-weight: 700; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 8px;">READY TO GET STARTED?</span>
+<h2 class="section-title" style="margin-bottom: 0;">Let’s Find the Right Solution for You</h2>
+</div>
+<div class="enquiry-grid">
+<!-- Consumer Enquiry -->
+<div class="enquiry-card enquiry-consumer">
+<span style="display: inline-flex; align-items: center; gap: 8px; color: var(--accent-orange); font-weight: 700; font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 16px;">
+                        FOR CONSUMERS
+                    </span>
+<h3>Looking for a product for your home?</h3>
+<p>Get assistance finding the right electrical, lighting, appliance, bathroom, kitchen or smart-home solution.</p>
+<div style="margin-top: auto;">
+<button class="btn btn-primary btn-arrow" onclick="openEnquiryModal('CONSUMER')">Make a Consumer Enquiry</button>
+</div>
+</div>
+<!-- Professional Enquiry -->
+<div class="enquiry-card enquiry-pro">
+<span style="display: inline-flex; align-items: center; gap: 8px; color: var(--primary-navy); font-weight: 700; font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 16px;">
+                        FOR PROFESSIONALS
+                    </span>
+<h3>Planning a project or business solution?</h3>
+<p>Technical consultation, product selection, supply, installation and dedicated project support.</p>
+<div style="margin-top: auto;">
+<button class="btn btn-navy btn-arrow" onclick="openEnquiryModal('PROFESSIONAL')">Start a Professional Enquiry</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+    <!-- ==========================================================================
+         09. NEWSLETTER
+         ========================================================================== -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-container">
+                <div class="newsletter-text">
+                    <h3>Stay Connected with AGECO</h3>
+                    <p>Get the latest updates on products, solutions and industry insights.</p>
+                </div>
+                <form class="newsletter-form" id="newsletterForm" onsubmit="event.preventDefault(); submitNewsletter();">
+                    <div style="flex: 1;">
+                        <input type="email" placeholder="Enter your email address" required aria-label="Email address">
+                        <div class="form-message" id="nlMessage">Thank you for subscribing!</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-arrow" style="align-self: flex-start;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+<!-- =========================================
+         FOOTER
+    ========================================= -->
+<!-- GLOBAL FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+
+                <div class="footer-col">
+                    <h4>For Consumers</h4>
+                    <ul>
+                        <li><a href="consumer-home-appliances.html">Home Solutions</a></li>
+                        <li><a href="consumer-electrical.html">Electrical</a></li>
+                        <li><a href="consumer-lighting.html">Lighting</a></li>
+                        <li><a href="consumer-bathroom.html">Bathroom</a></li>
+                        <li><a href="consumer-kitchen.html">Kitchen</a></li>
+                        <li><a href="consumer-smart-home.html">Smart Home</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>For Professionals</h4>
+                    <ul>
+                        <li><a href="solutions.html">Solutions</a></li>
+                        <li><a href="applications.html">Applications</a></li>
+                        <li><a href="industries.html">Industries</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about-ageco.html">About AGECO</a></li>
+                        <li><a href="our-businesses.html">Our Businesses</a></li>
+                        <li><a href="our-brands.html">Our Brands</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="product-documentation.html">Product Documentation</a></li>
+                        <li><a href="brochures.html">Brochures</a></li>
+                        <li><a href="case-studies.html">Case Studies</a></li>
+                        <li><a href="downloads.html">Downloads</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2026 AGECO India. All rights reserved.</div>
+                <div class="footer-legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="cookie-policy.html">Cookie Policy</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+<!-- =========================================
+         SHARED API & DESIGN SYSTEM COMPONENTS
+    ========================================= -->
+<script src="assets/js/ageco-components.js"></script>
+<script src="assets/js/ageco-api.js"></script>
+<!-- =========================================
+         CATEGORY PAGE LOGIC
+    ========================================= -->
+<script>
+        /* ==========================================================================
+           CATEGORY PAGE CONFIG — page identity only. All catalogue, category and
+           subcategory data is fetched live from the AGECO Backend API
+           (Public Website → ageco-backend → PostgreSQL). Nothing is hardcoded.
+           ========================================================================== */
+        const CATEGORY_CANDIDATES = ["cat_lighting_solutions","cat-c-light"];
+        const CATEGORY_HERO_IMAGE = "assets/images/lighting-env.jpg";
+        const CATEGORY_FALLBACK_NAME = "Lighting Solutions";
+        const CATEGORY_FALLBACK_DESC = "Discover LED bulbs, decorative lighting and smart lighting solutions for every room and outdoor space.";
+
+        /* ==========================================================================
+           Newsletter Form (locked shared implementation)
+           ========================================================================== */
+        function submitNewsletter() {
+            const form = document.getElementById('newsletterForm');
+            const msg = document.getElementById('nlMessage');
+            form.querySelector('input').value = '';
+            msg.style.display = 'block';
+            setTimeout(() => { msg.style.display = 'none'; }, 4000);
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        document.addEventListener("DOMContentLoaded", async function () {
+            const grid = document.getElementById("subcategoryGrid");
+            const emptyState = document.getElementById("emptyState");
+
+            grid.innerHTML = '<div class="subcategory-loading">Loading subcategories…</div>';
+            emptyState.classList.remove("visible");
+
+            try {
+                /* Single authoritative API handle (ageco-api.js singleton). */
+                const apiClient = window.api || null;
+                if (!apiClient || typeof apiClient.getCategories !== "function") {
+                    throw new Error("Catalogue service unavailable.");
+                }
+
+                /* Resolve this page's category from the authoritative API. */
+                let categories = await apiClient.getCategories("aud-consumer");
+                if (!Array.isArray(categories) || categories.length === 0) {
+                    categories = await apiClient.getCategories();
+                }
+
+                function matchesIdentifier(item, identifier) {
+                    if (!item || !identifier) return false;
+                    const needle = String(identifier).toLowerCase();
+                    return (
+                        String(item.id || "").toLowerCase() === needle ||
+                        String(item.code || "").toLowerCase() === needle ||
+                        String(item.slug || "").toLowerCase() === needle ||
+                        String(item.name || "").toLowerCase() === needle
+                    );
+                }
+
+                const isConsumerCategory = function (item) {
+                    if (!item) return false;
+                    const aud = String(item.audienceId || item.audId || "").toLowerCase();
+                    return (
+                        aud === "aud-consumer" ||
+                        aud === "audience_consumer" ||
+                        aud === "cons" ||
+                        aud === "consumer" ||
+                        aud === "for consumers"
+                    );
+                };
+
+                const category =
+                    categories.find(function (item) {
+                        return CATEGORY_CANDIDATES.some(function (candidate) {
+                            return matchesIdentifier(item, candidate);
+                        });
+                    }) ||
+                    categories.find(function (item) {
+                        return CATEGORY_CANDIDATES.indexOf(item.id) !== -1;
+                    }) ||
+                    categories.find(isConsumerCategory) ||
+                    null;
+
+                if (!category) {
+                    throw new Error("Consumer category unavailable.");
+                }
+
+                /* Hero + headings: API values with static page fallbacks. */
+                const heroImage = document.getElementById("heroImage");
+                heroImage.src = CATEGORY_HERO_IMAGE;
+                heroImage.alt = category.name;
+
+                document.getElementById("categoryTitle").textContent = category.name;
+                const categoryDesc =
+                    (category.description && String(category.description).trim()) ||
+                    CATEGORY_FALLBACK_DESC;
+                document.getElementById("categoryDescription").textContent = categoryDesc;
+                document.getElementById("breadcrumbCurrent").textContent = category.name;
+                document.getElementById("subcategoryTitle").textContent = category.name;
+                document.getElementById("subcategoryDescription").textContent =
+                    "Explore the different solution areas within " + category.name + ".";
+
+                document.title = category.name + " | AGECO Consumer";
+                const metaDescEl = document.querySelector('meta[name="description"]');
+                if (metaDescEl) metaDescEl.content = categoryDesc;
+
+                /* Subcategories: scoped fetch → unscoped + strict categoryId filter. */
+                function normalizeList(payload) {
+                    if (Array.isArray(payload)) return payload;
+                    if (payload && Array.isArray(payload.subcategories)) return payload.subcategories;
+                    if (payload && Array.isArray(payload.data)) return payload.data;
+                    return [];
+                }
+
+                function isPublished(item) {
+                    if (!item) return false;
+                    if (item.active === false) return false;
+                    if (item.isActive === false) return false;
+                    return true;
+                }
+
+                /* Image resolution: backend media → local per-subcategory asset →
+                   category image → shared hero fallback (existing fallback logic). */
+                const SUBCATEGORY_IMAGE_DIR = "assets/images/subcategories/lighting/";
+                const FINAL_IMAGE_FALLBACK = "assets/images/hero-residential.jpg";
+
+                /* Registered local artwork present in SUBCATEGORY_IMAGE_DIR for this
+                   page's category, keyed on the authoritative backend subcategory ID/slug/name
+                   (image resolution only — names/descriptions/links come from the API).
+                   Only registered files are ever requested, keeping the console clean. */
+                const SUBCATEGORY_IMAGE_ALIASES = {
+                    // Authoritative Backend Subcategory IDs
+                    "cat_lighting_solutions_led-bulbs": "subcat-c-lighting-led-bulbs-lamps.jpg",
+                    "cat_lighting_solutions_led-tubelights": "subcat-c-lighting-strip-profiles.jpg",
+                    "cat_lighting_solutions_downlights-panel-lights": "subcat-c-lighting-led-panels.jpg",
+                    "cat_lighting_solutions_surface-light": "subcat-c-lighting-ceiling-lights.jpg",
+                    "cat_lighting_solutions_spotlights": "subcat-c-lighting-downlights-spotlights.jpg",
+                    "cat_lighting_solutions_pendant-lights-hanging-light": "subcat-c-lighting-track-rail.jpg",
+                    "cat_lighting_solutions_decorative-lights": "subcat-c-lighting-decorative-designer.jpg",
+                    "cat_lighting_solutions_outdoor-lighting": "subcat-c-lighting-outdoor.jpg",
+                    "cat_lighting_solutions_garden-and-landscape-lighting": "subcat-c-lighting-street-area.jpg",
+                    "cat_lighting_solutions_smart-lighting": "subcat-c-lighting-accessories-controls.jpg",
+                    "cat_lighting_solutions_emergency-lighting": "subcat-c-lighting-emergency-exit.jpg",
+                    "cat_lighting_solutions_commercial-lighting": "subcat-c-lighting-flood-highbay.jpg",
+
+                    // Slugs
+                    "led-bulbs": "subcat-c-lighting-led-bulbs-lamps.jpg",
+                    "led-tubelights": "subcat-c-lighting-strip-profiles.jpg",
+                    "downlights-panel-lights": "subcat-c-lighting-led-panels.jpg",
+                    "surface-light": "subcat-c-lighting-ceiling-lights.jpg",
+                    "spotlights": "subcat-c-lighting-downlights-spotlights.jpg",
+                    "pendant-lights-hanging-light": "subcat-c-lighting-track-rail.jpg",
+                    "decorative-lights": "subcat-c-lighting-decorative-designer.jpg",
+                    "outdoor-lighting": "subcat-c-lighting-outdoor.jpg",
+                    "garden-and-landscape-lighting": "subcat-c-lighting-street-area.jpg",
+                    "smart-lighting": "subcat-c-lighting-accessories-controls.jpg",
+                    "emergency-lighting": "subcat-c-lighting-emergency-exit.jpg",
+                    "commercial-lighting": "subcat-c-lighting-flood-highbay.jpg",
+
+                    // Names (case-insensitive)
+                    "led bulbs": "subcat-c-lighting-led-bulbs-lamps.jpg",
+                    "led tubelights": "subcat-c-lighting-strip-profiles.jpg",
+                    "downlights / panel lights": "subcat-c-lighting-led-panels.jpg",
+                    "surface light": "subcat-c-lighting-ceiling-lights.jpg",
+                    "spotlights": "subcat-c-lighting-downlights-spotlights.jpg",
+                    "pendant lights / hanging light": "subcat-c-lighting-track-rail.jpg",
+                    "decorative lights": "subcat-c-lighting-decorative-designer.jpg",
+                    "outdoor lighting": "subcat-c-lighting-outdoor.jpg",
+                    "garden & landscape lighting": "subcat-c-lighting-street-area.jpg",
+                    "smart lighting": "subcat-c-lighting-accessories-controls.jpg",
+                    "emergency lighting": "subcat-c-lighting-emergency-exit.jpg",
+                    "commercial lighting": "subcat-c-lighting-flood-highbay.jpg",
+
+                    // Alternative nomenclature aliases
+                    "led bulbs & lamps": "subcat-c-lighting-led-bulbs-lamps.jpg",
+                    "led panels": "subcat-c-lighting-led-panels.jpg",
+                    "downlights & spotlights": "subcat-c-lighting-downlights-spotlights.jpg",
+                    "ceiling lights": "subcat-c-lighting-ceiling-lights.jpg",
+                    "decorative & designer lighting": "subcat-c-lighting-decorative-designer.jpg",
+                    "flood lights & high bay lights": "subcat-c-lighting-flood-highbay.jpg",
+                    "street & area lighting": "subcat-c-lighting-street-area.jpg",
+                    "emergency & exit lighting": "subcat-c-lighting-emergency-exit.jpg",
+                    "track & rail lighting": "subcat-c-lighting-track-rail.jpg",
+                    "strip lights & profiles": "subcat-c-lighting-strip-profiles.jpg",
+                    "lighting accessories & controls": "subcat-c-lighting-accessories-controls.jpg"
+                };
+
+                function buildSubcategoryImageChain(subcategory) {
+                    const chain = [];
+                    const backendMedia =
+                        subcategory.imageUrl || subcategory.image ||
+                        subcategory.mediaUrl || subcategory.thumbnail;
+                    if (backendMedia && String(backendMedia).trim()) {
+                        chain.push(String(backendMedia).trim());
+                    }
+                    const alias =
+                        (subcategory.id && SUBCATEGORY_IMAGE_ALIASES[subcategory.id]) ||
+                        (subcategory.slug && SUBCATEGORY_IMAGE_ALIASES[subcategory.slug]) ||
+                        (subcategory.name && SUBCATEGORY_IMAGE_ALIASES[String(subcategory.name).toLowerCase()]);
+                    if (alias) {
+                        chain.push(SUBCATEGORY_IMAGE_DIR + alias);
+                    }
+                    chain.push(CATEGORY_HERO_IMAGE);
+                    chain.push(FINAL_IMAGE_FALLBACK);
+                    return chain.filter(function (value, index, list) {
+                        return value && list.indexOf(value) === index;
+                    });
+                }
+
+                let categorySubcategories = [];
+                try {
+                    const scopedPayload = await apiClient.getSubcategories(category.id);
+                    categorySubcategories = normalizeList(scopedPayload).filter(isPublished);
+                } catch (scopedError) {
+                    console.warn("Scoped subcategory fetch failed, retrying unscoped:", scopedError);
+                    categorySubcategories = [];
+                }
+
+                if (categorySubcategories.length === 0) {
+                    const allPayload = await apiClient.getSubcategories();
+                    categorySubcategories = normalizeList(allPayload).filter(function (item) {
+                        return item && item.categoryId === category.id && isPublished(item);
+                    });
+                }
+
+                categorySubcategories = categorySubcategories.filter(function (item) {
+                    return item && item.categoryId === category.id && isPublished(item);
+                });
+
+                grid.innerHTML = "";
+
+                if (categorySubcategories.length === 0) {
+                    emptyState.classList.add("visible");
+                    return;
+                }
+                emptyState.classList.remove("visible");
+
+                /* Resolve each card's image by checking which fallback-chain
+                   candidate actually exists (silent HEAD probe) so no broken
+                   requests or 404 noise reach the console; the chain's priority
+                   order is unchanged. */
+                async function resolveCardImage(chain) {
+                    for (const candidate of chain) {
+                        try {
+                            const probe = await fetch(candidate, { method: "HEAD" });
+                            if (probe && probe.ok) return candidate;
+                        } catch (probeError) { /* try next candidate */ }
+                    }
+                    return FINAL_IMAGE_FALLBACK;
+                }
+
+                const subcategoryCards = categorySubcategories.filter(function (s) { return s && s.id; });
+                const resolvedImages = await Promise.all(subcategoryCards.map(function (subcategory) {
+                    return resolveCardImage(buildSubcategoryImageChain(subcategory));
+                }));
+
+                subcategoryCards.forEach(function (subcategory, index) {
+                    const image = resolvedImages[index] || FINAL_IMAGE_FALLBACK;
+                    const shortDescription =
+                        (subcategory.description && String(subcategory.description).trim()) ||
+                        ("Explore products and solutions in " + subcategory.name + ".");
+
+                    const card = document.createElement("a");
+                    card.className = "subcategory-card";
+                    card.href =
+                        "product-list.html" +
+                        "?subcategory=" + encodeURIComponent(subcategory.id) +
+                        "&category=" + encodeURIComponent(category.id) +
+                        "&audience=For%20Consumers";
+
+                    card.innerHTML = `
+                        <div class="subcategory-image">
+                            <img src="${image}" alt="${escapeHTML(subcategory.name)}" loading="lazy" />
+                        </div>
+                        <div class="subcategory-content">
+                            <h3>${escapeHTML(subcategory.name)}</h3>
+                            <p>${escapeHTML(shortDescription)}</p>
+                            <span class="subcategory-link">Explore <span aria-hidden="true">→</span></span>
+                        </div>
+                    `;
+
+                    /* Silent safety net: if a registered asset is ever removed,
+                       the card falls back to the shared hero image. */
+                    const cardImage = card.querySelector(".subcategory-image img");
+                    if (cardImage) {
+                        cardImage.addEventListener("error", function handleCardImageError() {
+                            cardImage.removeEventListener("error", handleCardImageError);
+                            cardImage.src = FINAL_IMAGE_FALLBACK;
+                        });
+                    }
+
+                    grid.appendChild(card);
+                });
+            } catch (error) {
+                console.error("Consumer category page error:", error);
+                grid.innerHTML =
+                    '<div class="subcategory-error">Subcategories are temporarily unavailable. Please try again shortly.</div>';
+            }
+        });
+
+</script>
+</body>
+</html>

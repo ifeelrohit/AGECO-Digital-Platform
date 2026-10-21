@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Use | AGECO</title>
+    <meta name="description" content="AGECO Terms of Use — Terms and conditions governing the access and use of the AGECO digital product catalogue and technical enquiry portal.">
+    <link rel="canonical" href="terms.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AGECO">
+    <meta property="og:title" content="Terms of Use | AGECO">
+    <meta property="og:description" content="Terms and conditions governing the access and use of the AGECO digital platform.">
+    <meta property="og:image" content="assets/images/ageco-logo.png">
+    <link rel="icon" type="image/png" href="assets/images/ageco-logo.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/ageco-design-system.css">
+    <style>
+        .legal-header {
+            background-color: var(--primary-navy);
+            color: var(--bg-white);
+            padding: 130px 0 50px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent-orange);
+        }
+        .legal-header .badge {
+            display: inline-block;
+            background: rgba(230, 81, 0, 0.18);
+            color: #FF9800;
+            border: 1px solid rgba(230, 81, 0, 0.35);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .legal-header h1 {
+            font-size: 2.75rem;
+            margin-bottom: 14px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #FFFFFF;
+        }
+        .legal-header p {
+            color: #94A3B8;
+            font-size: 1.15rem;
+            max-width: 720px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        .legal-content {
+            padding: 50px 0 90px;
+            background-color: #F8FAFC;
+        }
+        .legal-body {
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            border: 1px solid #E2E8F0;
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-size: 1.02rem;
+        }
+        .effective-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--accent-orange);
+            background: rgba(230, 81, 0, 0.08);
+            border: 1px solid rgba(230, 81, 0, 0.2);
+            padding: 4px 12px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+        }
+        .legal-toc {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: var(--radius-md);
+            padding: 24px 28px;
+            margin: 24px 0 36px;
+        }
+        .legal-toc-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary-navy);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .legal-toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 8px 24px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .legal-toc-grid li a {
+            color: #2563EB;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            display: inline-block;
+            transition: color 0.15s ease;
+        }
+        .legal-toc-grid li a:hover {
+            color: var(--accent-orange);
+            text-decoration: underline;
+        }
+        .legal-body h2 {
+            font-size: 1.45rem;
+            color: var(--primary-navy);
+            margin: 44px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #E2E8F0;
+            scroll-margin-top: 100px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .legal-body h3 {
+            font-size: 1.15rem;
+            color: var(--primary-navy);
+            margin: 24px 0 12px;
+        }
+        .legal-body p {
+            margin-bottom: 16px;
+            color: #374151;
+            word-break: break-word;
+        }
+        .legal-body ul {
+            margin: 0 0 24px 20px;
+            padding-left: 8px;
+            color: #374151;
+        }
+        .legal-body li {
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+        .legal-placeholder-box {
+            background: #FFFBEB;
+            border-left: 4px solid #F59E0B;
+            padding: 18px 22px;
+            margin: 24px 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #92400E;
+        }
+        .legal-placeholder-box strong {
+            color: #78350F;
+            display: block;
+            margin-bottom: 4px;
+        }
+        @media (max-width: 768px) {
+            .legal-header {
+                padding: 105px 0 40px;
+            }
+            .legal-header h1 {
+                font-size: 2rem;
+            }
+            .legal-content {
+                padding: 30px 0 60px;
+            }
+            .legal-body {
+                padding: 24px 18px;
+                border-radius: var(--radius-md);
+            }
+            .legal-toc {
+                padding: 18px 16px;
+            }
+            .legal-toc-grid {
+                grid-template-columns: 1fr;
+            }
+            .legal-body h2 {
+                font-size: 1.25rem;
+                margin-top: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GLOBAL HEADER -->
+    <header id="main-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo-container" aria-label="AGECO Home">
+          <img src="assets/images/ageco-logo.png" alt="AGECO Logo">
+        </a>
+        <nav class="nav-links">
+          <div class="nav-dropdown-wrapper">
+            <button class="nav-item" aria-haspopup="true" aria-expanded="false">
+              For Professionals
+            </button>
+            <div class="mega-menu" aria-label="Professionals submenu">
+              <div class="mega-menu-left" id="pro-menu-left"></div>
+              <div class="mega-menu-right" id="pro-menu-right"></div>
+            </div>
+          </div>
+          <div class="nav-dropdown-wrapper">
+            <button class="nav-item" aria-haspopup="true" aria-expanded="false">
+              For Consumers
+            </button>
+            <div class="mega-menu" aria-label="Consumers submenu">
+              <div class="mega-menu-left" id="cons-menu-left"></div>
+              <div class="mega-menu-right" id="cons-menu-right"></div>
+            </div>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <form id="headerSearchForm" class="header-search-form" role="search" action="product-list.html" method="get" aria-label="Site search">
+            <span class="header-search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="headerSearchInput" class="header-search-input" name="search" placeholder="Search products, brands..." aria-label="Search products, brands" autocomplete="off" />
+          </form>
+          <a href="javascript:void(0)" class="nav-item" style="font-weight:600;">🌐 Regional Operations</a>
+          <button type="button" onclick="openEnquiryModal('CONSUMER')" class="btn btn-primary">Enquire Now</button>
+          <button class="mobile-menu-btn" aria-label="Toggle Mobile Menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+      <div class="container">
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-btn">For Professionals <span class="acc-icon">+</span></button>
+          <div class="mobile-accordion-content" id="mobile-pro-menu"></div>
+        </div>
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-btn">For Consumers <span class="acc-icon">+</span></button>
+          <div class="mobile-accordion-content" id="mobile-cons-menu"></div>
+        </div>
+        <div style="padding: 24px 0;">
+          <button type="button" onclick="openEnquiryModal('CONSUMER')" class="btn btn-primary" style="width: 100%; text-align: center;">Enquire Now</button>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+        <section class="legal-header">
+            <div class="container">
+                <span class="badge">Legal Agreement</span>
+                <h1>Terms of Use</h1>
+                <p>Terms governing your access to the AGECO digital catalogue, documentation, and enquiry services.</p>
+            </div>
+        </section>
+
+        <section class="legal-content">
+            <div class="container">
+                <article class="legal-body">
+                    <span class="effective-date">📅 Last Updated: October 2026 (Pre-Launch Version 1.0)</span>
+
+                    <nav class="legal-toc" aria-label="Terms of Use Table of Contents">
+                        <div class="legal-toc-title">📑 Table of Contents</div>
+                        <ul class="legal-toc-grid">
+                            <li><a href="#sec-1">1. Acceptance of Terms</a></li>
+                            <li><a href="#sec-2">2. Commercial & Catalogue Scope</a></li>
+                            <li><a href="#sec-3">3. Intellectual Property Rights</a></li>
+                            <li><a href="#sec-4">4. Product Specifications & Accuracy</a></li>
+                            <li><a href="#sec-5">5. Enquiry Portal & User Conduct</a></li>
+                            <li><a href="#sec-6">6. Disclaimer & Liability Limitations</a></li>
+                            <li><a href="#sec-7">7. Governing Law & Jurisdiction</a></li>
+                            <li><a href="#sec-8">8. Modifications to Terms</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="legal-placeholder-box">
+                        <strong>Operational Notice:</strong> These Terms of Use represent the standard commercial and technical framework for navigating the AGECO Digital Platform. Official corporate registration, commercial dispute resolution venues, and contracting terms are subject to final ratification by AGECO legal counsel prior to commercial launch.
+                    </div>
+
+                    <h2 id="sec-1">1. Acceptance of Terms</h2>
+                    <p>By accessing, browsing, or utilizing the AGECO website, digital product catalogue, or submitting technical enquiries, you agree to comply with and be bound by these Terms of Use and our associated <a href="privacy.html" style="color: var(--accent-orange); text-decoration: underline;">Privacy Policy</a>. If you do not agree with any part of these terms, please discontinue using the platform.</p>
+
+                    <h2 id="sec-2">2. Commercial & Catalogue Scope</h2>
+                    <p>The AGECO platform provides technical information, product specifications, digital brochures, and enquiry routing for industrial, electrical, infrastructure, and consumer appliance equipment. Product displays and specifications do not constitute binding contractual offers of supply until formal written quotations are executed by an authorized AGECO sales director.</p>
+
+                    <h2 id="sec-3">3. Intellectual Property Rights</h2>
+                    <p>All content published on this platform — including logos, technical diagrams, product photography, text descriptions, layout styles, and database structures — is the intellectual property of AGECO or its respected brand partners (such as Havells, Whirlpool, LG, Siemens, Schneider Electric, and Philips) and is protected under applicable intellectual property laws.</p>
+                    <p>Users may download and view technical datasheets solely for evaluating prospective commercial purchases. Systematic scraping, mass extraction, copying, or reverse-engineering of catalogue data or backend APIs is strictly prohibited.</p>
+
+                    <h2 id="sec-4">4. Product Specifications & Accuracy</h2>
+                    <p>While AGECO takes rigorous steps to ensure that product dimensions, electrical ratings, energy efficiencies, and technical specifications are accurate and verified against OEM literature, specifications may change without prior notice. Always verify critical design dimensions with our technical engineering desk prior to architectural or electrical installation.</p>
+
+                    <h2 id="sec-5">5. Enquiry Portal & User Conduct</h2>
+                    <p>Users agree to submit truthful, accurate contact information when using the enquiry modal. You may not:</p>
+                    <ul>
+                        <li>Submit fraudulent, defamatory, malicious, or automated spam enquiries.</li>
+                        <li>Attempt to bypass API authentication, probe server vulnerabilities, or flood endpoints.</li>
+                        <li>Impersonate any person, business entity, or AGECO commercial representative.</li>
+                    </ul>
+
+                    <h2 id="sec-6">6. Disclaimer of Warranties & Limitation of Liability</h2>
+                    <p>The platform is provided on an "as is" and "as available" basis. To the maximum extent permitted by law, AGECO disclaims all express or implied warranties regarding continuous uptime, fitness for particular architectural designs, or completeness of third-party specifications.</p>
+                    <p>AGECO shall not be liable for direct, indirect, incidental, or consequential damages resulting from platform downtime or reliance on unconfirmed technical information prior to formal quotation.</p>
+
+                    <h2 id="sec-7">7. Governing Law & Jurisdiction</h2>
+                    <div class="legal-placeholder-box">
+                        <strong>Indian Jurisdiction [Pending Legal Confirmation]:</strong><br>
+                        These terms of use and any dispute or claim arising out of or in connection with the access or use of this website, product catalogue, or technical enquiry services shall be governed by and construed in accordance with the laws of the Republic of India. The competent commercial courts within the relevant state jurisdiction in India (to be specified upon corporate registration confirmation) shall have exclusive jurisdiction.
+                    </div>
+
+                    <h2 id="sec-8">8. Modifications to Terms</h2>
+                    <p>AGECO reserves the right to modify or replace these terms at any time to reflect changing technical capabilities or regulatory updates. Continued use of the platform following the posting of modifications constitutes acceptance of the revised terms.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- GLOBAL FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+
+                <div class="footer-col">
+                    <h4>For Consumers</h4>
+                    <ul>
+                        <li><a href="consumer-home-appliances.html">Home Solutions</a></li>
+                        <li><a href="consumer-electrical.html">Electrical</a></li>
+                        <li><a href="consumer-lighting.html">Lighting</a></li>
+                        <li><a href="consumer-bathroom.html">Bathroom</a></li>
+                        <li><a href="consumer-kitchen.html">Kitchen</a></li>
+                        <li><a href="consumer-smart-home.html">Smart Home</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>For Professionals</h4>
+                    <ul>
+                        <li><a href="solutions.html">Solutions</a></li>
+                        <li><a href="applications.html">Applications</a></li>
+                        <li><a href="industries.html">Industries</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about-ageco.html">About AGECO</a></li>
+                        <li><a href="our-businesses.html">Our Businesses</a></li>
+                        <li><a href="our-brands.html">Our Brands</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="product-documentation.html">Product Documentation</a></li>
+                        <li><a href="brochures.html">Brochures</a></li>
+                        <li><a href="case-studies.html">Case Studies</a></li>
+                        <li><a href="downloads.html">Downloads</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2026 AGECO India. All rights reserved.</div>
+                <div class="footer-legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="cookie-policy.html">Cookie Policy</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/ageco-components.js"></script>
+    <script src="assets/js/ageco-api.js"></script>
+</body>
+</html>

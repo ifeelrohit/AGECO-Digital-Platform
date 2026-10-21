@@ -4,108 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AGECO | Powering Possibilities for Life and Business</title>
+    <meta name="description" content="AGECO — Electrical, lighting, infrastructure, and appliance solutions for consumers and enterprises across India.">
+    <link rel="canonical" href="index.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AGECO">
+    <meta property="og:title" content="AGECO | Powering Possibilities for Life and Business">
+    <meta property="og:description" content="Leading electrical, lighting, infrastructure, and appliance solutions for consumers and enterprises across India.">
+    <meta property="og:image" content="assets/images/ageco-logo.png">
+    <meta property="og:url" content="index.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AGECO | Powering Possibilities for Life and Business">
+    <meta name="twitter:description" content="Leading electrical, lighting, infrastructure, and appliance solutions for consumers and enterprises across India.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/ageco-design-system.css">
     <style>
         /* ==========================================================================
-           DESIGN SYSTEM & VARIABLES
+           HOMEPAGE UNIQUE SECTIONS (Hero, Gateways, Solution Banners, Carousels, etc.)
+           Global tokens, headers, buttons, footers loaded from ageco-design-system.css
            ========================================================================== */
-        :root {
-            --primary-navy: #0A192F;
-            --primary-blue: #1A365D;
-            --accent-orange: #FF6A00;
-            --accent-magenta: #831843;
-            --text-dark: #1A1A1A;
-            --text-muted: #4B5563;
-            --bg-light: #F3F4F6;
-            --bg-white: #FFFFFF;
-            --border-color: #E5E7EB;
-            --radius-md: 8px;
-            --radius-lg: 16px;
-            --radius-xl: 24px;
-            --transition: all 0.3s ease;
-            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { font-family: 'Inter', sans-serif; color: var(--text-dark); background-color: var(--bg-white); line-height: 1.6; overflow-x: hidden; }
-        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; line-height: 1.2; }
-        a { text-decoration: none; color: inherit; transition: var(--transition); }
-        ul { list-style: none; }
-        img { max-width: 100%; height: auto; display: block; }
-
-        .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
-        .section-padding { padding: 80px 0; }
-        .text-center { text-align: center; }
-        .section-title { font-size: 2.5rem; color: var(--primary-navy); margin-bottom: 2rem; text-transform: uppercase; letter-spacing: -0.5px; }
-
-        /* Buttons */
-        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 28px; font-weight: 600; border-radius: var(--radius-md); cursor: pointer; border: none; transition: var(--transition); font-family: 'Inter', sans-serif; }
-        .btn-primary { background-color: var(--accent-orange); color: var(--bg-white); }
-        .btn-primary:hover, .btn-primary:focus { background-color: #E65C00; transform: translateY(-2px); outline: 2px solid #E65C00; outline-offset: 2px; }
-        .btn-navy { background-color: var(--primary-navy); color: var(--bg-white); }
-        .btn-navy:hover, .btn-navy:focus { background-color: var(--primary-blue); transform: translateY(-2px); }
-        .btn-outline { background-color: transparent; border: 2px solid var(--border-color); color: var(--text-dark); }
-        .btn-outline:hover { border-color: var(--primary-navy); color: var(--primary-navy); }
-        .btn-arrow::after { content: '→'; margin-left: 8px; font-size: 1.2em; transition: transform 0.3s ease; }
-        .btn:hover .btn-arrow::after { transform: translateX(4px); }
-
-        /* ==========================================================================
-           1. HEADER & MEGA-MENU (UPDATED)
-           ========================================================================== */
-        header { position: fixed; top: 0; left: 0; width: 100%; background-color: var(--bg-white); z-index: 1000; transition: var(--transition); border-bottom: 1px solid var(--border-color); }
-        header.sticky { box-shadow: var(--shadow-sm); }
-        .header-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; position: relative; }
-        .logo-container img { height: 32px; width: auto; }
-        .nav-links { display: flex; gap: 32px; align-items: center; }
-        .nav-dropdown-wrapper { height: 80px; display: flex; align-items: center; }
-        .nav-item { font-weight: 500; color: var(--text-dark); position: relative; padding: 8px 0; background: transparent; border: none; font-family: inherit; font-size: 1rem; cursor: pointer; display: flex; align-items: center; }
-        .nav-item::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0%; height: 2px; background-color: var(--accent-orange); transition: var(--transition); }
-        .nav-dropdown-wrapper:hover .nav-item::after, .nav-dropdown-wrapper.active .nav-item::after, .nav-dropdown-wrapper:focus-within .nav-item::after { width: 100%; }
-
-        /* Desktop Mega Menu Styles */
-        .mega-menu { position: absolute; top: 80px; left: 50%; transform: translate(-50%, 10px); width: 900px; max-width: 95vw; background: var(--bg-white); box-shadow: var(--shadow-md); border-radius: 0 0 var(--radius-md) var(--radius-md); border: 1px solid var(--border-color); border-top: 2px solid var(--accent-orange); display: flex; opacity: 0; visibility: hidden; transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 100; cursor: default; }
-        .nav-dropdown-wrapper:hover .mega-menu, .nav-dropdown-wrapper.active .mega-menu, .nav-dropdown-wrapper:focus-within .mega-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-        .mega-menu-left { width: 35%; background: var(--bg-light); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 16px 0; }
-        .mega-menu-l1-item { padding: 14px 24px; text-align: left; background: transparent; border: none; border-left: 3px solid transparent; font-family: inherit; font-size: 0.95rem; font-weight: 600; color: var(--text-dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: var(--transition); }
-        .mega-menu-l1-item:hover, .mega-menu-l1-item:focus, .mega-menu-l1-item.active { background: var(--bg-white); border-left-color: var(--accent-orange); color: var(--accent-orange); outline: none; }
-        .mega-menu-right { width: 65%; padding: 24px 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 24px; align-content: start; max-height: 450px; overflow-y: auto; }
-        .mega-menu-right::-webkit-scrollbar { width: 6px; }
-        .mega-menu-right::-webkit-scrollbar-track { background: transparent; }
-        .mega-menu-right::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
-        .mega-menu-right::-webkit-scrollbar-thumb:hover { background: #CBD5E1; }
-        .mega-menu-l2-item { color: var(--text-muted); font-size: 0.95rem; text-decoration: none; padding: 6px 0; transition: var(--transition); }
-        .mega-menu-l2-item:hover, .mega-menu-l2-item:focus { color: var(--accent-orange); padding-left: 4px; outline: none; }
-
-        .header-actions { display: flex; align-items: center; gap: 20px; }
-        .search-trigger { display: flex; align-items: center; gap: 8px; background: var(--bg-light); padding: 10px 24px; border-radius: 30px; cursor: pointer; border: 1px solid var(--border-color); color: var(--text-muted); transition: var(--transition); font-weight: 500; }
-        .search-trigger:hover { border-color: var(--primary-navy); color: var(--primary-navy); }
-        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
-
-        /* Search Dropdown Override */
-        .header-search-wrapper { position: relative; display: flex; align-items: center; }
-        .search-dropdown { position: absolute; top: 120%; right: 0; width: 320px; background: var(--bg-white); box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; opacity: 0; visibility: hidden; transition: var(--transition); z-index: 2000; transform: translateY(10px); }
-        .search-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
-        .search-dropdown input { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 1rem; margin-bottom: 12px; outline: none; transition: var(--transition); }
-        .search-dropdown input:focus { border-color: var(--accent-orange); }
-
-        /* Mobile Expandable Overlay */
-        .mobile-menu-overlay { position: fixed; top: 80px; left: 0; width: 100%; height: calc(100vh - 80px); background: var(--bg-white); z-index: 999; overflow-y: auto; transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); padding-top: 16px; visibility: hidden; }
-        .mobile-menu-overlay.active { transform: translateX(0); visibility: visible; }
-        .mobile-accordion { border-bottom: 1px solid var(--border-color); }
-        .mobile-accordion-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 24px 0; background: none; border: none; font-size: 1.1rem; font-weight: 600; color: var(--primary-navy); cursor: pointer; font-family: inherit; }
-        .mobile-accordion-content { display: none; flex-direction: column; padding-bottom: 16px; }
-        .mobile-accordion.active .mobile-accordion-content { display: flex; }
-        .mobile-sub-accordion { border-bottom: 1px solid var(--border-color); margin-left: 16px; }
-        .mobile-sub-accordion:last-child { border-bottom: none; }
-        .mobile-sub-accordion-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 16px 0; background: none; border: none; font-size: 1rem; font-weight: 500; color: var(--primary-navy); cursor: pointer; font-family: inherit; }
-        .mobile-sub-accordion-toggle { width:48px; height:52px; display:flex; align-items:center; justify-content:center; background:none; border:none; color:var(--primary-navy); cursor:pointer; font-family:'Inter',sans-serif; }
-        .mobile-sub-accordion-content { display: none; flex-direction: column; padding-bottom: 16px; gap: 12px; }
-        .mobile-sub-accordion.active .mobile-sub-accordion-content { display: flex; }
-        .mobile-sub-accordion-content a { color: var(--text-muted); font-size: 0.95rem; padding-left: 16px; text-decoration: none; transition: var(--transition); }
-        .mobile-sub-accordion-content a:hover { color: var(--accent-orange); }
 
         /* ==========================================================================
            2. HERO
@@ -223,43 +139,21 @@
         .prop-card p { color: var(--text-muted); font-size: 0.875rem; line-height: 1.6; flex-grow: 1; }
 
         /* ==========================================================================
-           8. CTA / ENQUIRY
-           ========================================================================== */
-        .enquiry-section { background-color: var(--bg-light); }
-        .enquiry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-        .enquiry-card { border-radius: var(--radius-xl); padding: 56px 48px; background-size: cover; background-position: center; position: relative; overflow: hidden; color: var(--primary-navy); display: flex; flex-direction: column; align-items: flex-start; }
-        .enquiry-consumer { background: linear-gradient(135deg, #FFF0E6 0%, #FFFFFF 100%); border: 1px solid #FFE4CC; }
-        .enquiry-pro { background: linear-gradient(135deg, #EBF4FF 0%, #FFFFFF 100%); border: 1px solid #D6E8FF; }
-        .enquiry-card h3 { font-size: 2.25rem; margin-bottom: 16px; line-height: 1.2; }
-        .enquiry-card p { margin-bottom: 32px; font-size: 1.1rem; color: var(--text-dark); max-width: 80%; }
-
-        /* ==========================================================================
            9. NEWSLETTER
            ========================================================================== */
         .newsletter-section { background-color: var(--primary-navy); padding: 60px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .newsletter-container { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.05); padding: 40px; border-radius: var(--radius-lg); border: 1px solid rgba(255,255,255,0.1); }
-        .newsletter-text { color: white; }
-        .newsletter-text h3 { font-size: 1.75rem; margin-bottom: 8px; }
-        .newsletter-text p { color: #9CA3AF; }
-        .newsletter-form { display: flex; gap: 16px; width: 100%; max-width: 500px; }
-        .newsletter-form input { flex: 1; padding: 16px 24px; border-radius: var(--radius-md); border: none; outline: none; font-size: 1rem; }
+        .newsletter-container { display: flex; align-items: center; justify-content: space-between; gap: 32px; background: rgba(255,255,255,0.05); padding: 40px; border-radius: var(--radius-lg); border: 1px solid rgba(255,255,255,0.12); }
+        .newsletter-text { color: #FFFFFF; }
+        .newsletter-text h3 { color: #FFFFFF; font-size: 1.75rem; margin-bottom: 8px; }
+        .newsletter-text p { color: #B9C2CF; font-size: 15px; line-height: 1.6; margin-bottom: 0; }
+        .newsletter-form { display: flex; align-items: flex-start; gap: 16px; width: 100%; max-width: 500px; }
+        .newsletter-form input { display: block; width: 100%; padding: 16px 24px; border-radius: var(--radius-md); border: none; outline: none; font-size: 1rem; font-family: inherit; background: #FFFFFF; color: #0A192F; }
+        .newsletter-form input::placeholder { color: #6B7280; }
+        .newsletter-form input:focus { outline: 2px solid var(--accent-orange); outline-offset: 2px; }
+        .newsletter-form .btn { padding: 16px 28px; font-size: 1rem; }
         .form-message { display: none; color: #10B981; font-weight: 500; margin-top: 8px; }
 
-        /* ==========================================================================
-           10. FOOTER
-           ========================================================================== */
-        footer { background-color: var(--primary-navy); color: #9CA3AF; padding-top: 80px; }
-        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-bottom: 60px; }
-        .footer-col h4 { color: var(--bg-white); font-size: 1.1rem; margin-bottom: 24px; font-weight: 600; }
-        .footer-col ul li { margin-bottom: 14px; }
-        .footer-col ul li a { transition: var(--transition); }
-        .footer-col ul li a:hover { color: var(--accent-orange); }
-        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding: 32px 0; display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; }
-        .footer-legal { display: flex; gap: 24px; }
-
-        /* ==========================================================================
-           RESPONSIVE DESIGN
-           ========================================================================== */
+        /* Responsive overrides for unique homepage cards */
         @media (max-width: 1024px) {
             .hero-content h1 { font-size: 3.5rem; }
             .gateway-grid { gap: 24px; }
@@ -275,13 +169,10 @@
             .industry-module { grid-template-columns: 250px 1fr; }
             .why-header { grid-template-columns: 1fr; gap: 32px; text-align: center; }
             .props-container { grid-template-columns: repeat(3, 1fr); }
-            .enquiry-grid { grid-template-columns: 1fr; }
             .newsletter-container { flex-direction: column; gap: 24px; text-align: center; }
         }
 
         @media (max-width: 768px) {
-            .nav-links, .header-actions .btn { display: none; }
-            .mobile-menu-btn { display: block; color: var(--primary-navy); }
             .hero-content h1 { font-size: 2.5rem; }
             .gateway-grid { grid-template-columns: 1fr; }
             .gateway-image { height: 240px; }
@@ -297,111 +188,17 @@
             .industry-tab { white-space: nowrap; border-bottom: 2px solid transparent; border-left: none; }
             .industry-tab.active { border-bottom-color: var(--accent-orange); border-left: none; }
             .props-container { grid-template-columns: 1fr; }
-            .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
-            .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
         }
 
         @media (max-width: 480px) {
             .gateway-content { padding: 24px; }
             .gateway-list { grid-template-columns: 1fr; }
-            .footer-grid { grid-template-columns: 1fr; }
             .newsletter-form { flex-direction: column; }
-            .enquiry-card { padding: 32px 24px; }
-            .section-title { font-size: 2rem; }
+            .newsletter-form .btn { width: 100%; }
         }
-
-        /* Utility for JS animations */
-        .fade-in { animation: fadeIn 0.25s ease forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-    
-
-        /* ==========================================================================
-           1. HEADER & MEGA-MENU
-           ========================================================================== */
-        header { position: fixed; top: 0; left: 0; width: 100%; background-color: var(--bg-white); z-index: 1000; transition: var(--transition); border-bottom: 1px solid var(--border-color); }
-        header.sticky { box-shadow: var(--shadow-sm); }
-        .header-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; position: relative; }
-        .logo-container img { height: 32px; width: auto; }
-        .nav-links { display: flex; gap: 32px; align-items: center; }
-        .nav-dropdown-wrapper { height: 80px; display: flex; align-items: center; }
-        .nav-item { font-weight: 500; color: var(--text-dark); position: relative; padding: 8px 0; background: transparent; border: none; font-family: inherit; font-size: 1rem; cursor: pointer; display: flex; align-items: center; }
-        .nav-item::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0%; height: 2px; background-color: var(--accent-orange); transition: var(--transition); }
-        .nav-dropdown-wrapper:hover .nav-item::after, .nav-dropdown-wrapper.active .nav-item::after, .nav-dropdown-wrapper:focus-within .nav-item::after { width: 100%; }
-        .mega-menu { position: absolute; top: 80px; left: 50%; transform: translate(-50%, 10px); width: 900px; max-width: 95vw; background: var(--bg-white); box-shadow: var(--shadow-md); border-radius: 0 0 var(--radius-md) var(--radius-md); border: 1px solid var(--border-color); border-top: 2px solid var(--accent-orange); display: flex; opacity: 0; visibility: hidden; transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 100; cursor: default; }
-        .nav-dropdown-wrapper:hover .mega-menu, .nav-dropdown-wrapper.active .mega-menu, .nav-dropdown-wrapper:focus-within .mega-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-        .mega-menu-left { width: 35%; background: var(--bg-light); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 16px 0; }
-        .mega-menu-l1-item { padding: 14px 24px; text-align: left; background: transparent; border: none; border-left: 3px solid transparent; font-family: inherit; font-size: 0.95rem; font-weight: 600; color: var(--text-dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: var(--transition); }
-        .mega-menu-l1-item:hover, .mega-menu-l1-item:focus, .mega-menu-l1-item.active { background: var(--bg-white); border-left-color: var(--accent-orange); color: var(--accent-orange); outline: none; }
-        .mega-menu-right { width: 65%; padding: 24px 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 24px; align-content: start; max-height: 400px; overflow-y: auto; }
-        .mega-menu-right::-webkit-scrollbar { width: 6px; }
-        .mega-menu-right::-webkit-scrollbar-track { background: transparent; }
-        .mega-menu-right::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
-        .mega-menu-right::-webkit-scrollbar-thumb:hover { background: #CBD5E1; }
-        .mega-menu-l2-item { color: var(--text-muted); font-size: 0.95rem; text-decoration: none; padding: 6px 0; transition: var(--transition); }
-        .mega-menu-l2-item:hover, .mega-menu-l2-item:focus { color: var(--accent-orange); padding-left: 4px; outline: none; }
-        .header-actions { display: flex; align-items: center; gap: 20px; }
-        .search-trigger { display: flex; align-items: center; gap: 8px; background: var(--bg-light); padding: 10px 24px; border-radius: 30px; cursor: pointer; border: 1px solid var(--border-color); color: var(--text-muted); transition: var(--transition); font-weight: 500; }
-        .search-trigger:hover { border-color: var(--primary-navy); color: var(--primary-navy); }
-        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
-        .header-search-wrapper { position: relative; display: flex; align-items: center; }
-        .search-dropdown { position: absolute; top: 120%; right: 0; width: 320px; background: var(--bg-white); box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; opacity: 0; visibility: hidden; transition: var(--transition); z-index: 2000; transform: translateY(10px); }
-        .search-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
-        .search-dropdown input { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 1rem; margin-bottom: 12px; outline: none; transition: var(--transition); }
-        .search-dropdown input:focus { border-color: var(--accent-orange); }
-        .mobile-menu-overlay { position: fixed; top: 80px; left: 0; width: 100%; height: calc(100vh - 80px); background: var(--bg-white); z-index: 999; overflow-y: auto; transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); padding-top: 16px; visibility: hidden; }
-        .mobile-menu-overlay.active { transform: translateX(0); visibility: visible; }
-        .mobile-accordion { border-bottom: 1px solid var(--border-color); }
-        .mobile-accordion-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 24px 0; background: none; border: none; font-size: 1.1rem; font-weight: 600; color: var(--primary-navy); cursor: pointer; font-family: inherit; }
-        .mobile-accordion-content { display: none; flex-direction: column; padding-bottom: 16px; }
-        .mobile-accordion.active .mobile-accordion-content { display: flex; }
-        .mobile-accordion-content a { padding: 8px 0; color: var(--text-muted); font-size: 0.95rem; }
-        .mobile-accordion-content a:hover { color: var(--accent-orange); }
-        .mobile-sub-accordion-content { display: none; flex-direction: column; padding: 0 0 8px 16px; }
-        .mobile-sub-accordion.active .mobile-sub-accordion-content { display: flex; }
-        @media (max-width: 768px) {
-            .nav-links, .header-actions .btn, .header-actions .nav-item { display: none; }
-            .mobile-menu-btn { display: block; color: var(--primary-navy); }
-        }
-
-    
-        /* ==========================================================================
-           HEADER ALIGNMENT — MATCH PROFESSIONAL / CONSUMER PAGES
-           ========================================================================== */
-        #main-header .header-inner {
-            width: 92%;
-            max-width: none;
-            margin: 0 auto;
-            padding-left: 0;
-            padding-right: 0;
-        }
-
-        #main-header .header-actions {
-            gap: 20px;
-        }
-
-        #main-header .header-actions > .btn.btn-primary {
-            background: transparent;
-            color: var(--text-dark);
-            padding: 8px 0;
-            border-radius: 0;
-            font-weight: 500;
-        }
-
-        #main-header .header-actions > .btn.btn-primary:hover {
-            background: transparent;
-            color: var(--accent-orange);
-        }
-
-        #main-header .header-search-wrapper {
-            flex-shrink: 0;
-        }
-
-        @media (max-width: 768px) {
-            #main-header .header-inner {
-                width: 92%;
-            }
-        }
-</style>
+    </style>
+    <link rel="icon" type="image/png" href="assets/images/ageco-logo.png">
+    <link rel="shortcut icon" href="favicon.ico">
 </head>
 <body>
 
@@ -438,19 +235,12 @@
       </div>
     </nav>
     <div class="header-actions">
-      <div class="header-search-wrapper">
-        <div class="search-trigger" onclick="toggleSearch()" role="button" tabindex="0" aria-label="Toggle search">
-          <span style="font-size: 1.2rem;">🔍</span> Search AGECO
-        </div>
-        <div class="search-dropdown" id="searchDropdown">
-          <form onsubmit="event.preventDefault(); toggleSearch();" style="display:flex; flex-direction:column; gap:12px;">
-            <input type="text" id="searchInput" placeholder="Search products, brands...">
-            <button type="submit" class="btn btn-primary" style="width:100%; padding:10px;">Search</button>
-          </form>
-        </div>
-      </div>
-      <a href="#" class="nav-item" style="font-weight:600;">🌐 India</a>
-      <a href="#enquiry" class="btn btn-primary">Enquire Now</a>
+      <form id="headerSearchForm" class="header-search-form" role="search" action="product-list.html" method="get" aria-label="Site search">
+        <span class="header-search-icon" aria-hidden="true">🔍</span>
+        <input type="search" id="headerSearchInput" class="header-search-input" name="search" placeholder="Search products, brands..." aria-label="Search products, brands" autocomplete="off" />
+      </form>
+      <a href="javascript:void(0)" class="nav-item" style="font-weight:600;">🌐 India</a>
+      <button type="button" onclick="openEnquiryModal('CONSUMER')" class="btn btn-primary">Enquire Now</button>
       <button class="mobile-menu-btn" aria-label="Toggle Mobile Menu">☰</button>
     </div>
   </div>
@@ -509,12 +299,12 @@
                             </div>
                         </div>
                         <div class="gateway-list">
-                            <a href="consumer-category.html?category=c_bs" onclick="event.stopPropagation()">Bathroom Solutions</a>
-                            <a href="consumer-category.html?category=c_ks" onclick="event.stopPropagation()">Kitchen Solutions</a>
-                            <a href="consumer-category.html?category=c_ha" onclick="event.stopPropagation()">Home Appliances</a>
-                            <a href="consumer-category.html?category=c_es" onclick="event.stopPropagation()">Electrical Solutions</a>
-                            <a href="consumer-category.html?category=c_ls" onclick="event.stopPropagation()">Lighting Solutions</a>
-                            <a href="consumer-category.html?category=c_sh" onclick="event.stopPropagation()">Smart Home Solutions</a>
+                            <a href="consumer-bathroom.html" onclick="event.stopPropagation()">Bathroom Solutions</a>
+                            <a href="consumer-kitchen.html" onclick="event.stopPropagation()">Kitchen Solutions</a>
+                            <a href="consumer-home-appliances.html" onclick="event.stopPropagation()">Home Appliances</a>
+                            <a href="consumer-electrical.html" onclick="event.stopPropagation()">Electrical Solutions</a>
+                            <a href="consumer-lighting.html" onclick="event.stopPropagation()">Lighting Solutions</a>
+                            <a href="consumer-smart-home.html" onclick="event.stopPropagation()">Smart Home Solutions</a>
                         </div>
                         <a href="consumer.html" class="btn btn-primary btn-arrow" onclick="event.stopPropagation()">Explore Consumer Solutions</a>
                     </div>
@@ -701,27 +491,27 @@
 
             <div class="props-container">
                 <div class="prop-card">
-                    <div class="prop-icon">🛡️</div>
+                    <div class="prop-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
                     <h4>Experience That Builds Trust</h4>
                     <p>Since 1993, AGECO has built deep experience across electrical, electronics and automation, becoming a reliable partner for customers across industries.</p>
                 </div>
                 <div class="prop-card">
-                    <div class="prop-icon">🏢</div>
+                    <div class="prop-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></svg></div>
                     <h4>One Roof. Complete Solutions.</h4>
                     <p>A broad portfolio of electrical, electronic and automation products brings multiple requirements together through one trusted source.</p>
                 </div>
                 <div class="prop-card">
-                    <div class="prop-icon">🤝</div>
+                    <div class="prop-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></div>
                     <h4>Trusted Brands. Long-Term Partnerships.</h4>
                     <p>Long-standing relationships with leading brands help AGECO deliver established products backed by dependable supply and technical suitability.</p>
                 </div>
                 <div class="prop-card">
-                    <div class="prop-icon">⚙️</div>
+                    <div class="prop-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></div>
                     <h4>Quality From Source to Supply.</h4>
                     <p>Products are procured directly from manufacturers and subjected to quality checks before reaching customers, supported by dedicated procurement, warehousing and testing processes.</p>
                 </div>
                 <div class="prop-card">
-                    <div class="prop-icon">📋</div>
+                    <div class="prop-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div>
                     <h4>Reliable From Requirement to Delivery.</h4>
                     <p>A client-centric approach, streamlined operations and timely order execution help AGECO support customers from product requirements through project needs.</p>
                 </div>
@@ -749,7 +539,7 @@
                     <h3>Looking for a product for your home?</h3>
                     <p>Get assistance finding the right electrical, lighting, appliance, bathroom, kitchen or smart-home solution.</p>
                     <div style="margin-top: auto;">
-                        <button class="btn btn-primary btn-arrow" onclick="alert('Consumer Enquiry form prototype opened.')">Make a Consumer Enquiry</button>
+                        <button class="btn btn-primary btn-arrow" onclick="openEnquiryModal('CONSUMER')">Make a Consumer Enquiry</button>
                     </div>
                 </div>
 
@@ -761,7 +551,7 @@
                     <h3>Planning a project or business solution?</h3>
                     <p>Technical consultation, product selection, supply, installation and dedicated project support.</p>
                     <div style="margin-top: auto;">
-                        <button class="btn btn-navy btn-arrow" onclick="alert('Professional Enquiry form prototype opened.')">Start a Professional Enquiry</button>
+                        <button class="btn btn-navy btn-arrow" onclick="openEnquiryModal('PROFESSIONAL')">Start a Professional Enquiry</button>
                     </div>
                 </div>
             </div>
@@ -792,6 +582,7 @@
     <!-- ==========================================================================
          10. FOOTER
          ========================================================================== -->
+    <!-- GLOBAL FOOTER -->
     <footer>
         <div class="container">
             <div class="footer-grid">
@@ -799,44 +590,44 @@
                 <div class="footer-col">
                     <h4>For Consumers</h4>
                     <ul>
-                        <li><a href="#gateway">Home Solutions</a></li>
-                        <li><a href="#solutions">Electrical</a></li>
-                        <li><a href="#solutions">Lighting</a></li>
-                        <li><a href="#solutions">Bathroom</a></li>
-                        <li><a href="#solutions">Kitchen</a></li>
-                        <li><a href="#solutions">Smart Home</a></li>
+                        <li><a href="consumer-home-appliances.html">Home Solutions</a></li>
+                        <li><a href="consumer-electrical.html">Electrical</a></li>
+                        <li><a href="consumer-lighting.html">Lighting</a></li>
+                        <li><a href="consumer-bathroom.html">Bathroom</a></li>
+                        <li><a href="consumer-kitchen.html">Kitchen</a></li>
+                        <li><a href="consumer-smart-home.html">Smart Home</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col">
                     <h4>For Professionals</h4>
                     <ul>
-                        <li><a href="#gateway">Solutions</a></li>
-                        <li><a href="#industries">Applications</a></li>
-                        <li><a href="#industries">Industries</a></li>
-                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="solutions.html">Solutions</a></li>
+                        <li><a href="applications.html">Applications</a></li>
+                        <li><a href="industries.html">Industries</a></li>
+                        <li><a href="projects.html">Projects</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col">
                     <h4>Company</h4>
                     <ul>
-                        <li><a href="#">About AGECO</a></li>
-                        <li><a href="#">Our Businesses</a></li>
-                        <li><a href="#">Our Brands</a></li>
-                        <li><a href="#">Careers</a></li>
-                        <li><a href="#enquiry">Contact</a></li>
+                        <li><a href="about-ageco.html">About AGECO</a></li>
+                        <li><a href="our-businesses.html">Our Businesses</a></li>
+                        <li><a href="our-brands.html">Our Brands</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col">
                     <h4>Resources</h4>
                     <ul>
-                        <li><a href="#">Product Documentation</a></li>
-                        <li><a href="#">Brochures</a></li>
-                        <li><a href="#">Case Studies</a></li>
-                        <li><a href="#">Downloads</a></li>
-                        <li><a href="#">Support</a></li>
+                        <li><a href="product-documentation.html">Product Documentation</a></li>
+                        <li><a href="brochures.html">Brochures</a></li>
+                        <li><a href="case-studies.html">Case Studies</a></li>
+                        <li><a href="downloads.html">Downloads</a></li>
+                        <li><a href="support.html">Support</a></li>
                     </ul>
                 </div>
 
@@ -845,10 +636,10 @@
             <div class="footer-bottom">
                 <div>© 2026 AGECO India. All rights reserved.</div>
                 <div class="footer-legal">
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Use</a>
-                    <a href="#">Cookie Policy</a>
-                    <a href="#">Disclaimer</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="cookie-policy.html">Cookie Policy</a>
+                    <a href="disclaimer.html">Disclaimer</a>
                 </div>
             </div>
         </div>
@@ -857,165 +648,12 @@
     <!-- ==========================================================================
          JAVASCRIPT ARCHITECTURE & INTERACTIVITY
          ========================================================================== -->
-    <!-- Integration with Shared Backend API -->
-    <script src="../ageco-backend/Mock-api/shared-api.js"></script>
+    <!-- Integration with Authoritative Backend API and Centralized Components -->
+    <script src="assets/js/ageco-components.js"></script>
+    <script src="assets/js/ageco-api.js"></script>
     <script>
-        /* ==========================================================================
-           1. Header & Mega Menu Data + Logic
-           ========================================================================== */
-        
-        // Static Fallback Data
-        const proMenuData = [
-            { title: "Electrical Infrastructure", subs: ["Cables & Wires", "Cable Assemblies", "Cable Glands & Termination", "Cable Protection & Guiding Systems", "Connectors & Electrical Accessories", "Switchgear & Controlgear", "Low Voltage Products & Systems", "Medium Voltage Products & Systems", "Power Distribution", "Distribution Boards & Panels", "Power Quality Solutions", "Metering & Measurement", "Energy Monitoring", "Current Transformers & Transducers", "Network & Distribution Components", "Enclosures, Boxes & Cabinets", "Electrical Safety & Protection"] },
-            { title: "Commercial Solutions", subs: ["Professional Lighting", "Commercial Lighting Systems", "Heavy Duty Fans", "Commercial Electrical Solutions", "Commercial Power Solutions", "Commercial Energy Management", "Commercial Electrical Accessories"] },
-            { title: "Industrial & Process Solutions", subs: ["Industrial Automation & Control", "CNC & Machine Tool Solutions", "Industrial Robotics", "PLC & Control Systems", "Drives & Motor Control", "Motors", "Industrial Sensors", "Industrial Communication", "Industrial Electrical Components", "Industrial Cables & Connections", "Specialty Chemicals", "Industrial Fluids", "Synthetic Materials", "Polymers & Resins", "Plasticizers & Polymer Modifiers", "Process Technologies & Licensing"] },
-            { title: "Building Solutions", subs: ["Building Automation & Control", "Building Electrical Systems", "Building Management Systems", "Energy Management", "Lighting Control", "HVAC & Climate Control", "Safety & Security Systems", "Smart Building Solutions", "Building Distribution", "Building Electrical Accessories"] },
-            { title: "Infrastructure Solutions", subs: ["MV Distribution & Grid Automation", "Critical Power", "Data Centre Power Solutions", "Data Centre Cooling", "Racks & Enclosures", "Power Backup Solutions", "Solar Solutions", "Energy Storage", "Power Quality & Reliability", "Grid & Utility Solutions", "Infrastructure Electrical Systems", "eMobility & EV Infrastructure"] },
-            { title: "Project & Consulting", subs: ["Project Consultation", "Solution Design", "Engineering Support", "Product Selection", "System Integration", "Supply & Procurement", "Installation Support", "Testing & Commissioning", "Maintenance & After-Sales Support", "Field Services", "Technical Support", "Turnkey Project Solutions"] }
-        ];
-
-        const consumerMenuData = [
-            { title: "Home Appliances", subs: ["Fans", "Air Conditioners", "Air Coolers", "Refrigerators", "Washing Machines", "Water Heaters & Geysers", "Room Heaters", "Televisions", "Air Purifiers", "Water Purifiers", "Sound Bar", "Garment Care", "Small Home Appliances", "Personal Grooming"] },
-            { title: "Electrical Solutions", subs: ["Switches & Sockets", "MCBs & Protection Devices", "Distribution Boards", "Wires & Cables", "Plugs & Adapters", "Extension Boards", "Modular Electrical Accessories", "Doorbells & Chimes", "Electrical Safety Products", "Home Distribution Solutions"] },
-            { title: "Lighting Solutions", subs: ["LED Bulbs", "LED Tubelights", "Downlights / Panel Lights", "Surface Light", "Spotlights", "Pendant Lights / Hanging Light", "Decorative Lights", "Outdoor Lighting", "Garden & Landscape Lighting", "Smart Lighting", "Emergency Lighting", "Commercial Lighting"] },
-            { title: "Kitchen Solutions", subs: ["Chimneys", "Built-in Hobs", "Gas & Induction Cooktops", "Ovens", "Microwave Ovens", "Dishwashers", "Refrigerators & Freezers", "Kitchen Exhaust Solutions", "Water Purification", "Small Kitchen Appliances", "Kitchen Electrical Accessories", "Modular Kitchen Solutions"] },
-            { title: "Bathroom Solutions", subs: ["Faucets & Taps", "Showers", "Hand Showers", "Sanitaryware", "Wash Basins", "Toilets & WC", "Bathtubs", "Bathroom Accessories", "Health Faucets", "Bathroom Fittings", "Premium Bathroom Solutions"] },
-            { title: "Smart Home Solutions", subs: ["Smart Switches", "Smart Lighting", "Smart Plugs", "Smart Doorbells", "Home Automation", "Energy Monitoring", "Smart Climate Control"] }
-        ];
-
-            const categoryHref = (cat) => {
-                const consumerCategoryIds = {
-                    'Home Appliances': 'c_ha',
-                    'Electrical Solutions': 'c_es',
-                    'Lighting Solutions': 'c_ls',
-                    'Kitchen Solutions': 'c_ks',
-                    'Bathroom Solutions': 'c_bs',
-                    'Smart Home Solutions': 'c_sh'
-                };
-
-                if (consumerCategoryIds[cat.title]) {
-                    return `consumer-category.html?category=${encodeURIComponent(consumerCategoryIds[cat.title])}`;
-                }
-
-                return `professional-category.html?category=${encodeURIComponent(cat.title)}`;
-            };
-
-        function renderMegaMenu(data, leftContainerId, rightContainerId) {
-            const leftContainer = document.getElementById(leftContainerId);
-            const rightContainer = document.getElementById(rightContainerId);
-            leftContainer.innerHTML = '';
-            
-            function activateMenu(index) {
-                Array.from(leftContainer.children).forEach((btn, i) => {
-                    btn.classList.toggle('active', i === index);
-                });
-                rightContainer.innerHTML = '';
-                
-                if(data[index] && data[index].subs) {
-                    data[index].subs.forEach(sub => {
-                        const a = document.createElement('a');
-                        a.href = `products.html?subcategory=${encodeURIComponent(sub)}&category=${encodeURIComponent(data[index].title)}`;
-                        a.className = 'mega-menu-l2-item fade-in';
-                        a.textContent = sub;
-                        rightContainer.appendChild(a);
-                    });
-                }
-            }
-
-            data.forEach((cat, index) => {
-                const link = document.createElement('a');
-                link.className = `mega-menu-l1-item ${index === 0 ? 'active' : ''}`;
-                link.href = categoryHref(cat);
-                link.innerHTML = `${cat.title} <span style="font-size:16px; margin-left:auto;">›</span>`;
-                link.addEventListener('mouseenter', () => activateMenu(index));
-                link.addEventListener('focus', () => activateMenu(index));
-                leftContainer.appendChild(link);
-            });
-            activateMenu(0);
-        }
-
-        function renderMobileMenu(data, containerId) {
-            const container = document.getElementById(containerId);
-            container.innerHTML = '';
-            
-            data.forEach(cat => {
-                const acc = document.createElement('div');
-                acc.className = 'mobile-sub-accordion';
-                
-                const row = document.createElement('div');
-                row.style.cssText = 'display:flex; align-items:center; width:100%;';
-
-                const categoryLink = document.createElement('a');
-                categoryLink.className = 'mobile-sub-accordion-btn';
-                categoryLink.href = categoryHref(cat);
-                categoryLink.style.cssText = 'flex:1; text-decoration:none;';
-                categoryLink.textContent = cat.title;
-
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'mobile-sub-accordion-toggle';
-                btn.innerHTML = '<span class="sub-acc-icon" style="font-size:1.2rem;">+</span>';
-                
-                const content = document.createElement('div');
-                content.className = 'mobile-sub-accordion-content';
-                
-                if(cat.subs) {
-                    cat.subs.forEach(sub => {
-                        const a = document.createElement('a');
-                        a.href = `products.html?subcategory=${encodeURIComponent(sub)}&category=${encodeURIComponent(cat.title)}`;
-                        a.textContent = sub;
-                        content.appendChild(a);
-                    });
-                }
-
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    acc.classList.toggle('active');
-                    btn.querySelector('.sub-acc-icon').textContent = acc.classList.contains('active') ? '−' : '+';
-                });
-
-                row.appendChild(categoryLink);
-                row.appendChild(btn);
-                acc.appendChild(row);
-                acc.appendChild(content);
-                container.appendChild(acc);
-            });
-        }
-
-        
-        
-     
-
-        // Initialize Dynamic Architecture Menus
-        async function initNavigation() {
-            try {
-                if (window.api && typeof window.api.getMenuStructure === 'function') {
-                    const proMenuAPI = await window.api.getMenuStructure('pro');
-                    const consMenuAPI = await window.api.getMenuStructure('cons');
-                    
-                    renderMegaMenu(proMenuAPI, 'pro-menu-left', 'pro-menu-right');
-                    renderMegaMenu(consMenuAPI, 'cons-menu-left', 'cons-menu-right');
-                    renderMobileMenu(proMenuAPI, 'mobile-pro-content');
-                    renderMobileMenu(consMenuAPI, 'mobile-cons-content');
-                    return;
-                }
-            } catch(e) {
-                console.warn('API connection failed, using local prototype data.');
-            }
-            
-            // Fallback
-            renderMegaMenu(proMenuData, 'pro-menu-left', 'pro-menu-right');
-            renderMegaMenu(consumerMenuData, 'cons-menu-left', 'cons-menu-right');
-            renderMobileMenu(proMenuData, 'mobile-pro-content');
-            renderMobileMenu(consumerMenuData, 'mobile-cons-content');
-        }
-        
-        // Initialize the homepage mega menus after the header DOM is ready.
-        // Hover behavior is handled by the shared .nav-dropdown-wrapper CSS.
+        // Consumer / Professional gateway cards open their dedicated landing pages.
         document.addEventListener('DOMContentLoaded', () => {
-            initNavigation();
-
-            // Consumer / Professional gateway cards open their dedicated landing pages.
             document.querySelectorAll('.gateway-card-clickable').forEach((card) => {
                 const href = card.dataset.gatewayHref;
                 if (!href) return;

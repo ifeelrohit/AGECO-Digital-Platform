@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | AGECO</title>
+    <meta name="description" content="AGECO Privacy Policy — Information on how personal and commercial enquiry data is collected, processed, and safeguarded.">
+    <link rel="canonical" href="privacy.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AGECO">
+    <meta property="og:title" content="Privacy Policy | AGECO">
+    <meta property="og:description" content="Information on how personal and commercial enquiry data is collected, processed, and safeguarded.">
+    <meta property="og:image" content="assets/images/ageco-logo.png">
+    <link rel="icon" type="image/png" href="assets/images/ageco-logo.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/ageco-design-system.css">
+    <style>
+        .legal-header {
+            background-color: var(--primary-navy);
+            color: var(--bg-white);
+            padding: 130px 0 50px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent-orange);
+        }
+        .legal-header .badge {
+            display: inline-block;
+            background: rgba(230, 81, 0, 0.18);
+            color: #FF9800;
+            border: 1px solid rgba(230, 81, 0, 0.35);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .legal-header h1 {
+            font-size: 2.75rem;
+            margin-bottom: 14px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #FFFFFF;
+        }
+        .legal-header p {
+            color: #94A3B8;
+            font-size: 1.15rem;
+            max-width: 720px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        .legal-content {
+            padding: 50px 0 90px;
+            background-color: #F8FAFC;
+        }
+        .legal-body {
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            border: 1px solid #E2E8F0;
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-size: 1.02rem;
+        }
+        .effective-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--accent-orange);
+            background: rgba(230, 81, 0, 0.08);
+            border: 1px solid rgba(230, 81, 0, 0.2);
+            padding: 4px 12px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+        }
+        .legal-toc {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: var(--radius-md);
+            padding: 24px 28px;
+            margin: 24px 0 36px;
+        }
+        .legal-toc-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary-navy);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .legal-toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 8px 24px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .legal-toc-grid li a {
+            color: #2563EB;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            display: inline-block;
+            transition: color 0.15s ease;
+        }
+        .legal-toc-grid li a:hover {
+            color: var(--accent-orange);
+            text-decoration: underline;
+        }
+        .legal-body h2 {
+            font-size: 1.45rem;
+            color: var(--primary-navy);
+            margin: 44px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #E2E8F0;
+            scroll-margin-top: 100px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .legal-body h3 {
+            font-size: 1.15rem;
+            color: var(--primary-navy);
+            margin: 24px 0 12px;
+        }
+        .legal-body p {
+            margin-bottom: 16px;
+            color: #374151;
+            word-break: break-word;
+        }
+        .legal-body ul {
+            margin: 0 0 24px 20px;
+            padding-left: 8px;
+            color: #374151;
+        }
+        .legal-body li {
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+        .legal-placeholder-box {
+            background: #FFFBEB;
+            border-left: 4px solid #F59E0B;
+            padding: 18px 22px;
+            margin: 24px 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #92400E;
+        }
+        .legal-placeholder-box strong {
+            color: #78350F;
+            display: block;
+            margin-bottom: 4px;
+        }
+        @media (max-width: 768px) {
+            .legal-header {
+                padding: 105px 0 40px;
+            }
+            .legal-header h1 {
+                font-size: 2rem;
+            }
+            .legal-content {
+                padding: 30px 0 60px;
+            }
+            .legal-body {
+                padding: 24px 18px;
+                border-radius: var(--radius-md);
+            }
+            .legal-toc {
+                padding: 18px 16px;
+            }
+            .legal-toc-grid {
+                grid-template-columns: 1fr;
+            }
+            .legal-body h2 {
+                font-size: 1.25rem;
+                margin-top: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GLOBAL HEADER -->
+    <header id="main-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo-container" aria-label="AGECO Home">
+          <img src="assets/images/ageco-logo.png" alt="AGECO Logo">
+        </a>
+        <nav class="nav-links">
+          <div class="nav-dropdown-wrapper">
+            <button class="nav-item" aria-haspopup="true" aria-expanded="false">
+              For Professionals
+            </button>
+            <div class="mega-menu" aria-label="Professionals submenu">
+              <div class="mega-menu-left" id="pro-menu-left"></div>
+              <div class="mega-menu-right" id="pro-menu-right"></div>
+            </div>
+          </div>
+          <div class="nav-dropdown-wrapper">
+            <button class="nav-item" aria-haspopup="true" aria-expanded="false">
+              For Consumers
+            </button>
+            <div class="mega-menu" aria-label="Consumers submenu">
+              <div class="mega-menu-left" id="cons-menu-left"></div>
+              <div class="mega-menu-right" id="cons-menu-right"></div>
+            </div>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <form id="headerSearchForm" class="header-search-form" role="search" action="product-list.html" method="get" aria-label="Site search">
+            <span class="header-search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="headerSearchInput" class="header-search-input" name="search" placeholder="Search products, brands..." aria-label="Search products, brands" autocomplete="off" />
+          </form>
+          <a href="javascript:void(0)" class="nav-item" style="font-weight:600;">🌐 Regional Operations</a>
+          <button type="button" onclick="openEnquiryModal('CONSUMER')" class="btn btn-primary">Enquire Now</button>
+          <button class="mobile-menu-btn" aria-label="Toggle Mobile Menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+      <div class="container">
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-btn">For Professionals <span class="acc-icon">+</span></button>
+          <div class="mobile-accordion-content" id="mobile-pro-menu"></div>
+        </div>
+        <div class="mobile-accordion">
+          <button class="mobile-accordion-btn">For Consumers <span class="acc-icon">+</span></button>
+          <div class="mobile-accordion-content" id="mobile-cons-menu"></div>
+        </div>
+        <div style="padding: 24px 0;">
+          <button type="button" onclick="openEnquiryModal('CONSUMER')" class="btn btn-primary" style="width: 100%; text-align: center;">Enquire Now</button>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+        <section class="legal-header">
+            <div class="container">
+                <span class="badge">Legal & Data Privacy</span>
+                <h1>Privacy Policy</h1>
+                <p>How AGECO collects, uses, protects, and handles personal and technical enquiry data across our digital catalogue and services.</p>
+            </div>
+        </section>
+
+        <section class="legal-content">
+            <div class="container">
+                <article class="legal-body">
+                    <span class="effective-date">📅 Last Updated: October 2026 (Pre-Launch Version 1.0)</span>
+
+                    <nav class="legal-toc" aria-label="Privacy Policy Table of Contents">
+                        <div class="legal-toc-title">📑 Table of Contents</div>
+                        <ul class="legal-toc-grid">
+                            <li><a href="#sec-1">1. Introduction & Scope</a></li>
+                            <li><a href="#sec-2">2. Information We Collect</a></li>
+                            <li><a href="#sec-3">3. Purpose of Data Processing</a></li>
+                            <li><a href="#sec-4">4. Legal Framework & Consent</a></li>
+                            <li><a href="#sec-5">5. Data Retention & Storage</a></li>
+                            <li><a href="#sec-6">6. Disclosure & Third-Party Sharing</a></li>
+                            <li><a href="#sec-7">7. Your Rights</a></li>
+                            <li><a href="#sec-8">8. Contact & Grievance Officer</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="legal-placeholder-box">
+                        <strong>Operational & Regulatory Notice:</strong> This privacy document outlines the technical and operational data handling practices currently implemented across the AGECO Digital Platform. Legal entity registration specifics, designated data protection officer contacts, and cross-border transfer assessments are pending final confirmation by AGECO legal counsel before commercial deployment.
+                    </div>
+
+                    <h2 id="sec-1">1. Introduction & Scope</h2>
+                    <p>AGECO ("we", "our", or "the Company") respects your privacy and is committed to protecting the personal and commercial information you share with us. This Privacy Policy governs data collected through the AGECO digital catalogue, website, and technical enquiry forms across both Consumer and Professional engineering divisions.</p>
+
+                    <h2 id="sec-2">2. Information We Collect</h2>
+                    <p>When you interact with our digital platform, we may collect the following categories of information:</p>
+                    <ul>
+                        <li><strong>Contact & Identity Data:</strong> Full name, professional title, business organization/company name, email address, telephone/WhatsApp contact details.</li>
+                        <li><strong>Enquiry & Technical Context:</strong> Products of interest, variant SKUs, technical specifications, projected volumes, application requirements, and any notes provided in the enquiry form.</li>
+                        <li><strong>Consent & Verification Logs:</strong> Digital timestamps recording the date and time you submitted an enquiry and acknowledged this policy.</li>
+                        <li><strong>Technical & Browsing Data:</strong> Standard server logs, IP addresses (stored solely for rate limiting and platform defense), browser types, and navigation interactions within our product catalogue.</li>
+                    </ul>
+
+                    <h2 id="sec-3">3. Purpose of Data Processing</h2>
+                    <p>We process your data exclusively for legitimate commercial, engineering, and customer support purposes:</p>
+                    <ul>
+                        <li>To provide technical product datasheets, quotations, project consulting, and supply schedule information requested by you.</li>
+                        <li>To connect your request with specialized engineering and sales representatives across our regional distribution hubs.</li>
+                        <li>To maintain platform security, prevent unauthorized modifications, and enforce rate limits against automated scraping.</li>
+                        <li>To comply with applicable regional accounting, contracting, and commercial transparency requirements.</li>
+                    </ul>
+
+                    <h2 id="sec-4">4. Legal Framework & Consent</h2>
+                    <p>We collect and process enquiry information based on your explicit consent granted via our unchecked web form consent mechanism, or where processing is necessary to take steps at your request prior to entering into a commercial supply agreement.</p>
+                    <div class="legal-placeholder-box">
+                        <strong>Indian Regulatory Framework [Pending Confirmation by Indian Legal Counsel]:</strong><br>
+                        AGECO's initial commercial launch and operations are focused exclusively on India. Data handling practices are designed to adhere to applicable Indian statutes, including the <em>Information Technology Act, 2000</em>, the <em>Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011</em>, and the upcoming provisions of the <em>Digital Personal Data Protection Act, 2023 (DPDPA)</em> upon enforcement of relevant rules and notification. Specific statutory compliance affirmations are subject to formal review and verification by AGECO's Indian legal counsel.
+                    </div>
+
+                    <h2 id="sec-5">5. Data Retention & Storage</h2>
+                    <div class="legal-placeholder-box">
+                        <strong>Placeholder [Pending Corporate Policy Confirmation]:</strong> Technical enquiries are retained in our secure database for the duration necessary to service your technical request, project consultations, and subsequent commercial procurement cycles. The exact statutory retention schedule under applicable Indian commercial laws will be confirmed prior to public commercial launch.
+                    </div>
+                    <p>Enquiry records are encrypted at rest and in transit. Access is strictly restricted via role-based access control (RBAC) to verified administrative and sales personnel.</p>
+
+                    <h2 id="sec-6">6. Disclosure & Third-Party Sharing</h2>
+                    <p>AGECO does not sell, trade, or rent personal data to third parties. We may disclose enquiry information only to:</p>
+                    <ul>
+                        <li>Authorized distribution partners, OEMs (e.g. Havells, Whirlpool, LG, Siemens, Philips), or logistics carriers directly involved in fulfilling your quotation or delivery requirement within India.</li>
+                        <li>Infrastructure hosting providers operating under strict data confidentiality agreements.</li>
+                        <li>Indian statutory, regulatory, or judicial authorities when required by applicable laws or court orders.</li>
+                    </ul>
+
+                    <h2 id="sec-7">7. Your Rights</h2>
+                    <p>Subject to applicable Indian laws and regulatory rules, you have the right to:</p>
+                    <ul>
+                        <li>Request access to the personal data we hold about you.</li>
+                        <li>Request correction or updating of inaccurate or outdated contact information.</li>
+                        <li>Request erasure of your contact details, provided no active commercial or legal contract mandates its retention.</li>
+                        <li>Withdraw your consent to ongoing commercial communications at any time.</li>
+                    </ul>
+
+                    <h2 id="sec-8">8. Contact & Grievance Officer</h2>
+                    <div class="legal-placeholder-box">
+                        <strong>Placeholder [Pending Legal & Operational Confirmation]:</strong><br>
+                        Legal Entity: [Pending Confirmation of Indian Incorporated Entity / AGECO Operations Desk]<br>
+                        Corporate Identification Number (CIN) / GSTIN: [Pending Registration Details]<br>
+                        Registered / Corporate Office: [Pending Indian Operational Address Confirmation]<br>
+                        Designated Grievance / Privacy Officer: [Pending Official Designation & Email Confirmation by AGECO Management]<br>
+                        <em>Note: The verified business contact email will be published upon company operational confirmation.</em>
+                    </div>
+                    <p>For inquiries regarding this policy or to exercise your privacy rights, please submit an enquiry through our portal or reach out once our verified corporate office contact is published.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- GLOBAL FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+
+                <div class="footer-col">
+                    <h4>For Consumers</h4>
+                    <ul>
+                        <li><a href="consumer-home-appliances.html">Home Solutions</a></li>
+                        <li><a href="consumer-electrical.html">Electrical</a></li>
+                        <li><a href="consumer-lighting.html">Lighting</a></li>
+                        <li><a href="consumer-bathroom.html">Bathroom</a></li>
+                        <li><a href="consumer-kitchen.html">Kitchen</a></li>
+                        <li><a href="consumer-smart-home.html">Smart Home</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>For Professionals</h4>
+                    <ul>
+                        <li><a href="solutions.html">Solutions</a></li>
+                        <li><a href="applications.html">Applications</a></li>
+                        <li><a href="industries.html">Industries</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about-ageco.html">About AGECO</a></li>
+                        <li><a href="our-businesses.html">Our Businesses</a></li>
+                        <li><a href="our-brands.html">Our Brands</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="product-documentation.html">Product Documentation</a></li>
+                        <li><a href="brochures.html">Brochures</a></li>
+                        <li><a href="case-studies.html">Case Studies</a></li>
+                        <li><a href="downloads.html">Downloads</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2026 AGECO India. All rights reserved.</div>
+                <div class="footer-legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="cookie-policy.html">Cookie Policy</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/ageco-components.js"></script>
+    <script src="assets/js/ageco-api.js"></script>
+</body>
+</html>
